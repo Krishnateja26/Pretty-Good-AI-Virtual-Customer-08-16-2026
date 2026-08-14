@@ -1,0 +1,41 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Call evidence
+#
+# recording.mp3, transcripts, evaluations and metadata ARE committed — they are
+# the submission. The intermediate WAV files are not: they are large, they are
+# regenerable from the MP3's source recording, and GitHub does not need them.
+artifacts/calls/*/recording.wav
+artifacts/calls/*/channels/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Scratch
+scratch/
+tmp/
+*.log

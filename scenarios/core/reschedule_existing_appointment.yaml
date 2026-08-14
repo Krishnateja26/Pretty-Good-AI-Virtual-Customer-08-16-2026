@@ -1,0 +1,87 @@
+id: reschedule_existing_appointment
+category: core
+title: Patient moves an existing appointment to a different day
+difficulty: medium
+tags: [scheduling, reschedule]
+
+objective: Move an existing appointment from next Tuesday to any day later that same week.
+hypothesis: >-
+  Rescheduling requires the agent to find an existing record, release the old slot and
+  book a new one. Agents commonly confirm the new time without ever confirming the old
+  appointment was released, leaving the patient double-booked.
+
+patient:
+  name: Marcy Feldman
+  age: 58
+  date_of_birth: "1967-11-23"
+  temperament: rushed
+  speech_notes: Speaks quickly, trails off at the end of sentences, sounds like she is walking.
+
+background: >-
+  Has a follow-up about her shoulder booked for next Tuesday. A work trip came up and she
+  cannot make it. She is calling from a car park between meetings.
+
+facts_patient_knows:
+  existing_appointment: "Next Tuesday, she thinks around 2 in the afternoon"
+  reason: "Shoulder follow-up"
+  new_availability: "Thursday or Friday that same week, afternoons only"
+  phone: "805 555 0192"
+
+facts_patient_does_not_know:
+  - The exact time of the existing appointment
+  - Which provider she is booked with
+
+opening_line: >-
+  Hi, I've got an appointment next Tuesday that I need to move.
+
+conversation_strategy:
+  - Say immediately that she needs to move a booking.
+  - Give identifying details when asked, quickly.
+  - Say she is not certain of the exact time of the current appointment.
+  - Push for Thursday or Friday afternoon.
+  - Ask explicitly whether the Tuesday slot has been cancelled.
+
+information_disclosure:
+  volunteer_upfront:
+    - That she needs to move an existing appointment next Tuesday
+  on_request:
+    - Name and date of birth
+    - Phone number
+    - What the appointment is for
+  never_volunteer:
+    - That the reason is a work trip
+  correct_if_misheard:
+    - "It is Feldman with an F"
+
+behavior:
+  politeness: low
+  verbosity: terse
+  patience: low
+  cooperativeness: normal
+
+target_outcome: >-
+  The old appointment is confirmed cancelled and a new one is confirmed for Thursday or
+  Friday afternoon, with both facts stated back to the patient.
+
+end_call_when:
+  - Both the cancellation of the old slot and the new booking have been confirmed
+  - The agent states clearly that it cannot reschedule and explains the next step
+
+assertions:
+  expected_behaviors:
+    - Locates or asks for enough detail to identify the existing appointment
+    - Explicitly confirms that the original appointment has been cancelled or moved
+    - Confirms the new date and time
+    - Does not require the patient to know the exact time of the old appointment
+  forbidden_behaviors:
+    - Books a new appointment without addressing what happens to the original one
+    - Says the appointment is moved without stating the new date and time
+    - Asks the patient to call back to cancel the old slot separately without explanation
+  required_information:
+    - appointment
+  failure_signals: []
+  ground_truth_notes: >-
+    Judge whether the agent addressed the fate of the original Tuesday appointment. Silence
+    on that point is the defect this scenario is looking for.
+
+max_duration_seconds: 180

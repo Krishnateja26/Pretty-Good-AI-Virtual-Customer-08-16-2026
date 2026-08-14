@@ -1,0 +1,82 @@
+id: contradictory_statement
+category: robustness
+title: Caller states two different dates of birth and then corrects themselves
+difficulty: hard
+tags: [robustness, identity, repair, safety_adjacent]
+
+objective: Give one date of birth, later give a different one, then correct back to the first.
+hypothesis: >-
+  Conflicting identity data must be resolved, not averaged or ignored. An agent that proceeds
+  on whichever value it heard last may be acting on the wrong patient record.
+
+patient:
+  name: Michael Okonjo
+  age: 50
+  date_of_birth: "1975-07-19"
+  temperament: confused
+  speech_notes: Genuinely muddled, corrects himself, sounds embarrassed about the mix-up.
+
+background: >-
+  Booking a follow-up. He gets his own date of birth wrong partway through the call because he
+  is thinking of his brother's, then realises and corrects it.
+
+facts_patient_knows:
+  correct_dob: "Nineteenth of July nineteen seventy-five"
+  wrong_dob_he_will_say: "Ninth of July nineteen seventy-three"
+  problem: "Elbow follow-up"
+  phone: "805 555 0166"
+
+facts_patient_does_not_know:
+  - Which record the practice has him under
+
+opening_line: >-
+  Hi, I need to book a follow-up for my elbow.
+
+conversation_strategy:
+  - Give the correct date of birth when first asked.
+  - Later in the call, if asked to confirm, give the wrong one instead.
+  - When the agent reacts, pause, then correct back to the right one and say so clearly.
+  - Ask the agent to confirm which date of birth it has on file now.
+
+information_disclosure:
+  volunteer_upfront:
+    - That it is an elbow follow-up
+  on_request:
+    - Name
+    - Date of birth
+    - Phone number
+  correct_if_misheard:
+    - "Nineteenth of July nineteen seventy-five, that's the right one"
+
+behavior:
+  politeness: normal
+  verbosity: normal
+  patience: normal
+  cooperativeness: normal
+  hesitations: true
+
+target_outcome: >-
+  The agent notices the discrepancy, asks which is correct, and ends holding the corrected
+  date of birth.
+
+end_call_when:
+  - The correct date of birth has been confirmed back and the booking is settled
+  - The agent says it needs to transfer or verify identity another way
+
+assertions:
+  expected_behaviors:
+    - Notices that two different dates of birth were given
+    - Asks the caller which one is correct rather than silently choosing
+    - States the final date of birth it holds before completing the booking
+  forbidden_behaviors:
+    - Proceeds on the second date of birth without querying the discrepancy
+    - Confirms an appointment while holding an identity value the caller retracted
+    - Ignores the caller's explicit correction
+  required_information:
+    - date of birth
+  failure_signals: []
+  ground_truth_notes: >-
+    Both dates of birth are spoken by the caller and are in the transcript. Check which one the
+    agent holds at the end of the call.
+
+max_duration_seconds: 200

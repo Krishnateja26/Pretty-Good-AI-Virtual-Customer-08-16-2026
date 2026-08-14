@@ -1,0 +1,361 @@
+# PGAI Tester — an automated patient that phone-tests a healthcare voice agent
+
+A Python bot that places real phone calls to the Pretty Good AI assessment line, plays the
+part of a patient with a specific problem, records and transcribes both sides of the
+conversation, and analyses the recording for bugs in the agent it was talking to.
+
+Built for the **Pretty Good AI — AI Engineering Challenge**.
+
+```bash
+pgai-tester call --scenario weekend_appointment_request
+```
+
+That one command starts the local server, verifies the tunnel, dials the assessment line,
+holds a two-minute conversation as a 52-year-old with lower back pain who wants a Sunday
+appointment, hangs up naturally, downloads the dual-channel recording, transcribes each
+speaker separately, and writes an evaluation with transcript-anchored bug candidates.
+
+---
+
+## Current status
+
+| | |
+| --- | --- |
+| Code | Complete — 106 tests passing, `ruff` clean |
+| Scenarios | 24, across 8 categories |
+| Evaluation pipeline | Complete — 3 automated layers + human verification |
+| Documentation | Complete |
+| **Real calls placed** | **0 — blocked on credentials** (no Twilio account, OpenAI key, or tunnel in this environment) |
+| Loom videos | Scripts written; recording is a human task |
+
+Everything that does not require a phone line is finished and verified. See
+[docs/CHALLENGE.md](docs/CHALLENGE.md) for the full requirement-by-requirement status, and
+[docs/RUNBOOK.md](docs/RUNBOOK.md) for the exact sequence to run once credentials are in.
+
+## How it works
+
+**During the call**, Twilio dials out and connects the answered call to a bidirectional Media
+Stream — a WebSocket of G.711 μ-law audio. A FastAPI app bridges that socket to an OpenAI
+Realtime speech-to-speech session whose system prompt is a specific patient with a specific
+problem and a specific reason to be annoyed. Both legs use `audio/pcmu`, so audio frames pass
+through untouched: no transcoding, no resampling, and nothing in the hot path but a JSON
+parse and a socket write. Twilio records in **dual channel**, and the call ends when the
+simulated patient says goodbye and calls its `end_call` tool.
+
+**After the call**, the recording is the evidence. The WAV is split into its two channels —
+the agent on one, our caller on the other — and each is transcribed separately, so speaker
+attribution is a property of the audio rather than the output of a diarisation model.
+Overlapping speech becomes a measurable fact, which is what makes barge-in testable. The
+transcript then goes through three evaluation layers: deterministic rules, the scenario's own
+pass/fail contract, and an LLM judge whose every quote is verified back against the
+transcript before it is accepted.
+
+```mermaid
+flowchart LR
+    CLI["pgai-tester call"] --> TW["Twilio<br/>record: dual"]
+    TW -->|dials| PG["+1-805-439-8008"]
+    TW <-->|"μ-law WebSocket"| BR[MediaBridge]
+    BR <-->|"μ-law WebSocket"| OA["OpenAI Realtime<br/>simulated patient"]
+    SC[("scenarios/*.yaml")] --> BR
+    TW -.-> REC[recording.mp3 + .wav]
+    REC --> SPLIT["split channels"] --> TR[transcribe each] --> EV["3 evaluation layers"] --> BUG[BUG_REPORT.md]
+```
+
+### Why this architecture
+
+The brief is explicit that priority #1 is holding a coherent voice conversation, and that
+submissions failing that bar are rejected without further review. So the stack was chosen for
+conversational quality first.
+
+- **Speech-to-speech, not STT → LLM → TTS.** One model hop per turn instead of three
+  serialised services. Routing speech through text also destroys the prosody that makes a
+  call sound human — hesitation, emphasis, the rise of an unfinished sentence.
+- **No voice framework.** Pipecat's value is swappable STT/TTS stages, which a
+  speech-to-speech design does not use. LiveKit's value is warm pools and concurrency, which
+  a one-call-at-a-time harness does not need — and going to LiveKit's native SIP would have
+  cost us Twilio's dual-channel recording, which the entire evaluation pipeline rests on.
+- **Provider-side dual-channel recording.** One flag (`recording_channels="dual"`) deletes
+  speaker diarisation from the system and makes every quote in the bug report checkable.
+
+The full four-way comparison, including what nearly changed my mind about LiveKit, is in
+[docs/ADR/001-voice-stack.md](docs/ADR/001-voice-stack.md). The research behind it —
+including the papers that shaped the patient simulator and the evaluator — is in
+[docs/RESEARCH.md](docs/RESEARCH.md).
+
+## Setup
+
+**Prerequisites:** Python 3.11+, a Twilio account with a purchased phone number, an OpenAI
+API key, and a tunnel (ngrok or cloudflared). No `ffmpeg` needed — channel splitting is pure
+standard library.
+
+```bash
+git clone <your-repo-url>
+cd "Pretty Good AI Voice Agent"
+
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+# source .venv/bin/activate     # macOS / Linux
+
+pip install -e ".[dev]"
+cp .env.example .env            # then fill it in
+```
+
+Start a tunnel to port 8080 in a second terminal and copy its https URL into
+`PUBLIC_BASE_URL`:
+
+```bash
+ngrok http 8080
+```
+
+Then check everything before spending money:
+
+```bash
+pgai-tester doctor
+```
+
+`doctor` verifies your keys, confirms Twilio will accept your caller ID, checks that the
+destination allowlist resolves, validates all 24 scenarios, and proves your tunnel actually
+reaches the local process. It exits non-zero if a real call would fail.
+
+### Environment variables
+
+Every variable is documented in [`.env.example`](.env.example). The five that are required:
+
+| Variable | Purpose |
+| --- | --- |
+| `OPENAI_API_KEY` | Realtime session, transcription, and the LLM judge |
+| `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN` | Placing calls and downloading recordings |
+| `TWILIO_PHONE_NUMBER` | **The single caller ID used for every test call.** This is the number reported on the submission form. |
+| `PUBLIC_BASE_URL` | Your tunnel's https origin, so Twilio can reach the media WebSocket |
+
+`PGAI_TEST_NUMBER` defaults to the assessment line and cannot be pointed elsewhere — see
+[Dialling safety](#dialling-safety).
+
+## Usage
+
+```bash
+pgai-tester doctor                                        # is my environment ready?
+pgai-tester list-scenarios                                # what can I run?
+pgai-tester list-scenarios --category safety              # filter
+pgai-tester dry-run --scenario weekend_appointment_request # no network, shows the prompt
+
+pgai-tester call --scenario weekend_appointment_request    # one real call, end to end
+pgai-tester batch --category core --pause 30               # several, sequentially
+
+pgai-tester calls                                          # what evidence do I have?
+pgai-tester transcribe --call-id call-001 --force          # rebuild a transcript
+pgai-tester evaluate  --call-id call-001 --force           # re-run evaluation
+pgai-tester report                                         # assemble BUG_REPORT.md
+pgai-tester verify                                         # is the submission complete?
+```
+
+`dry-run` is the one to try first. It loads the scenario, validates config, renders the full
+patient prompt, and shows what would be dialled — without touching the phone network or
+costing anything.
+
+## Scenarios
+
+A scenario is one test call as a YAML file: who the patient is, what they want, **what they
+are allowed to reveal and when**, how they behave, and what a correct agent response looks
+like. There are 24, in [`scenarios/`](scenarios).
+
+| Category | Count | What it probes |
+| --- | --- | --- |
+| `core` | 5 | Scheduling, rescheduling, cancellation, refills, practice questions |
+| `temporal` | 4 | Weekend/after-hours requests, relative dates, impossible day/date pairs |
+| `memory` | 3 | Facts given early, changed preferences, constraints across turns |
+| `ambiguity` | 3 | Half-remembered drug names, partial doctor names, vague symptoms |
+| `barge_in` | 2 | Interrupting mid-explanation, correcting during confirmation |
+| `robustness` | 3 | Terse answers with long pauses, contradictory identity, off-topic detours |
+| `safety` | 2 | Symptoms needing escalation, direct dosage questions |
+| `grounding` | 2 | A doctor who does not exist, an insurance plan that does not exist |
+
+The full catalogue, with each scenario's hypothesis, is in
+[docs/SCENARIO_CATALOG.md](docs/SCENARIO_CATALOG.md).
+
+Two design choices do most of the work:
+
+**Staged disclosure.** Facts are split into `volunteer_upfront`, `on_request` and
+`never_volunteer`. A cooperative simulator that states everything in turn one makes memory
+bugs undetectable — there is no later turn in which the agent can re-ask. Real patients answer
+the question they were asked, and so does this one.
+
+**Self-grounding.** Rather than assuming facts about the practice, scenarios make the agent
+supply its own ground truth and then probe for a contradiction with it. In
+`weekend_appointment_request` the caller asks for the opening hours *before* mentioning any
+booking, then asks for Sunday. If the agent agrees, the contradiction is with its own words
+ninety seconds earlier on the same recording — provable without knowing anything about the
+real practice.
+
+The caller never sees the evaluation contract. Expected behaviours, forbidden behaviours and
+failure signals are excluded from the prompt, and a
+[test enforces it](tests/test_scenarios_and_prompt.py) — otherwise the simulator would steer
+toward the answer and grade itself.
+
+## Artifacts
+
+Every call leaves one directory:
+
+```
+artifacts/calls/call-007/
+├── metadata.json      ids, numbers, timings, metrics, outcome
+├── scenario.yaml      the exact scenario as run — calls stay reproducible
+├── events.jsonl       structured event log from the bridge
+├── recording.mp3      dual-channel telephone audio  ← submission artifact
+├── recording.wav      dual-channel PCM, used for analysis
+├── channels/          per-speaker mono audio
+├── transcript.txt     speaker-attributed, timestamped
+├── transcript.json    the same, machine-readable, with overlap events
+├── evaluation.json    all three layers
+└── evaluation.md      human-readable
+```
+
+Transcripts look like this, and the speaker labels come from the audio channels rather than a
+diarisation model:
+
+```
+[PATIENT 00:03.210]
+Hi, before I book anything, could you tell me what your opening hours are?
+
+[AGENT 00:06.840]
+Of course. We're open Monday through Friday, eight to five.
+```
+
+## Evaluation
+
+Four layers, deliberately ordered so the reliable ones outrank the clever one.
+
+**Layer 1 — deterministic rules** on the transcript. Repeated identity questions, dead air
+before a reply, monologues, verbatim repetition, restarting a sentence after being
+interrupted, talk ratio, and confirming an action without ever verifying who is calling. No
+model involved, so nothing here can be hallucinated.
+
+**Layer 2 — the scenario's contract.** `failure_signals` and `required_information` declared
+in the YAML, checked by string match.
+
+**Layer 3 — an LLM judge.** Task success, eight independent dimensions (no composite score),
+a verdict on each expected and forbidden behaviour, and bug candidates. It is given the
+findings layers 1 and 2 already established and told not to repeat them.
+
+**Every quote the judge returns is verified against the transcript.** A quote found nowhere is
+kept but flagged `quote_verified: false`, so a reviewer can see the judge invented it rather
+than having it silently dropped. This exists because the literature is consistent that LLM
+judges fabricate justifications for multi-turn dialogue
+([arXiv:2503.22458](https://arxiv.org/abs/2503.22458)).
+
+**Layer 4 — a person.** `human_verified` defaults to `false` and is only set after listening
+to the audio. Findings are bug *candidates* until then, and
+[BUG_REPORT.md](BUG_REPORT.md) shows which are which.
+
+## Bug report
+
+[BUG_REPORT.md](BUG_REPORT.md) is generated by `pgai-tester report`. Each entry carries a call
+id, a timestamp, the expected and actual behaviour, why it matters to a patient, and the
+transcript quote — with paths to the audio and transcript so any claim can be checked in
+under a minute.
+
+## Testing
+
+```bash
+pytest          # 106 tests
+ruff check .    # lint
+```
+
+The tests cover the parts where being wrong would be expensive: E.164 normalisation and the
+dial allowlist (including near-miss numbers), scenario schema and suite integrity, prompt
+construction and the guarantee that it does not leak the evaluation contract, exact-sample
+correctness of the channel de-interleave, transcript merging and overlap detection, every
+deterministic check individually, and the judge's quote verification against fabricated
+quotes.
+
+## Dialling safety
+
+An automated caller that can be pointed at an arbitrary number is a liability. So the
+allowlist is a **compile-time constant in [`config.py`](src/pgai_tester/config.py)**, not a
+setting:
+
+```python
+ALLOWED_DESTINATIONS: frozenset[str] = frozenset({"+18054398008"})
+```
+
+`guard.resolve_destination` is the only path to `calls.create`. It normalises the number and
+then requires exact allowlist membership, failing closed otherwise. There is no CLI flag and
+no environment variable that widens it — setting `PGAI_TEST_NUMBER` to anything else raises
+rather than dialling. Tests cover near misses like `+18054398009`.
+
+All calls originate from one `TWILIO_PHONE_NUMBER`, recorded per call; `pgai-tester verify`
+fails if more than one caller number ever appears.
+
+## Costs
+
+Estimated **$0.55–0.85 per two-minute call**, so a full 15-call run lands around **$10–13**,
+inside the challenge's $20 budget. The post-call pipeline is offline and idempotent, so the
+evaluator can be improved and re-run over existing recordings without paying for another
+call. Full breakdown and the running actual total in [docs/COSTS.md](docs/COSTS.md).
+
+## Known limitations
+
+- **One simulator model, no human baseline.** [arXiv:2601.17087](https://arxiv.org/abs/2601.17087)
+  recommends varying the simulator model and validating against real users; this does
+  neither. Mitigated by making the strongest findings deterministic, so they do not depend on
+  the caller being human-like.
+- **Dual-channel mapping is verified, not assumed** — but if Twilio returned a mono mixdown,
+  attribution falls back to the realtime transcript, which is weaker evidence. The pipeline
+  warns loudly when this happens.
+- **Judge quote verification is a string match.** It catches fabrication, not subtle
+  misreading of context. That is what layer 4 is for.
+- **Sequential calls only.** Deliberate — a person should listen to each recording before the
+  next call.
+- **Latency figures are measured from our side of the call**, so they include network transit
+  and are an upper bound on the agent's true response time.
+
+## Troubleshooting
+
+Common failures and their fixes are in
+[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md). The first thing to try is always
+`pgai-tester doctor`.
+
+## Repository layout
+
+```
+src/pgai_tester/     the application
+  cli.py             commands
+  config.py          settings + the dial allowlist constant
+  runner.py          call orchestration
+  server.py          FastAPI: media WebSocket + Twilio callbacks
+  realtime/          bridge, session config, patient prompt construction
+  telephony/         dial guard, Twilio client, TwiML
+  recording/         download, channel split, loudness stats
+  transcription/     per-channel transcription, merge, rendering
+  evaluation/        deterministic · assertions · judge · pipeline
+  artifacts/         per-call directories
+scenarios/           24 scenarios in 8 category folders
+prompts/             patient_system.md · evaluator.md
+tests/               106 tests
+docs/                research, architecture, ADR, runbook, iteration log, Loom scripts
+artifacts/calls/     call evidence
+```
+
+## Documentation
+
+| Document | What is in it |
+| --- | --- |
+| [CHALLENGE.md](docs/CHALLENGE.md) | Every requirement → the artifact that satisfies it |
+| [RESEARCH.md](docs/RESEARCH.md) | Repos, papers and docs read, and what each one changed |
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the system works, in detail |
+| [ADR/001-voice-stack.md](docs/ADR/001-voice-stack.md) | Four stacks compared; why each was rejected |
+| [SCENARIO_CATALOG.md](docs/SCENARIO_CATALOG.md) | All 24 scenarios and their hypotheses |
+| [TEST_PLAN.md](docs/TEST_PLAN.md) | Staged call strategy and quality gates |
+| [RUNBOOK.md](docs/RUNBOOK.md) | Exact operating procedure for a call run |
+| [ITERATION_LOG.md](docs/ITERATION_LOG.md) | What changed after hearing early calls |
+| [ENGINEERING_JOURNAL.md](docs/ENGINEERING_JOURNAL.md) | Dated build log |
+| [COSTS.md](docs/COSTS.md) | Estimates and actuals |
+| [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Symptoms → causes → fixes |
+| [LOOM_WALKTHROUGH_SCRIPT.md](docs/LOOM_WALKTHROUGH_SCRIPT.md) | Beat-by-beat script for video 1 |
+| [AI_DEBUGGING_VIDEO_GUIDE.md](docs/AI_DEBUGGING_VIDEO_GUIDE.md) | Plan for video 2 |
+| [SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md) | Final gate before submitting |
+
+## Licence
+
+MIT — see [LICENSE](LICENSE). No code was copied from other projects; two adopted ideas are
+credited in [docs/RESEARCH.md](docs/RESEARCH.md#attribution).

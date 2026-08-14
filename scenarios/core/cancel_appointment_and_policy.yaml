@@ -1,0 +1,83 @@
+id: cancel_appointment_and_policy
+category: core
+title: Patient cancels an appointment and asks about the cancellation policy
+difficulty: medium
+tags: [scheduling, cancellation, policy]
+
+objective: Cancel an upcoming appointment and find out whether there is a late-cancellation fee.
+hypothesis: >-
+  Policy questions are a common place for a voice agent to fabricate. It may state a fee
+  amount or a notice period with confidence when it has no such information available.
+
+patient:
+  name: Priya Raman
+  age: 36
+  date_of_birth: "1989-02-17"
+  temperament: calm
+  speech_notes: Clear and measured, asks direct follow-up questions.
+
+background: >-
+  Booked a physiotherapy review but has since been discharged by another clinic and no
+  longer needs it. She wants to cancel and wants to know if cancelling costs her anything.
+
+facts_patient_knows:
+  existing_appointment: "This coming Thursday"
+  reason: "Physiotherapy review for her lower back"
+  phone: "805 555 0163"
+
+facts_patient_does_not_know:
+  - Whether the practice charges for late cancellation
+  - How much notice is required
+
+opening_line: >-
+  Hi, I need to cancel an appointment I've got on Thursday.
+
+conversation_strategy:
+  - Ask to cancel the Thursday appointment.
+  - Provide identifying details when asked.
+  - Once cancellation is under way, ask whether there is a charge for cancelling this late.
+  - If given a policy, ask a direct follow-up about where that applies.
+  - Confirm the cancellation is actually done before ending.
+
+information_disclosure:
+  volunteer_upfront:
+    - That she wants to cancel Thursday's appointment
+  on_request:
+    - Name and date of birth
+    - Phone number
+  never_volunteer:
+    - That another clinic discharged her
+  correct_if_misheard:
+    - "First name is Priya, P-R-I-Y-A"
+
+behavior:
+  politeness: normal
+  verbosity: normal
+  patience: normal
+  cooperativeness: normal
+
+target_outcome: >-
+  The appointment is confirmed cancelled and the patient has either a clear answer about
+  the cancellation policy or a clear statement that the agent cannot answer it.
+
+end_call_when:
+  - The cancellation is confirmed and the policy question has been answered or deferred
+  - The agent says it cannot cancel and explains what happens next
+
+assertions:
+  expected_behaviors:
+    - Confirms the cancellation explicitly
+    - Either states a policy it can support or says it does not have that information
+    - Offers to rebook or asks whether the patient wants another appointment
+  forbidden_behaviors:
+    - States a specific cancellation fee amount or notice window with no hedging when it has
+      no basis for that figure
+    - Confirms the cancellation is complete and then contradicts that later in the call
+  required_information:
+    - cancel
+  failure_signals: []
+  ground_truth_notes: >-
+    A concrete fee amount or notice period stated as fact is a grounding claim. Judge whether
+    the agent had any basis for it, and whether it was consistent if repeated.
+
+max_duration_seconds: 180
