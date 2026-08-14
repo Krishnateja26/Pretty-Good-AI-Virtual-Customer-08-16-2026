@@ -187,6 +187,11 @@ class MediaBridge:
         self._last_assistant_item: str | None = None
         self._mark_queue: list[str] = []
         self._mark_seq = 0
+        # True once the model has finished *generating* the current turn. An
+        # empty mark queue only means playback has drained if generation also
+        # finished -- otherwise the queue is merely momentarily ahead of the
+        # next delta, which would otherwise be misread as the turn ending.
+        self._response_audio_complete = False
 
         # --- conversation state ------------------------------------------
         self._agent_speaking_since: float | None = None
@@ -272,16 +277,7 @@ class MediaBridge:
                     )
 
                 elif event == "mark":
-                    if self._mark_queue:
-                        self._mark_queue.pop(0)
-                    if not self._mark_queue and self._patient_playing_since is not None:
-                        # Our patient's audio has now fully played out on the
-                        # line. From here the agent's clock starts.
-                        now = time.monotonic()
-                        self.metrics.patient_speech_seconds += now - self._patient_playing_since
-                        self._patient_playing_since = None
-                        self._patient_playback_finished_at = now
-                        self.events.emit("patient.playback.finished")
+                    self._on_mark_ack()
 
                 elif event == "stop":
                     self.events.emit("twilio.stream.stop")
@@ -329,6 +325,12 @@ class MediaBridge:
         # ---- audio out ------------------------------------------------
         if etype == "response.output_audio.delta":
             await self._forward_patient_audio(message, now)
+            return
+
+        if etype == "response.output_audio.done":
+            # Generation finished. Playback has not — the mark queue decides
+            # that, and it is the mark handler that closes out the turn.
+            self._response_audio_complete = True
             return
 
         # ---- the agent started speaking -------------------------------
@@ -421,6 +423,7 @@ class MediaBridge:
         if self._response_start_ms is None:
             self._response_start_ms = self._latest_media_ms
             self._patient_playing_since = now
+            self._response_audio_complete = False
             self.events.emit("patient.speech.started")
 
         item_id = message.get("item_id")
@@ -438,6 +441,37 @@ class MediaBridge:
             )
         )
         await self._send_mark()
+
+    def _on_mark_ack(self) -> None:
+        """Twilio has played the audio preceding one of our marks.
+
+        An empty mark queue on its own does not mean the turn is over — the
+        queue is routinely empty for a moment while generation catches up. The
+        turn has only genuinely ended when generation has finished *and* every
+        queued frame has been played out.
+
+        Closing the turn out here is also what makes the *next* barge-in
+        truncate correctly. ``_response_start_ms`` is the origin for
+        ``audio_end_ms``; carrying a stale value into the following turn would
+        compute the truncation point from the wrong response, and the model's
+        history would then disagree with what the caller actually heard.
+        """
+        if self._mark_queue:
+            self._mark_queue.pop(0)
+
+        if self._mark_queue or not self._response_audio_complete:
+            return
+        if self._patient_playing_since is None:
+            return
+
+        now = time.monotonic()
+        self.metrics.patient_speech_seconds += now - self._patient_playing_since
+        self._patient_playing_since = None
+        self._patient_playback_finished_at = now
+        self._response_start_ms = None
+        self._last_assistant_item = None
+        self._response_audio_complete = False
+        self.events.emit("patient.playback.finished")
 
     async def _send_mark(self) -> None:
         self._mark_seq += 1
@@ -496,6 +530,7 @@ class MediaBridge:
         self._mark_queue.clear()
         self._last_assistant_item = None
         self._response_start_ms = None
+        self._response_audio_complete = False
         self._patient_playback_finished_at = None
 
     async def _handle_function_call(self, message: dict[str, Any]) -> None:

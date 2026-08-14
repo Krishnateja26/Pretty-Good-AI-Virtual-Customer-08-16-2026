@@ -1,4 +1,4 @@
-# PGAI Tester — an automated patient that phone-tests a healthcare voice agent
+﻿# PGAI Tester — an automated patient that phone-tests a healthcare voice agent
 
 A Python bot that places real phone calls to the Pretty Good AI assessment line, plays the
 part of a patient with a specific problem, records and transcribes both sides of the
@@ -21,7 +21,7 @@ speaker separately, and writes an evaluation with transcript-anchored bug candid
 
 | | |
 | --- | --- |
-| Code | Complete — 106 tests passing, `ruff` clean |
+| Code | Complete — 122 tests passing, `ruff` clean |
 | Scenarios | 24, across 8 categories |
 | Evaluation pipeline | Complete — 3 automated layers + human verification |
 | Documentation | Complete |
@@ -257,7 +257,7 @@ under a minute.
 ## Testing
 
 ```bash
-pytest          # 106 tests
+pytest          # 122 tests
 ruff check .    # lint
 ```
 
@@ -331,7 +331,7 @@ src/pgai_tester/     the application
   artifacts/         per-call directories
 scenarios/           24 scenarios in 8 category folders
 prompts/             patient_system.md · evaluator.md
-tests/               106 tests
+tests/               122 tests
 docs/                research, architecture, ADR, runbook, iteration log, Loom scripts
 artifacts/calls/     call evidence
 ```
@@ -354,6 +354,7 @@ artifacts/calls/     call evidence
 | [LOOM_WALKTHROUGH_SCRIPT.md](docs/LOOM_WALKTHROUGH_SCRIPT.md) | Beat-by-beat script for video 1 |
 | [AI_DEBUGGING_VIDEO_GUIDE.md](docs/AI_DEBUGGING_VIDEO_GUIDE.md) | Plan for video 2 |
 | [SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md) | Final gate before submitting |
+| [FINAL_AUDIT.md](docs/FINAL_AUDIT.md) | Full repository audit: code, security, docs, submission |
 
 ## Licence
 

@@ -26,7 +26,7 @@ from rich.panel import Panel
 from rich.table import Table
 
 from pgai_tester.artifacts.store import load_all_calls
-from pgai_tester.config import ALLOWED_DESTINATIONS, get_settings, reset_settings_cache
+from pgai_tester.config import get_settings, reset_settings_cache
 from pgai_tester.evaluation.pipeline import (
     PipelineError,
     evaluate_call,
@@ -535,10 +535,6 @@ def _masked(value: str) -> str:
     if len(value) <= 8:
         return "set"
     return f"set ({value[:4]}...{value[-2:]})"
-
-
-def _allowlist_text() -> str:
-    return ", ".join(sorted(ALLOWED_DESTINATIONS))
 
 
 if __name__ == "__main__":  # pragma: no cover

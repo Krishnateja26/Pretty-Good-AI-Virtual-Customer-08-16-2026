@@ -188,13 +188,6 @@ class TwilioTelephony:
             raise TelephonyError(f"recording download produced an empty file: {destination}")
         return destination
 
-    def delete_recording(self, recording_sid: str) -> None:
-        """Remove a recording from Twilio once it is stored locally."""
-        try:
-            self._client.recordings(recording_sid).delete()
-        except TwilioRestException as exc:
-            log.warning("could not delete recording %s: %s", recording_sid, exc.msg)
-
     # ------------------------------------------------------------ checks
 
     def verify_credentials(self) -> dict[str, object]:

@@ -60,9 +60,6 @@ class MergedTranscript:
             "turns": [t.to_dict() for t in self.turns],
         }
 
-    def speaker_text(self, speaker: str) -> str:
-        return "\n".join(t.text for t in self.turns if t.speaker == speaker)
-
 
 def format_timestamp(seconds: float) -> str:
     """``MM:SS.mmm`` — the format used in bug reports so evidence is locatable."""

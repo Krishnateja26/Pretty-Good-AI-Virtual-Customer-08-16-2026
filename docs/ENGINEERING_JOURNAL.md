@@ -1,4 +1,4 @@
-# Engineering journal
+﻿# Engineering journal
 
 Dated build log. Decisions and observable evidence only.
 
@@ -128,7 +128,7 @@ common phone-agent bug structurally undetectable.
 
 **Attempted.** Test the parts where being wrong is expensive.
 
-**Happened.** 106 tests. Two real defects surfaced.
+**Happened.** 122 tests. Two real defects surfaced.
 
 **The prompt leaked the answer key.** `build_patient_prompt` was rendering the whole scenario
 including `assertions`, so the caller could see the expected agent behaviours it was meant to
@@ -145,7 +145,43 @@ after dialling costs money; found before dialling it costs nothing.
 8s. Fixed the test, not the threshold — and rewrote it to cover both sides of the boundary
 rather than one value near it.
 
-**Result.** 106 passing, `ruff check .` clean.
+**Result.** 122 passing, `ruff check .` clean.
+
+**Next.** Documentation, then the blocker.
+
+---
+
+## 2026-08-14 — Bridge review before spending money
+
+**Attempted.** Read the media bridge's state machine line by line before placing the first
+call, on the principle that a bug found by reading is cheaper than a bug found from a
+recording.
+
+**Happened.** Two defects in the playback accounting, both of which would have produced calls
+that sounded subtly wrong rather than failing loudly.
+
+1. An empty mark queue was treated as "the turn ended". It is not — the Realtime API generates
+   faster than Twilio plays, so the queue is routinely empty for a moment between deltas. Each
+   false positive would have started the agent's latency clock early and could have
+   manufactured a dead-air finding that never happened.
+2. `_response_start_ms` — the origin for `audio_end_ms` on truncation — was reset on barge-in
+   but not when a turn simply finished playing. So the *second* interruption in any call would
+   have truncated using the *first* turn's origin. That is the exact defect the barge-in work
+   was meant to prevent, reintroduced one turn later.
+
+**Change.** Added a `_response_audio_complete` flag set on `response.output_audio.done`; a
+turn now closes only when generation has finished *and* playback has drained, and closing it
+resets all three response markers together. Extracted the mark handling into `_on_mark_ack()`
+so the state machine can be driven without mocking two WebSockets.
+
+**Result.** 14 new tests in `tests/test_bridge_playback.py`, two of which fail against the old
+behaviour. `test_second_barge_in_uses_the_second_turns_origin` asserts `audio_end_ms == 20`;
+the old code produced 4080. Suite is now 122.
+
+**Worth recording.** Neither bug shows up in a transcript. They would have surfaced only as
+"the agent repeats itself after interruptions" and "our latency numbers look high" — both easy
+to misattribute to the system under test rather than to our own harness. That is the argument
+for reviewing the state machine before dialling rather than after.
 
 **Next.** Documentation, then the blocker.
 

@@ -327,21 +327,6 @@ def _load_scenario_for_call(
     )
 
 
-def collect_findings(
-    calls: list[CallArtifacts], *, verified_only: bool = False
-) -> list[tuple[str, Finding]]:
-    """Gather findings across calls for the aggregate bug report."""
-    collected: list[tuple[str, Finding]] = []
-    for call in calls:
-        if not call.has_evaluation():
-            continue
-        evaluation = CallEvaluation.model_validate(call.read_json(call.evaluation_json))
-        pool = evaluation.findings_with_evidence() if verified_only else evaluation.all_findings
-        collected.extend((call.call_id, finding) for finding in pool)
-    collected.sort(key=lambda pair: (pair[1].severity.rank, pair[0]))
-    return collected
-
-
 def find_call_dir(call_id: str, artifacts_dir: Path | None = None) -> CallArtifacts:
     artifacts = CallArtifacts(call_id, artifacts_dir)
     if not artifacts.metadata_path.exists():

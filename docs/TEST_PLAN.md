@@ -1,4 +1,4 @@
-# Test plan
+﻿# Test plan
 
 Two distinct things are being tested and it is worth keeping them apart:
 
@@ -13,7 +13,7 @@ Confusing the two produces bug reports full of our own defects. Every finding in
 
 ## Part 1 — testing the harness
 
-`pytest` · **106 tests** · all passing.
+`pytest` · **122 tests** · all passing.
 
 Coverage is concentrated where being wrong is expensive, rather than spread evenly for a
 percentage.
@@ -123,7 +123,7 @@ evidence.
 - [x] Application starts (`pgai-tester --help`, `doctor`, `dry-run` all run)
 - [x] Config validates and reports what is missing, by name
 - [x] Destination allowlist works, including near misses
-- [x] 106 tests pass
+- [x] 122 tests pass
 - [x] `ruff check .` passes
 - [x] Errors name the fix, not just the failure
 

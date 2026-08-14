@@ -106,6 +106,57 @@ def test_silence_ratio_detects_a_dead_channel(tmp_path: Path) -> None:
     assert 0.4 < stats.silence_ratio < 0.6
 
 
+def test_identical_channels_are_flagged_as_a_mono_mixdown(tmp_path: Path) -> None:
+    """Two channels with identical energy means dual-channel did not apply.
+
+    Speaker attribution rests entirely on the channels being different, so this
+    has to be caught before anything downstream trusts the transcript.
+    """
+    from pgai_tester.recording.downloader import RecordingResult, verify_channels
+
+    n = RATE
+    source = tmp_path / "mixdown.wav"
+    signal = tone(n, 9000)
+    write_stereo(source, left=signal, right=list(signal))
+
+    written = split_channels(source, tmp_path / "out", ["agent", "patient"])
+    stats = {name: channel_stats(path) for name, path in written.items()}
+    result = RecordingResult(
+        mp3_path=source,
+        wav_path=source,
+        channel_paths=written,
+        stats=stats,
+        duration_seconds=1.0,
+        channels=2,
+        warnings=[],
+    )
+
+    problems = verify_channels(result)
+    assert any("mono mixdown" in p for p in problems)
+
+
+def test_genuinely_different_channels_pass_verification(tmp_path: Path) -> None:
+    from pgai_tester.recording.downloader import RecordingResult, verify_channels
+
+    n = RATE
+    source = tmp_path / "dual.wav"
+    write_stereo(source, left=tone(n, 12000), right=[0] * n)
+
+    written = split_channels(source, tmp_path / "out", ["agent", "patient"])
+    stats = {name: channel_stats(path) for name, path in written.items()}
+    result = RecordingResult(
+        mp3_path=source,
+        wav_path=source,
+        channel_paths=written,
+        stats=stats,
+        duration_seconds=1.0,
+        channels=2,
+        warnings=[],
+    )
+
+    assert verify_channels(result) == []
+
+
 # ----------------------------------------------------------------- merging
 
 

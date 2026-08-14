@@ -112,6 +112,7 @@ def analyse_recording(artifacts: CallArtifacts, *, expected_channels: int = 2) -
         channels=info.channels,
         warnings=warnings,
     )
+    warnings.extend(verify_channels(result))
 
     artifacts.update_metadata(
         audio_duration_seconds=round(info.duration_seconds, 2),

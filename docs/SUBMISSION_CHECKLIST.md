@@ -1,4 +1,4 @@
-# Submission checklist
+﻿# Submission checklist
 
 Final gate. Work top to bottom; do not submit with anything unchecked.
 
@@ -15,7 +15,7 @@ pgai-tester verify
 - [x] Code is Python
 - [x] Clean structure, one responsibility per module
 - [x] `ruff check .` passes
-- [x] `pytest` passes (106 tests)
+- [x] `pytest` passes (122 tests)
 - [x] `README.md` — setup, run, architecture, limitations
 - [x] `docs/ARCHITECTURE.md` with a short reviewer-facing summary at the top
 - [x] `.env.example` documents every variable
