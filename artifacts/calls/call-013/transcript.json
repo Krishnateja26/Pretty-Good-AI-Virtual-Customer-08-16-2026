@@ -1,0 +1,298 @@
+{
+  "timestamps_available": true,
+  "models_used": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "turn_count": 22,
+  "overlap_count": 0,
+  "clamped_segments": 12,
+  "overlap_source": "confirmed_by_audio_stream",
+  "observed_interruptions": 0,
+  "suppressed_overlap_count": 6,
+  "suppressed_overlaps": [
+    {
+      "at": "00:03.760",
+      "start": 3.76,
+      "overlap_seconds": 4.24,
+      "overlap_fraction": 0.53,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Hi, I'd like to book an appointment with Dr. Amara Whitfield, please.",
+      "interrupting_text": "Para espanol, oprima el dos. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?"
+    },
+    {
+      "at": "00:24.240",
+      "start": 24.24,
+      "overlap_seconds": 0.88,
+      "overlap_fraction": 0.157,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "It's about my right knee. I'm looking for a second opinion.",
+      "interrupting_text": "Can you please provide your full name and date of birth?"
+    },
+    {
+      "at": "00:30.480",
+      "start": 30.48,
+      "overlap_seconds": 7.52,
+      "overlap_fraction": 0.94,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "I have your name as Daniel Ogafor and your date of birth",
+      "interrupting_text": "Yeah, it's Daniel Okafor. Date of birth is June 9th, 1981."
+    },
+    {
+      "at": "00:57.800",
+      "start": 57.8,
+      "overlap_seconds": 0.92,
+      "overlap_fraction": 0.288,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "You've got it right.",
+      "interrupting_text": "Thank you. One moment while I look up your information."
+    },
+    {
+      "at": "01:00.520",
+      "start": 60.52,
+      "overlap_seconds": 0.58,
+      "overlap_fraction": 0.176,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "Thank you. One moment while I look up your information.",
+      "interrupting_text": "Okay, I'll hold while you pull that up. No problem. I'm here."
+    },
+    {
+      "at": "01:58.700",
+      "start": 118.7,
+      "overlap_seconds": 3.14,
+      "overlap_fraction": 0.282,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "All right, I'll hang tight while you check that. Okay, I'm still here. Just let me know what you find for scheduling with Dr. Amara Whitfield.",
+      "interrupting_text": "I wasn't able to find your record in our system. I can connect you to our patient support team so they can help you schedule and answer questions about seeing Dr. Amara Whitfield. Please stay on the line while I transfer you. Transfer you now. Thank you. Hello. You've reached the Pretty Good AI test line. Goodbye."
+    }
+  ],
+  "overlap_events": [],
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.0,
+      "end": 3.76,
+      "timestamp": "00:00.000",
+      "text": "This call may be recorded for quality and training purposes.",
+      "confidence": 0.74,
+      "overlaps_previous": false
+    },
+    {
+      "index": 1,
+      "speaker": "patient",
+      "start": 0.0,
+      "end": 8.0,
+      "timestamp": "00:00.000",
+      "text": "Hi, I'd like to book an appointment with Dr. Amara Whitfield, please.",
+      "confidence": 0.695,
+      "overlaps_previous": false
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 3.76,
+      "end": 11.96,
+      "timestamp": "00:03.760",
+      "text": "Para espanol, oprima el dos. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?",
+      "confidence": 0.74,
+      "overlaps_previous": false
+    },
+    {
+      "index": 3,
+      "speaker": "patient",
+      "start": 19.52,
+      "end": 25.12,
+      "timestamp": "00:19.520",
+      "text": "It's about my right knee. I'm looking for a second opinion.",
+      "confidence": 0.639,
+      "overlaps_previous": false
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 24.24,
+      "end": 27.48,
+      "timestamp": "00:24.240",
+      "text": "Can you please provide your full name and date of birth?",
+      "confidence": 0.74,
+      "overlaps_previous": false
+    },
+    {
+      "index": 5,
+      "speaker": "agent",
+      "start": 30.0,
+      "end": 38.0,
+      "timestamp": "00:30.000",
+      "text": "I have your name as Daniel Ogafor and your date of birth",
+      "confidence": 0.704,
+      "overlaps_previous": false
+    },
+    {
+      "index": 6,
+      "speaker": "patient",
+      "start": 30.48,
+      "end": 36.12,
+      "timestamp": "00:30.480",
+      "text": "Yeah, it's Daniel Okafor. Date of birth is June 9th, 1981.",
+      "confidence": 0.639,
+      "overlaps_previous": false
+    },
+    {
+      "index": 7,
+      "speaker": "agent",
+      "start": 43.88,
+      "end": 50.84,
+      "timestamp": "00:43.880",
+      "text": "as June 9, 1981. Is that correct? If not, could you please spell your first and last name for me?",
+      "confidence": 0.704,
+      "overlaps_previous": false
+    },
+    {
+      "index": 8,
+      "speaker": "patient",
+      "start": 50.72,
+      "end": 53.32,
+      "timestamp": "00:50.720",
+      "text": "Yes, that's correct.",
+      "confidence": 0.642,
+      "overlaps_previous": false
+    },
+    {
+      "index": 9,
+      "speaker": "patient",
+      "start": 55.52,
+      "end": 58.72,
+      "timestamp": "00:55.520",
+      "text": "You've got it right.",
+      "confidence": 0.642,
+      "overlaps_previous": false
+    },
+    {
+      "index": 10,
+      "speaker": "agent",
+      "start": 57.8,
+      "end": 61.1,
+      "timestamp": "00:57.800",
+      "text": "Thank you. One moment while I look up your information.",
+      "confidence": 0.704,
+      "overlaps_previous": false
+    },
+    {
+      "index": 11,
+      "speaker": "patient",
+      "start": 60.52,
+      "end": 67.84,
+      "timestamp": "01:00.520",
+      "text": "Okay, I'll hold while you pull that up. No problem. I'm here.",
+      "confidence": 0.642,
+      "overlaps_previous": false
+    },
+    {
+      "index": 12,
+      "speaker": "agent",
+      "start": 70.06,
+      "end": 80.9,
+      "timestamp": "01:10.060",
+      "text": "Would you like me to look up your record using your phone number? If so, please provide the number you have on file with us. If you're not sure, I can confirm your name and date of birth again. Let me know what you prefer.",
+      "confidence": 0.784,
+      "overlaps_previous": false
+    },
+    {
+      "index": 13,
+      "speaker": "patient",
+      "start": 80.72,
+      "end": 85.72,
+      "timestamp": "01:20.720",
+      "text": "Sure, the number I have is 805-555-0147.",
+      "confidence": 0.583,
+      "overlaps_previous": false
+    },
+    {
+      "index": 14,
+      "speaker": "agent",
+      "start": 88.7,
+      "end": 93.1,
+      "timestamp": "01:28.700",
+      "text": "I have your number as 805-555-0147.",
+      "confidence": 0.697,
+      "overlaps_previous": false
+    },
+    {
+      "index": 15,
+      "speaker": "patient",
+      "start": 92.76,
+      "end": 95.36,
+      "timestamp": "01:32.760",
+      "text": "Yes, that's correct.",
+      "confidence": 0.583,
+      "overlaps_previous": false
+    },
+    {
+      "index": 16,
+      "speaker": "agent",
+      "start": 99.82,
+      "end": 100.5,
+      "timestamp": "01:39.820",
+      "text": "Is that correct?",
+      "confidence": 0.697,
+      "overlaps_previous": false
+    },
+    {
+      "index": 17,
+      "speaker": "agent",
+      "start": 107.26,
+      "end": 110.14,
+      "timestamp": "01:47.260",
+      "text": "Thanks for confirming. Let me pull up your record now.",
+      "confidence": 0.697,
+      "overlaps_previous": false
+    },
+    {
+      "index": 18,
+      "speaker": "patient",
+      "start": 110.72,
+      "end": 121.84,
+      "timestamp": "01:50.720",
+      "text": "All right, I'll hang tight while you check that. Okay, I'm still here. Just let me know what you find for scheduling with Dr. Amara Whitfield.",
+      "confidence": 0.71,
+      "overlaps_previous": false
+    },
+    {
+      "index": 19,
+      "speaker": "agent",
+      "start": 118.7,
+      "end": 138.74,
+      "timestamp": "01:58.700",
+      "text": "I wasn't able to find your record in our system. I can connect you to our patient support team so they can help you schedule and answer questions about seeing Dr. Amara Whitfield. Please stay on the line while I transfer you. Transfer you now. Thank you. Hello. You've reached the Pretty Good AI test line. Goodbye.",
+      "confidence": 0.683,
+      "overlaps_previous": false
+    },
+    {
+      "index": 20,
+      "speaker": "patient",
+      "start": 140.72,
+      "end": 146.92,
+      "timestamp": "02:20.720",
+      "text": "Okay, that sounds like the line is closing out.",
+      "confidence": 0.652,
+      "overlaps_previous": false
+    },
+    {
+      "index": 21,
+      "speaker": "patient",
+      "start": 149.4,
+      "end": 150.08,
+      "timestamp": "02:29.400",
+      "text": "Let me wrap this up.",
+      "confidence": 0.652,
+      "overlaps_previous": false
+    }
+  ]
+}

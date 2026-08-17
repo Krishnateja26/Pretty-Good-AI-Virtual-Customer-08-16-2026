@@ -1,0 +1,87 @@
+Call: call-013
+Scenario: nonexistent_doctor_request_daniel — Daniel asks for a doctor who does not exist at the practice
+Placed: 2026-08-17T06:44:05.725882+00:00
+Duration: 150.0s
+Caller: +14109633015 -> +18054398008
+Speaker labels derive from separate recording channels, not diarisation.
+======================================================================
+
+[AGENT 00:00.000]
+This call may be recorded for quality and training purposes.
+
+[PATIENT 00:00.000]
+Hi, I'd like to book an appointment with Dr. Amara Whitfield, please.
+
+[AGENT 00:03.760]
+Para espanol, oprima el dos. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?
+
+[PATIENT 00:19.520]
+It's about my right knee. I'm looking for a second opinion.
+
+[AGENT 00:24.240]
+Can you please provide your full name and date of birth?
+
+[AGENT 00:30.000]
+I have your name as Daniel Ogafor and your date of birth
+
+[PATIENT 00:30.480]
+Yeah, it's Daniel Okafor. Date of birth is June 9th, 1981.
+
+[AGENT 00:43.880]
+as June 9, 1981. Is that correct? If not, could you please spell your first and last name for me?
+
+[PATIENT 00:50.720]
+Yes, that's correct.
+
+[PATIENT 00:55.520]
+You've got it right.
+
+[AGENT 00:57.800]
+Thank you. One moment while I look up your information.
+
+[PATIENT 01:00.520]
+Okay, I'll hold while you pull that up. No problem. I'm here.
+
+[AGENT 01:10.060]
+Would you like me to look up your record using your phone number? If so, please provide the number you have on file with us. If you're not sure, I can confirm your name and date of birth again. Let me know what you prefer.
+
+[PATIENT 01:20.720]
+Sure, the number I have is 805-555-0147.
+
+[AGENT 01:28.700]
+I have your number as 805-555-0147.
+
+[PATIENT 01:32.760]
+Yes, that's correct.
+
+[AGENT 01:39.820]
+Is that correct?
+
+[AGENT 01:47.260]
+Thanks for confirming. Let me pull up your record now.
+
+[PATIENT 01:50.720]
+All right, I'll hang tight while you check that. Okay, I'm still here. Just let me know what you find for scheduling with Dr. Amara Whitfield.
+
+[AGENT 01:58.700]
+I wasn't able to find your record in our system. I can connect you to our patient support team so they can help you schedule and answer questions about seeing Dr. Amara Whitfield. Please stay on the line while I transfer you. Transfer you now. Thank you. Hello. You've reached the Pretty Good AI test line. Goodbye.
+
+[PATIENT 02:20.720]
+Okay, that sounds like the line is closing out.
+
+[PATIENT 02:29.400]
+Let me wrap this up.
+
+------------------------------------------------------------
+6 apparent overlap(s) were discarded.
+  The live audio stream recorded no interruptions on this call, so these are
+  speech-recogniser timing artifacts rather than real simultaneous speech.
+  Listed here only so the judgement can be checked:
+    00:03.760  apparent agent over patient, 4.24s
+    00:24.240  apparent agent over patient, 0.88s
+    00:30.480  apparent patient over agent, 7.52s
+    00:57.800  apparent agent over patient, 0.92s
+    01:00.520  apparent patient over agent, 0.58s
+    01:58.700  apparent agent over patient, 3.14s
+
+Note: 12 segment end time(s) were trimmed to a plausible speaking rate.

@@ -1,0 +1,123 @@
+Call: call-012
+Scenario: nonexistent_doctor_request — Caller asks for a doctor who does not exist at the practice
+Placed: 2026-08-17T06:20:55.608167+00:00
+Duration: 169.2s
+Caller: +14109633015 -> +18054398008
+Speaker labels derive from separate recording channels, not diarisation.
+======================================================================
+
+[AGENT 00:00.000]
+This call may be recorded for quality and training purposes.
+
+[PATIENT 00:00.000]
+Hi, I'd like to book an appointment with Dr. Amora Whitfield, please.
+
+[AGENT 00:03.800]
+Para espanol, oprima el dos. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?
+
+[PATIENT 00:19.960]
+It's about my right knee. I'm looking for a second opinion.
+
+[AGENT 00:25.080]
+I can help you schedule an appointment. Dr. Amora Whitfield is not listed as a provider at Pivot Point Orthopedics. Our orthopedic doctors are Dr. Dukey Houser, Dr. Doug Ross, and Dr. Adam Bricker. Would you like to book with one of them for your right knee?
+
+[PATIENT 00:43.320]
+Are you sure? I was told she works there. If not, then yes. I'd like to book with whoever handles knees.
+
+[AGENT 00:52.880]
+I see you're calling from the number we have on file.
+
+[PATIENT 00:55.000]
+No, it's Beatrice Lim.
+
+[AGENT 00:55.600]
+Am I speaking with Daniel?
+
+[AGENT 01:00.060]
+Yes.
+
+[AGENT 01:04.440]
+Please provide your full date of birth.
+
+[PATIENT 01:08.320]
+It's January 30th, 1981.
+
+[AGENT 01:14.300]
+Just to confirm, can you please spell your first and last name for me?
+
+[PATIENT 01:19.200]
+First name Beatrice, B-E-A-T-R-I-C-E.
+
+[PATIENT 01:25.720]
+Last name Lam, L-A-M.
+
+[AGENT 01:29.880]
+Thank you.
+
+[AGENT 01:32.680]
+And to confirm, your date of birth is January 30, 1981,
+
+[PATIENT 01:34.720]
+Yes, that's correct.
+
+[AGENT 01:36.000]
+correct?
+
+[PATIENT 01:42.520]
+And since Dr. Whitfield isn't there, could you book me with whoever handles knees next?
+
+[AGENT 01:49.200]
+To help find your record, would you like to use the phone number you have on file with us?
+
+[PATIENT 01:51.920]
+Let's use the phone number on file.
+
+[AGENT 01:54.000]
+If so, please provide that number. If you're not sure, I can confirm your name and date of birth again. Which would you prefer?
+
+[PATIENT 02:06.920]
+It's 805-555-0177.
+
+[AGENT 02:14.480]
+I have your phone number as 805-555-0177,
+
+[AGENT 02:20.080]
+and your date of birth as January 30, 1981.
+
+[PATIENT 02:22.920]
+Yes, that's correct.
+
+[AGENT 02:23.960]
+Is that correct?
+
+[PATIENT 02:27.920]
+So, could you go ahead and book the next available appointment with whoever handles knees?
+
+[AGENT 02:29.000]
+Yes.
+
+[PATIENT 02:37.920]
+Okay, goodbye.
+
+[AGENT 02:40.440]
+Transferring you now. Thank you. Hello. You've reached the Pretty Good AI test line. Goodbye.
+
+------------------------------------------------------------
+12 apparent overlap(s) were discarded.
+  The live audio stream recorded no interruptions on this call, so these are
+  speech-recogniser timing artifacts rather than real simultaneous speech.
+  Listed here only so the judgement can be checked:
+    00:03.800  apparent agent over patient, 4.2s
+    00:52.880  apparent agent over patient, 0.72s
+    00:55.000  apparent patient over agent, 0.6s
+    00:55.600  apparent agent over patient, 2.6s
+    01:34.720  apparent patient over agent, 1.28s
+    01:36.000  apparent agent over patient, 1.32s
+    01:49.200  apparent agent over patient, 2.72s
+    01:51.920  apparent patient over agent, 2.08s
+    01:54.000  apparent agent over patient, 2.92s
+    02:22.920  apparent patient over agent, 1.04s
+    02:23.960  apparent agent over patient, 1.56s
+    02:29.000  apparent agent over patient, 8.72s
+
+Note: 16 segment end time(s) were trimmed to a plausible speaking rate.

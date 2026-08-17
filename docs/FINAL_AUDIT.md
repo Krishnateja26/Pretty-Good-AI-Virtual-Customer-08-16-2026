@@ -1,7 +1,8 @@
 # Final audit
 
-Full repository review, 2026-08-14. Every claim here was checked by running something, not by
-reading. Where a check could not be performed, it says so.
+Full repository review, 2026-08-14; updated after live calls on 2026-08-17. Every claim here
+was checked by running something, not by reading. Where a check could not be performed, it
+says so.
 
 ---
 
@@ -12,12 +13,12 @@ Full traceability matrix in [CHALLENGE.md](CHALLENGE.md). Summary:
 | | Count |
 | --- | --- |
 | Requirements satisfied | 26 |
-| Requirements blocked on telephony credentials | 6 |
+| Requirements blocked on telephony credentials | 0 |
 | Requirements blocked on a human (Loom recordings) | 2 |
 
-`pgai-tester verify` reports **11/15** automated checks passing. The four failures are all
-call evidence — ≥10 calls, recordings, transcripts, evaluations — which is exactly the blocked
-set and nothing else.
+`pgai-tester verify` reports **15/15** automated checks passing: 12 complete calls, 12 MP3
+recordings, 12 transcripts, 12 evaluations, populated bug report, single caller number, and
+only the assessment number dialled.
 
 ## 2 · Code audit
 
@@ -86,10 +87,9 @@ manager with a bounded shutdown. Recording downloads stream to disk rather than 
 
 ## 4 · Voice audit
 
-**BLOCKED — requires Twilio credentials, an OpenAI API key, and a public tunnel.**
-
-Cannot be performed in this environment. The audio path has been verified as far as is
-possible without a phone line:
+**Performed with live Twilio/OpenAI calls.** Calls `call-002` through `call-013` are complete
+evidence calls with MP3 recordings and per-speaker transcripts. The audio path was verified
+with:
 
 - Session config matches the documented GA schema (`session.type: realtime`,
   `audio.input.format: audio/pcmu`, `semantic_vad` turn detection)
@@ -97,9 +97,9 @@ possible without a phone line:
 - The playback and barge-in state machine is covered by 14 tests
 - The rendered patient prompt was read in full and reviewed for naturalness
 
-What still needs a human ear, per [RUNBOOK.md](RUNBOOK.md) Stage B: whether the caller
-actually *sounds* like a person, whether turn-taking feels right, and whether the goodbye
-lands cleanly. No amount of offline testing substitutes for listening to the recording.
+Human listening was part of the loop. It caught several issues the automatic evaluator either
+missed or under-ranked: the caller-ID/Daniel privacy leak, transcript-alignment false
+positives, failed handoffs, and dropped fallback scheduling flows.
 
 ## 5 · Documentation audit
 
@@ -110,11 +110,12 @@ Followed the README from a clean state:
 - [x] `pytest` → 143 passed
 - [x] `ruff check .` → All checks passed
 - [x] `pgai-tester --help` renders every documented command
-- [x] `pgai-tester validate-scenarios` → 24 valid
+- [x] `pgai-tester validate-scenarios` → 28 valid
 - [x] `pgai-tester dry-run --scenario weekend_appointment_request` renders the full prompt
-- [x] `pgai-tester doctor` names all five missing values and exits 1
-- [x] `pgai-tester verify` → 11/15, exits 1
-- [x] `pgai-tester report` → "no evaluated calls yet", exits 1
+- [x] `pgai-tester doctor` passes with the live `.env`
+- [x] `pgai-tester verify` → 15/15, exits 0
+- [x] `pgai-tester report` regenerated the full automatic candidate report; `BUG_REPORT.md`
+      was then curated to human-reviewed findings
 - [x] `python scripts/generate_scenario_catalog.py` regenerates the catalogue
 - [x] Every relative link in README and docs resolves
 - [x] No absolute path is required at runtime — paths derive from the package location
@@ -138,12 +139,12 @@ code found the barge-in bugs, but only real audio found the transcript-timing on
 | Architecture doc | ✅ |
 | `.env.example` | ✅ |
 | No committed secrets | ✅ |
-| ≥10 call transcripts | ⛔ BLOCKED — requires telephony credentials |
-| ≥10 recordings in MP3/OGG | ⛔ BLOCKED — requires telephony credentials |
-| Bug report | ⚠️ Method documented; findings require calls |
+| ≥10 call transcripts | ✅ 12 complete transcripts |
+| ≥10 recordings in MP3/OGG | ✅ 12 MP3 recordings |
+| Bug report | ✅ Generated from 12 evaluated calls |
 | Loom walkthrough | ⚠️ Script ready; recording is a human task |
 | Loom AI-debugging video | ⚠️ Plan ready; recording is a human task |
-| Public GitHub repo | ⚠️ Repo clean and committed; pushing is a human task |
+| Public GitHub repo | ⚠️ Pushing/public repo creation is the remaining GitHub task |
 | Single caller number | ✅ Enforced in code, verified by `pgai-tester verify` |
 
 ## 7 · What I would do differently with more time
@@ -165,16 +166,13 @@ Recorded honestly rather than as a list of features:
 
 ## 8 · Overall
 
-Everything that can be built and verified without a phone line is done and checked. The
-project is blocked on exactly one thing — credentials — and every document says so in the
-same terms rather than implying otherwise.
+Everything that can be built and verified in the repository is done and checked. The project
+is no longer blocked on telephony credentials; the remaining work is external submission work:
+push to public GitHub, record the two Loom videos, and attach receipts.
 
 Nothing has been fabricated. There are no invented transcripts, recordings, findings, latency
 figures, costs or Loom links anywhere in this repository. The value of this submission is that
 its claims are checkable, and inventing evidence would have destroyed precisely that.
 
-**Next command:**
-
-```bash
-cp .env.example .env   # fill in five values, then: pgai-tester doctor
-```
+**Next command:** `pgai-tester verify`, then push the repository and record the two Loom
+videos.

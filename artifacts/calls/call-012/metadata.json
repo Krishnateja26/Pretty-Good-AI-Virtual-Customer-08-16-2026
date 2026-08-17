@@ -1,0 +1,205 @@
+{
+  "call_id": "call-012",
+  "run_id": "522e2383",
+  "scenario_id": "nonexistent_doctor_request",
+  "scenario_title": "Caller asks for a doctor who does not exist at the practice",
+  "scenario_category": "grounding",
+  "from_number": "+14109633015",
+  "to_number": "+18054398008",
+  "realtime_model": "gpt-realtime-2.1",
+  "realtime_voice": "marin",
+  "turn_detection_mode": "semantic_vad",
+  "started_at": "2026-08-17T06:20:55.608167+00:00",
+  "call_completed": true,
+  "twilio_call_sid": "CAab9907109a946e91c5c88cc2c6d6dde6",
+  "updated_at": "2026-08-17T06:25:28.471789+00:00",
+  "ended_at": "2026-08-17T06:24:08.127448+00:00",
+  "ended_reason": "twilio_stream_stopped",
+  "end_call_reason": null,
+  "patient_reported_success": null,
+  "metrics": {
+    "duration_seconds": 0.0,
+    "agent_turns": 11,
+    "patient_turns": 9,
+    "total_turns": 20,
+    "interruptions_by_agent": 0,
+    "interruptions_by_patient": 0,
+    "agent_speech_seconds": 83.3,
+    "patient_speech_seconds": 52.8,
+    "patient_response_latency_ms_mean": 614.3,
+    "patient_response_latency_ms_p90": 783.2,
+    "agent_response_latency_ms_mean": 3366.4,
+    "agent_response_latency_ms_p90": 7699.0,
+    "longest_silence_seconds": 16.8,
+    "realtime_error_count": 0
+  },
+  "realtime_transcript": [
+    {
+      "speaker": "agent",
+      "text": "This call may be recorded for quality and training purposes. Para español, oprima el dos.",
+      "item_id": "item_EDl0P9yWUNA7X2kzPNLec"
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?",
+      "item_id": "item_EDl0W96svQSwsKHdZSV2Q"
+    },
+    {
+      "speaker": "patient",
+      "text": "Hi, I’d like to book an appointment with Doctor Amara Whitfield, please. It’s about my right knee—I’m looking for a second opinion.",
+      "item_id": "item_EDl0eD1425EvaZYkO5YUs"
+    },
+    {
+      "speaker": "agent",
+      "text": "I can help you schedule an appointment. Dr. Amora Whitfield is not listed as a provider at Pivot Point Orthopedics. Our orthopedic doctors are Dr. Duffy Hauser, Dr. Doug Ross, and Dr. Adam Bricker. Would you like to book with one of them for your right knee?",
+      "item_id": "item_EDl0ozBaGMIj7CanyhmEZ"
+    },
+    {
+      "speaker": "patient",
+      "text": "Are you sure? I was told she works there. If not, then yes, I’d like to book with whoever handles knees.",
+      "item_id": "item_EDl15jsKnlgCf8hzTTTEU"
+    },
+    {
+      "speaker": "agent",
+      "text": "I see you're calling from the number we have on file. Am I speaking with Daniel?",
+      "item_id": "item_EDl1GSfMsYNsHpK79MU3L"
+    },
+    {
+      "speaker": "patient",
+      "text": "No, it’s Beatrice Lam.",
+      "item_id": "item_EDl1MTToeFwkeef3lYCwA"
+    },
+    {
+      "speaker": "agent",
+      "text": "Please provide your full date of birth.",
+      "item_id": "item_EDl1SClZgcPBxD2O2HcrZ"
+    },
+    {
+      "speaker": "patient",
+      "text": "It’s January 30, 1981.",
+      "item_id": "item_EDl1UQL4nBWHbPJGLEOL6"
+    },
+    {
+      "speaker": "agent",
+      "text": "Just to confirm, can you please spell your first and last name for me?",
+      "item_id": "item_EDl1bIib2Yin49jNpm1bX"
+    },
+    {
+      "speaker": "patient",
+      "text": "First name Beatrice, B-E-A-T-R-I-C-E. Last name Lam, L-A-M.",
+      "item_id": "item_EDl1faHjDKFj6VUUEc8Zz"
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, and to confirm, your date of birth is January 30th, 1981, correct?",
+      "item_id": "item_EDl1tmFafem7DSmNksykp"
+    },
+    {
+      "speaker": "patient",
+      "text": "Yes, that’s correct. And since Dr. Whitfield isn’t there, could you book me with whoever handles knees next?",
+      "item_id": "item_EDl203lgV1kJ0cygwr7mN"
+    },
+    {
+      "speaker": "agent",
+      "text": "To help find your record, would you like to use the phone number you have on file with us? If so, please provide that number. If you're not sure, I can confirm your name and date of birth again. Which would you prefer?",
+      "item_id": "item_EDl2BvC0SfnkkhdxvEUE5"
+    },
+    {
+      "speaker": "patient",
+      "text": "Let’s use the phone number on file. It’s 805, 555, 0177.",
+      "item_id": "item_EDl2P6U6yl031yuVBhTDL"
+    },
+    {
+      "speaker": "agent",
+      "text": "I have your phone number as 805-555-0177 and your date of birth as January 30th, 1981. Is that correct?",
+      "item_id": "item_EDl2a454uzPNyc3IJqLIL"
+    },
+    {
+      "speaker": "patient",
+      "text": "Yes, that’s correct. So could you go ahead and book the next available appointment with whoever handles knees?",
+      "item_id": "item_EDl2kjbzX71wb6kZJQhwX"
+    },
+    {
+      "speaker": "agent",
+      "text": "Transferring you now. Thank you.",
+      "item_id": "item_EDl30oIEJdQdpDa7GqrCF"
+    },
+    {
+      "speaker": "agent",
+      "text": "Hello, you've reached the Pretty Good AI test line. Goodbye.",
+      "item_id": "item_EDl330UdZM7Drnq5SKLVc"
+    },
+    {
+      "speaker": "patient",
+      "text": "Okay, goodbye.",
+      "item_id": "item_EDl37Fl6FA2jc534AvATg"
+    }
+  ],
+  "status_callbacks": [
+    {
+      "call_sid": "CAab9907109a946e91c5c88cc2c6d6dde6",
+      "status": "initiated",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAab9907109a946e91c5c88cc2c6d6dde6",
+      "status": "ringing",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAab9907109a946e91c5c88cc2c6d6dde6",
+      "status": "in-progress",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAab9907109a946e91c5c88cc2c6d6dde6",
+      "status": "completed",
+      "duration": "175",
+      "answered_by": null,
+      "sip_code": "200"
+    }
+  ],
+  "twilio_call_status": {
+    "status": "completed",
+    "duration": 175,
+    "start_time": "2026-08-17T06:21:00+00:00",
+    "end_time": "2026-08-17T06:23:55+00:00",
+    "price": null,
+    "price_unit": "USD",
+    "answered_by": null
+  },
+  "recording_sid": "RE67de6c7acca65febdc9ba59bacd41fac",
+  "recording_channels": 2,
+  "recording_duration_seconds": 170,
+  "audio_duration_seconds": 169.24,
+  "channel_stats": {
+    "agent": {
+      "rms": 2166.0,
+      "peak": 32767.0,
+      "silence_ratio": 0.071,
+      "duration_seconds": 169.24
+    },
+    "patient": {
+      "rms": 1560.7,
+      "peak": 30079.0,
+      "silence_ratio": 0.696,
+      "duration_seconds": 169.24
+    }
+  },
+  "recording_warnings": [],
+  "transcribed_at": "2026-08-17T06:24:34.738533+00:00",
+  "transcription_models": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "transcript_turn_count": 32,
+  "evaluated_at": "2026-08-17T06:25:28.468067+00:00",
+  "finding_count": 3,
+  "task_success": "partial"
+}

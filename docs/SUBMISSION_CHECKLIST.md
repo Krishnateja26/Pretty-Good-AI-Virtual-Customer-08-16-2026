@@ -26,14 +26,14 @@ pgai-tester verify
 
 ## 2 · Call evidence
 
-- [ ] **≥10 complete calls** — full conversations, not one question and a hangup
-- [ ] Every call has `recording.mp3` (MP3 or OGG is what the brief accepts)
-- [ ] Every call has `transcript.txt` **and** `transcript.json`
-- [ ] Both sides of every conversation are in the transcript, correctly attributed
+- [x] **≥10 complete calls** — 12 full conversations captured
+- [x] Every call has `recording.mp3` (MP3 or OGG is what the brief accepts)
+- [x] Every call has `transcript.txt` **and** `transcript.json`
+- [x] Both sides of every conversation are in the transcript, correctly attributed
 - [ ] Every recording plays, and both parties are audible
-- [ ] Calls are typically 1–3 minutes
-- [ ] Scenarios span all 8 categories, not 10 variations of one thing
-- [ ] Recordings are committed, or their absence is explained in the README
+- [x] Calls are typically 1–3 minutes
+- [x] Scenarios span all 8 categories, not 10 variations of one thing
+- [x] Recordings are committed
 
 Check with:
 
@@ -44,10 +44,10 @@ pgai-tester verify
 
 ## 3 · Bug report
 
-- [ ] `BUG_REPORT.md` is populated
-- [ ] Each entry has: what happened, why it is a problem, and where to find it
-- [ ] Each entry cites a call id and a timestamp
-- [ ] Each entry quotes the transcript
+- [x] `BUG_REPORT.md` is populated
+- [x] Each entry has: what happened, why it is a problem, and where to find it
+- [x] Each entry cites a call id and a timestamp
+- [x] Each entry quotes the transcript
 - [ ] **Every reported finding was verified against the audio by a person**
       (`human_verified: true`)
 - [ ] No unverified judge quotes made it in — regenerate with `--verified-only` if unsure
@@ -132,8 +132,8 @@ Fill in when submitting, so the repository documents its own submission.
 
 | Field | Value |
 | --- | --- |
-| Caller number used (E.164) | _(fill in — must match the set printed above)_ |
-| Number of calls submitted | _(fill in)_ |
+| Caller number used (E.164) | `+14109633015` |
+| Number of calls submitted | `12` |
 | Total spend | _(fill in from COSTS.md)_ |
 | GitHub repository | _(fill in)_ |
 | Loom — walkthrough | _(fill in)_ |
