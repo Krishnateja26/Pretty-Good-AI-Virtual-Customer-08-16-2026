@@ -1,0 +1,82 @@
+Hi, I am Krishna Teja.
+
+I built an automated phone tester that behaves like a patient speaking with the Pretty Good AI voice agent.
+
+It places real Twilio calls to the assessment line, uses OpenAI Realtime to speak as the patient, records both sides of the call, transcribes the conversation, and writes bug candidates that are tied back to the transcript.
+
+The main tools I used are Twilio, FastAPI, OpenAI Realtime, Whisper transcription, and an LLM judge.
+
+Twilio is used to place the outbound phone call, connect to the Pretty Good AI assessment line, stream the live audio, and save a dual-channel recording. The dual-channel recording is important because the agent and the patient are stored separately.
+
+FastAPI is the local server. It receives Twilio's media stream, handles the WebSocket connection, and bridges the phone audio between Twilio and OpenAI Realtime.
+
+OpenAI Realtime is used as the simulated patient voice. It listens to the agent and responds naturally in real time based on the selected scenario.
+
+Whisper transcription is used after the call. The app downloads the recording, separates the two speaker channels, and transcribes each channel separately so the transcript clearly shows what the patient said and what the agent said.
+
+The LLM judge is used after the transcript is created. I used the configured judge model to look for higher-level conversation problems that simple rules might miss. It checks the transcript against the scenario expectations, but I do not trust it blindly. Any quote from the judge is checked back against the transcript, and the final bug report is human-reviewed after listening to the recordings.
+
+The flow is simple. Twilio handles the outbound phone call and dual-channel recording. FastAPI receives the Twilio media stream locally. OpenAI Realtime is the simulated patient voice. After the call, the app downloads the recording, separates the two speakers, transcribes each channel, and runs the evaluation.
+
+The scenarios are YAML files. They define who the patient is, what they know, what they should only reveal when asked, and what a correct agent should do.
+
+I used 28 scenarios for the submitted evidence run, and I added one extra Daniel referral scenario for this Loom demo.
+
+The important design choice is staged disclosure. The patient does not dump every fact at the beginning, because real callers usually answer one question at a time. This makes the call more natural, and it also helps reveal memory, identity, and clarification problems.
+
+I can run one call from the terminal. Before dialing, I run the doctor check.
+
+The doctor command checks whether the environment is ready before spending money on a call. It verifies the local server, the public tunnel, Twilio credentials, caller ID ownership, the allowed assessment number, and scenario validity. If something is wrong, it fails before placing a paid phone call.
+
+For this demo, I can run:
+
+.\.venv\Scripts\pgai-tester.exe doctor
+
+Then I can run the fresh Daniel demo call:
+
+.\.venv\Scripts\pgai-tester.exe call --scenario referral_second_opinion_daniel
+
+For the submitted evidence, I already completed 12 calls. Each call creates the same folder structure. Inside each call folder, there is the recording, transcript, metadata, evaluation file, and scenario file used for that exact call.
+
+Evaluation has three automated layers, then human review.
+
+First, deterministic checks catch things like dead air, repeated identity questions, interruptions, and broken call flow.
+
+Second, each scenario has its own expected and forbidden behavior. That checks whether the agent actually completed the task for that specific patient situation.
+
+Third, an LLM judge looks for higher-level bugs in the conversation. But its quotes are checked back against the transcript, and I listened to the recordings before putting the strongest issues into the final bug report.
+
+The strongest bug was a privacy issue.
+
+After Daniel became associated with my caller ID, later callers from the same phone number were greeted as Daniel before identity verification. That matters because households share phone numbers. A spouse, parent, child, caregiver, or roommate could call from the same line. The agent should ask who is calling before naming a patient.
+
+Other findings included a fabricated date of birth in a new-patient flow, unnecessary patient-record lookup for a general insurance question, dropped fallback scheduling after a nonexistent doctor request, broken transfers to the test line, and one date clarification issue.
+
+Everything in the bug report points back to the call transcript and audio, so the findings are not just guesses. They are tied to real call evidence.
+
+For the video, I will show the important files:
+
+README.md explains the project and the flow.
+
+.env.example shows the safe configuration template. The real .env file is not committed.
+
+scenarios/core/referral_second_opinion_daniel.yaml is the fresh Loom demo scenario.
+
+artifacts/calls contains the completed call evidence.
+
+BUG_REPORT.md is the final human-reviewed bug report.
+
+Important Loom note:
+
+If the live demo call finishes and the terminal prints a harmless shutdown or bridge-cancelled message after the recording is already downloaded and evaluated, I should not end the video on that error text. I should either stop the screen recording after showing the completed artifacts, or clear the terminal and then show the call folder, transcript, recording, and bug report.
+
+The clean ending for the Loom is to show:
+
+1. The call artifact folder.
+2. The transcript.
+3. The evaluation file.
+4. BUG_REPORT.md.
+
+Then say:
+
+This is the full loop: define the patient scenario, run the call, collect the recording and transcript, evaluate the conversation, listen to the evidence, and write only the strongest verified bugs into the final report.
