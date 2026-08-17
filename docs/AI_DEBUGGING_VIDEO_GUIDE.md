@@ -1,163 +1,136 @@
-# Loom video 2 — AI-assisted debugging
+# Loom video 2 - prompt engineering and AI debugging
 
-**Hard limit: 3 minutes. Webcam on. Public link.**
+Target: under 3 minutes, webcam on, public link.
 
-What the brief asks for:
+This video should show how you used AI while building the tester. The best story is not
+"AI wrote the code." The better story is: you listened to calls, noticed a real problem,
+changed prompts/scenarios/evaluation, and verified the next run.
 
-> A second screen recording of you prompting the AI to debug and fix your code. We want to see
-> clearly how you iteratively solve a problem using AI, and what prompts you use at each step.
+## Files to open before recording
 
-The emphasis is on **iteratively** and **what prompts you use**. So the video is about your
-prompting technique, not about the bug. A single prompt that produces a perfect fix is a
-worse video than three prompts that visibly narrow the problem down.
+- `prompts/patient_system.md`
+- `scenarios/core/referral_second_opinion_daniel.yaml`
+- `BUG_REPORT.md`
+- `artifacts/calls/call-005/transcript.txt`
+- `artifacts/calls/call-013/transcript.txt`
+- `docs/ITERATION_LOG.md`
 
-## Rules
+## Main story to tell
 
-- **Use a real bug.** Do not stage one. A rehearsed debugging session is obvious on camera and
-  it is the opposite of what they asked for.
-- **Show a prompt that does not fully work.** The correction is the interesting part. An AI
-  that is right first time demonstrates nothing about how you work.
-- **Show the verification.** A fix you did not test is a guess.
+The project improved because the calls exposed problems:
 
----
+- Early calls showed the patient sometimes answered too neatly, so the scenario format uses
+  staged disclosure.
+- Mini realtime was tested, but the regular realtime model sounded more natural, so final
+  evidence calls used `gpt-realtime-2.1`.
+- The evaluator produced false positives, so findings were treated as candidates until audio
+  review.
+- Reusing the same caller ID with different callers exposed the Daniel privacy bug.
+- The nonexistent-doctor calls showed the agent dropping the fallback booking path.
 
-## Recommended bug: barge-in leaves the model's state wrong
+## Suggested script
 
-This is the strongest candidate because it is real, subtle, reproducible, and it teaches
-something. It is documented as B5 in [ITERATION_LOG.md](ITERATION_LOG.md).
+### 0:00-0:25 - What you asked AI to help with
 
-**The symptom.** After the caller interrupts, the agent's next reply is wrong — it responds as
-though it finished a sentence the caller never heard, or it repeats itself.
+Say:
 
-**The naive implementation** (which is what most examples do):
+> This video is about the prompt engineering and debugging process. I used AI as a pair
+> programmer, but the important loop was: run a real call, listen to the audio, compare it to
+> the transcript, decide whether the finding is real, then update the scenario, prompt, or
+> evaluator.
 
-```python
-# agent started speaking while we were mid-utterance
-await twilio_ws.send_text(json.dumps({"event": "clear", "streamSid": stream_sid}))
+On screen: `docs/ITERATION_LOG.md`.
+
+### 0:25-0:55 - Patient prompt problem
+
+Say:
+
+> One early problem was that a simulated caller can be too cooperative. If the patient gives
+> name, DOB, insurance, symptoms, and preferred time in the first sentence, many real agent
+> bugs disappear. So I changed the scenario format to split facts into what the patient says
+> upfront, what they give only when asked, and what they should not volunteer.
+
+On screen: `prompts/patient_system.md`, then a scenario YAML with `information_disclosure`.
+
+### 0:55-1:25 - Model choice
+
+Say:
+
+> I tested the cheaper mini realtime model, but it sounded less natural, especially around
+> endings. One call had the repeated goodbye pattern: "Let me just wrap this up and say
+> goodbye... Okay, goodbye..." The questions and answers were mostly fine, but for final
+> evidence I chose `gpt-realtime-2.1` with the Marin voice because the voice quality mattered
+> more than saving a few cents per call.
+
+On screen: `.env.example` model section.
+
+### 1:25-1:55 - Evaluation debugging
+
+Say:
+
+> The evaluator also needed correction. For example, one automatic finding said the Aetna
+> answer came before the caller asked, but after listening we marked it as a transcript timing
+> artifact, not a real bug. That is why the final `BUG_REPORT.md` is human-reviewed instead
+> of just dumping every LLM candidate.
+
+On screen: `BUG_REPORT.md` and one per-call `evaluation.md`.
+
+### 1:55-2:30 - Daniel privacy bug
+
+Say:
+
+> The strongest bug came from changing the scenarios after seeing behavior across calls. In
+> call 2, Daniel became associated with the caller ID. Later, different callers used the same
+> real phone number, and the agent said, "Am I speaking with Daniel?" before verifying who was
+> on the line. That is a privacy issue because families share phones. The agent should not
+> disclose a patient name before identity verification.
+
+On screen: `BUG_REPORT.md` finding 1, then `artifacts/calls/call-005/transcript.txt`.
+
+### 2:30-3:00 - What changed because of the debugging
+
+Say:
+
+> After that, I added Daniel-specific follow-up scenarios to reproduce the behavior and
+> separate one-time artifacts from repeatable bugs. I also added this fresh Loom demo
+> scenario where Daniel asks about a referral for a second-opinion knee appointment. It shows
+> the same process: define the patient, run the call, collect the artifacts, evaluate, and
+> only write up findings that survive transcript and audio review.
+
+On screen: `scenarios/core/referral_second_opinion_daniel.yaml`.
+
+## Prompts to show or paraphrase
+
+Use these if you want to show the AI interaction directly:
+
+```text
+Look at this transcript as a call-quality reviewer. Separate real agent bugs from transcript
+artifacts. For each issue, tell me the timestamp, what the caller asked, what the agent did,
+and whether this is strong enough for the final bug report.
 ```
 
-**Why it is wrong.** `clear` drops the audio Twilio has buffered, so the caller stops hearing
-it. But the Realtime model still has the entire turn in its conversation history. Its state
-and reality have diverged.
-
-**The fix**, in [`realtime/bridge.py`](../src/pgai_tester/realtime/bridge.py):
-
-```python
-elapsed_ms = max(0, self._latest_media_ms - self._response_start_ms)
-await self._openai_ws.send(json.dumps({
-    "type": "conversation.item.truncate",
-    "item_id": self._last_assistant_item,
-    "content_index": 0,
-    "audio_end_ms": elapsed_ms,          # only what was actually heard
-}))
-await self.twilio_ws.send_text(json.dumps({"event": "clear", ...}))
+```text
+This scenario is too easy because the patient volunteers too much. Rewrite it so the patient
+answers naturally, gives details only when asked, and still lets us test whether the agent
+can handle referral, insurance, identity verification, and scheduling.
 ```
 
-The subtlety worth showing on camera: `audio_end_ms` comes from **Twilio's media clock**, not
-wall time. Wall time measures when we *generated* audio; Twilio's timestamps measure when it
-*played*. Those differ by the buffer, and using the wrong one truncates at the wrong point.
-
-### Alternative bug, if you prefer something more visual
-
-**Speaker labels swapped in the transcript.** Every `[AGENT]` line is our caller and vice
-versa. It is immediately obvious when you play the audio next to the transcript, and the
-debugging path — check `CHANNEL_NAMES`, check which channel Twilio calls inbound on an
-*outbound* call, verify with `channel_stats` — is easy to follow in three minutes.
-
----
-
-## Script
-
-### 0:00–0:25 · Show the failure
-
-Play the audio, or read the transcript aloud.
-
-> "The caller interrupts here. Listen to what the agent says next — it's answering something
-> she never finished asking. My bot cleared the audio buffer, so she stopped hearing it, but
-> something's still out of sync."
-
-*Do not explain the cause yet. Show the symptom the way you actually found it.*
-
-### 0:25–1:00 · Prompt 1 — describe symptoms, not your theory
-
-Type it live. This is the prompt they want to see.
-
-> "In my Twilio Media Streams bridge to the OpenAI Realtime API, when the far end starts
-> speaking I send `{"event": "clear"}` to Twilio to stop my agent's audio. The caller does
-> stop hearing it. But the model's next response continues as though it had finished the
-> whole turn. Here's my interrupt handler — what's actually wrong?"
-
-Say why you phrased it that way:
-
-> "I gave it the symptom and the code, not my guess at the cause. If I'd said 'I think the
-> buffer isn't clearing' it would have gone and checked the buffer, which is the one thing I
-> already know works."
-
-### 1:00–1:30 · Prompt 2 — push on the incomplete answer
-
-Show the model's response. Then push:
-
-> "That makes sense, but be specific: what exactly does `conversation.item.truncate` need for
-> `audio_end_ms`? I have Twilio media timestamps and I have wall-clock time on my side. Which
-> one is correct here, and why does the difference matter?"
-
-> "This is the part I actually needed. The first answer named the right API — the second one
-> is where the real subtlety came out."
-
-### 1:30–2:10 · Show the reasoning and the fix
-
-Show the answer, then the code change.
-
-> "Wall time is when I *generated* the audio. Twilio's timestamps are when it *played*. The
-> gap between them is the buffer — which is exactly the audio she didn't hear. So the
-> truncation point has to come from Twilio's clock, or I truncate at the wrong place and the
-> model still thinks it said things she never heard."
-
-*On screen: the diff.*
-
-### 2:10–2:45 · Verify
-
-Run something. Do not just assert it works.
-
-```bash
-pytest tests/test_evaluation.py -k interruption -v
+```text
+We saw the agent greet a different caller as Daniel because the same caller ID was reused.
+Design a follow-up scenario where Daniel really is the caller, so we can tell whether the
+agent is using caller ID, name/DOB, or both.
 ```
 
-Then play the after audio, or show the events log:
-
-```bash
-grep barge_in artifacts/calls/call-00N/events.jsonl
+```text
+Review this bug candidate. Could it be caused by transcript timing or channel attribution?
+If yes, tell me what audio evidence I need before I call it a real bug.
 ```
 
-> "There's the truncate firing with the right offset, and the agent picks up from where she
-> actually cut in."
+## Quick checklist
 
-### 2:45–3:00 · What you take from it
-
-> "The thing I'd carry forward: when I asked with a theory attached, I got an answer that
-> confirmed my theory. When I described only what I observed, I got the real cause. And the
-> second prompt mattered more than the first — the first answer was right but not specific
-> enough to act on."
-
----
-
-## Prompting techniques to make visible
-
-The brief asks what prompts you use at each step. Name these as you go:
-
-| Technique | Why it works |
-| --- | --- |
-| Symptom first, theory never | A theory in the prompt biases the answer toward confirming it |
-| Paste the actual code | Removes a whole round of guessing about what you wrote |
-| Ask for the *specific* value, not the concept | "Which clock, and why" beat "use truncate" |
-| Ask why the alternative is wrong | Surfaces the reasoning, which is what you need to trust the fix |
-| Verify with a command, not agreement | The AI cannot run your call |
-
-## Preparation
-
-- [ ] `git stash` the fix so the bug is genuinely present when you start
-- [ ] Have the failing evidence ready — audio clip, or transcript excerpt
-- [ ] Have the AI session open and empty
-- [ ] Increase terminal and editor font size so prompts are readable on video
-- [ ] Do one timed rehearsal; the real take should still be unscripted in delivery
-- [ ] `git stash pop` after recording
+- [ ] Show a real prompt or paraphrase it clearly
+- [ ] Show at least one problem that needed a follow-up
+- [ ] Show a false positive that was rejected
+- [ ] Show a real bug that survived audio review
+- [ ] Show the new Daniel demo scenario
+- [ ] Under 3 minutes

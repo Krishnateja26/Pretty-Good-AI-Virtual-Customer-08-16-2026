@@ -119,7 +119,7 @@ in turn one leaves no later turn in which the agent can re-ask — which makes t
 common phone-agent bug structurally undetectable.
 
 **Result.** The initial scenario suite validated across all categories. Superseded by the
-live-call loop: the repository now has 28 scenarios after adding targeted Daniel caller-ID
+live-call loop: the repository now has 29 scenarios after adding targeted Daniel caller-ID
 variants.
 
 **Next.** Tests.

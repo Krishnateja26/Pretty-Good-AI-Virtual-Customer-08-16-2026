@@ -283,4 +283,5 @@ GA API surface, and both are credited in the source:
 | Barge-in as *clear Twilio buffer + truncate the Realtime item*, with playback position derived from `mark` acknowledgements | [twilio-samples/speech-assistant-openai-realtime-api-python](https://github.com/twilio-samples/speech-assistant-openai-realtime-api-python) (MIT) | [`realtime/bridge.py`](../src/pgai_tester/realtime/bridge.py) |
 | Separating task-accuracy metrics from conversational-experience metrics | [ServiceNow/eva](https://github.com/ServiceNow/eva) (MIT) | [`prompts/evaluator.md`](../prompts/evaluator.md) |
 
-Both projects are MIT licensed; this project is also MIT.
+Both referenced projects are MIT licensed. This challenge repository does not include a
+project license file.

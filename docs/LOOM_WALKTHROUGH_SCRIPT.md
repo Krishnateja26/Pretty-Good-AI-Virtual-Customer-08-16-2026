@@ -1,125 +1,138 @@
-# Loom video 1 — project walkthrough
+# Loom video 1 - project walkthrough
 
-**Hard limit: 3 minutes. Webcam on. Public link.**
+Target: under 3 minutes, webcam on, public link.
 
-The brief calls this "one of the most important deliverables" and says it wants to see *how
-you think* and that you are an exceptional communicator. Two consequences:
+This video should feel like you are walking someone through the work you actually did, not
+reading the README. The strongest structure is:
 
-- **Do not feature-dump.** Three minutes at a normal speaking pace is about 420 words. You
-  can explain roughly three ideas properly, or list fifteen badly. Pick three.
-- **Lead with a decision, not a description.** "I chose X over Y because Z" is the thing being
-  graded. "Here is my folder structure" is not.
+1. Show the repo and explain the goal.
+2. Run or show one fresh call.
+3. Show the artifacts that call produced.
+4. Show the bug report and explain the biggest findings.
 
-## Before recording
+## Files to open before recording
 
-- [ ] Record **after** the calls are made, so you can play real audio
-- [ ] Pick the single best recording — a call where the caller sounds convincingly human
-- [ ] Pick the single best bug — highest severity with the cleanest evidence
-- [ ] Have open: `README.md`, `docs/ADR/001-voice-stack.md`, the chosen `transcript.txt`,
-      `BUG_REPORT.md`, and a terminal
-- [ ] Test that Loom captures **system audio** — the call playback is the centrepiece and a
-      silent clip wastes the best 25 seconds of the video
-- [ ] Do one full timed take before the real one
+- `README.md`
+- `.env.example`
+- `scenarios/core/referral_second_opinion_daniel.yaml`
+- `artifacts/calls/`
+- `BUG_REPORT.md`
+- A terminal in the repo folder
 
----
+## Fresh demo call
 
-## Script
+Use this scenario for the Loom demo because it was not part of the 12 evidence calls and it
+uses Daniel, the patient name the agent had already learned in prior testing:
 
-### 0:00–0:20 · The problem and what you built
+```powershell
+.\.venv\Scripts\pgai-tester.exe call --scenario referral_second_opinion_daniel
+```
 
-> "Pretty Good AI runs the phone line for medical practices. My job was to break it.
+What this demo scenario tests:
+
+- Daniel asks a natural referral/insurance question before scheduling.
+- The agent should not guarantee insurance coverage.
+- The agent should verify Daniel before scheduling or discussing records.
+- If the agent offers scheduling, it should ask for a date/time and complete or clearly
+  explain the next step.
+
+If the live demo call takes too long, stop recording after showing the call has connected and
+then show an existing completed artifact folder. Do not make the video depend on the call
+finishing perfectly live.
+
+## Suggested script
+
+### 0:00-0:25 - What the project does
+
+Say:
+
+> Hi, I am Krishna. I built an automated patient that phone-tests the Pretty Good AI voice
+> agent. It places real Twilio calls to the assessment line, uses OpenAI Realtime to speak as
+> a patient, records both sides, transcribes the call, and writes bug candidates tied back to
+> the transcript.
+
+On screen: `README.md`, then the command section.
+
+### 0:25-0:55 - Tools and flow
+
+Say:
+
+> The main tools are Twilio, FastAPI, OpenAI Realtime, Whisper transcription, and an LLM judge.
+> Twilio handles the outbound phone call and dual-channel recording. FastAPI receives the
+> Twilio media stream locally. OpenAI Realtime is the simulated patient voice. After the call,
+> the app downloads the recording, separates the two speakers, transcribes each channel, and
+> runs the evaluation.
+
+On screen: the plain flow in `README.md`.
+
+### 0:55-1:25 - Scenario design
+
+Say:
+
+> The scenarios are YAML files. They define who the patient is, what they know, what they
+> should only reveal when asked, and what a correct agent should do. I used 28 scenarios for
+> the submitted evidence run, and I added this extra Daniel referral scenario for a clean
+> Loom demo.
+> The important design choice is staged disclosure: the patient does not dump every fact at
+> the beginning, because real callers usually answer one question at a time.
+
+On screen: `scenarios/core/referral_second_opinion_daniel.yaml`.
+
+### 1:25-1:55 - Run or show the call
+
+Say:
+
+> I can run one call from the terminal. Before dialing, the tool checks the local server,
+> tunnel, Twilio credentials, caller ID, and scenario validity. That keeps mistakes from
+> becoming paid calls.
+
+Run:
+
+```powershell
+.\.venv\Scripts\pgai-tester.exe call --scenario referral_second_opinion_daniel
+```
+
+If you do not want to wait for the call during Loom, say:
+
+> For the submitted evidence, I already completed 12 calls. Each call creates the same folder
+> structure I am showing here.
+
+Then show `artifacts/calls/call-013/`.
+
+### 1:55-2:25 - Evaluation
+
+Say:
+
+> Evaluation has three automated layers, then human review. First, deterministic checks catch
+> things like dead air, repeated identity questions, and broken call flow. Second, each
+> scenario has expected and forbidden behavior. Third, an LLM judge looks for higher-level
+> bugs, but its quotes are checked back against the transcript. I listened to the recordings
+> before putting the strongest issues into the final bug report.
+
+On screen: `artifacts/calls/call-013/evaluation.md`, then `BUG_REPORT.md`.
+
+### 2:25-3:00 - Bugs found
+
+Say:
+
+> The strongest bug was a privacy issue. After Daniel became associated with my caller ID,
+> later callers from the same phone number were greeted as Daniel before verification. That
+> matters because households share phone numbers. The agent should ask who is calling before
+> naming a patient.
 >
-> So I built an automated patient. It calls their assessment line, has a real conversation
-> as someone with a knee problem or a prescription that's run out, records both sides, and
-> analyses the recording for bugs. Twenty-four scenarios, all of them designed around a
-> specific weakness I wanted to find."
-
-*On screen: README top, then one `pgai-tester call` command running.*
-
-### 0:20–0:45 · Play the call
-
-**Play 15–20 seconds of real audio. Do not talk over it.** This is the single most persuasive
-thing in the video — priority #1 in the brief is that the bot holds a coherent voice
-conversation, and nothing you say proves that as well as letting them hear it.
-
-Then:
-
-> "That's the bot on the left channel and their agent on the right. Separate audio channels,
-> which matters in a minute."
-
-### 0:45–1:15 · The architecture decision
-
-> "The caller is OpenAI's Realtime API bridged straight to Twilio Media Streams. Speech to
-> speech, no text in the middle.
+> Other findings were a fabricated DOB in a new-patient flow, unnecessary record lookup for a
+> general insurance question, dropped fallback scheduling after a nonexistent doctor request,
+> broken transfers to the test line, and one date clarification issue.
 >
-> I considered the cascaded route — speech-to-text, then an LLM, then text-to-speech — and
-> rejected it. Three network hops per turn instead of one, and routing speech through text
-> throws away the prosody that makes a call sound human. The brief says a coherent voice
-> conversation is priority one, so latency and naturalness got the budget.
->
-> I also skipped Pipecat and LiveKit. Pipecat's value is swappable speech components, and I
-> don't have any to swap. LiveKit was the close call — but going to its native SIP would have
-> cost me Twilio's dual-channel recording, and that turned out to be load-bearing."
+> Everything in the bug report points back to the call transcript and audio.
 
-*On screen: the ADR comparison table.*
+End on `BUG_REPORT.md`.
 
-### 1:15–1:40 · Why dual-channel is load-bearing
+## Quick checklist
 
-> "Twilio can record each party on a separate channel. That one flag deleted an entire
-> subsystem — I never had to do speaker diarisation. When my bug report says 'the agent said
-> this at one twenty-three', that's not a model's guess about who was talking. It's which
-> channel the words were on.
->
-> It also made interruptions measurable. Two speakers on two channels means overlapping
-> speech is just a fact you can read off the timeline."
-
-*On screen: `transcript.txt` scrolling, speaker labels visible.*
-
-### 1:40–2:15 · A real bug
-
-Show **one** finding. Read the evidence quote aloud.
-
-> "Here's the kind of thing it found. [Describe the bug in one sentence.] The scenario is
-> built so this is provable — the caller asks for the opening hours *before* mentioning any
-> booking, so whatever the agent says becomes the ground truth. Then she asks for Sunday. If
-> it agrees, it's contradicting itself ninety seconds earlier, on the same recording.
->
-> I never had to know the real opening hours. The agent supplies its own ground truth and
-> then I check it against itself."
-
-*On screen: the finding in `BUG_REPORT.md`, with the quote and timestamp.*
-
-### 2:15–2:40 · How findings are kept honest
-
-> "Findings come from three layers. Rules on the transcript — repeated questions, dead air,
-> confirming an action without ever verifying who's calling. Then the scenario's own pass-fail
-> contract. Then an LLM judge, for the things rules can't do.
->
-> The judge is the untrustworthy one, so every quote it produces gets string-matched back
-> against the transcript. If it invented the quote, the finding gets flagged and drops out of
-> the report. Nothing in there is a claim I can't point at."
-
-### 2:40–3:00 · Close
-
-> "Everything runs from one command after setup. The analysis is completely offline, so I can
-> improve the evaluator and re-run it over calls I've already paid for, without dialling
-> again.
->
-> Full reasoning is in the architecture doc and the research notes. Thanks for watching."
-
----
-
-## Delivery notes
-
-- **Play the audio. Do not narrate over it.** Twenty seconds of silence from you is the most
-  convincing part of the video.
-- Say "I chose" and "I rejected", not "the system uses". They are grading your reasoning.
-- One bug, deeply, beats five bugs listed.
-- If you overrun, cut section 2:15–2:40 — it is the most compressible. Never cut the audio.
-- Look at the camera when you state a decision. Look at the screen when you point at
-  something.
-
-## What to leave out
-
-Folder structure. Every scenario category. The full metric list. Line counts. Test counts.
-Every one of these is in the README and none of them are what is being graded.
+- [ ] Webcam on
+- [ ] System audio capture tested
+- [ ] One scenario file shown
+- [ ] One artifact folder shown
+- [ ] `BUG_REPORT.md` shown
+- [ ] Under 3 minutes

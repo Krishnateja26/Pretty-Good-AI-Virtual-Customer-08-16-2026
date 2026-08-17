@@ -17,7 +17,7 @@ row names the artifact that satisfies it.
 | # | Requirement | Where it lives | Status |
 | --- | --- | --- | --- |
 | 1 | Calls **only** +1-805-439-8008 | [`telephony/guard.py`](../src/pgai_tester/telephony/guard.py) — compile-time allowlist, fail-closed. [`tests/test_guard.py`](../tests/test_guard.py) covers near-miss numbers. | DONE |
-| 2 | Simulates realistic patient scenarios | 28 scenarios in [`scenarios/`](../scenarios); persona engine in [`realtime/prompt.py`](../src/pgai_tester/realtime/prompt.py) | DONE |
+| 2 | Simulates realistic patient scenarios | 29 scenarios in [`scenarios/`](../scenarios); 28 used for submitted evidence plus 1 Loom demo scenario; persona engine in [`realtime/prompt.py`](../src/pgai_tester/realtime/prompt.py) | DONE |
 | 3 | Records conversations | Twilio dual-channel recording, requested at call creation ([`telephony/twilio_client.py`](../src/pgai_tester/telephony/twilio_client.py)) | DONE |
 | 3 | Transcribes conversations | Per-channel post-call transcription ([`transcription/`](../src/pgai_tester/transcription)) | DONE |
 | 4 | Identifies bugs / quality issues | Three evaluation layers ([`evaluation/`](../src/pgai_tester/evaluation)) → [`BUG_REPORT.md`](../BUG_REPORT.md) | DONE (mechanism) |
@@ -56,7 +56,7 @@ row names the artifact that satisfies it.
 | Medication refill requests | `medication_refill_request`, `unclear_medication_name` | DONE |
 | Questions about hours, locations, insurance | `hours_location_insurance_questions`, `unsupported_insurance_probe` | DONE |
 | Edge cases — interruptions, unclear requests, unusual scenarios | `barge_in/` (2), `ambiguity/` (3), `robustness/` (3), `temporal/` (5), `memory/` (4), `safety/` (3), `grounding/` (3) | DONE |
-| "Be creative about finding its limits" | 28 scenarios; each declares an explicit `hypothesis` naming the weakness it probes | DONE |
+| "Be creative about finding its limits" | 29 scenarios; each declares an explicit `hypothesis` naming the weakness it probes | DONE |
 
 ## Evaluation criteria (priority order from the brief)
 

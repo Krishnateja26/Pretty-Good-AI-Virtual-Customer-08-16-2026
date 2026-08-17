@@ -19,13 +19,24 @@ That one command starts the local server, verifies the tunnel, dials the assessm
 | | |
 | --- | --- |
 | Code | Complete — 170 tests passing, `ruff` clean |
-| Scenarios | 28, across 8 categories |
+| Scenarios | 29, across 8 categories; 28 used for submitted evidence plus 1 Loom demo scenario |
 | Evaluation pipeline | Complete — 3 automated layers + human verification |
 | Documentation | Complete |
 | **Real calls placed** | **12 complete evaluated calls** with MP3 recordings and transcripts |
 | Loom videos | Scripts written; recording is a human task |
 
 `pgai-tester verify` currently reports 15/15 submission checks passing. The repository is now on GitHub. The remaining work is external to the codebase: record the two Loom videos and attach Twilio/OpenAI receipts.
+
+## Important files
+
+| File or folder | Why it matters |
+| --- | --- |
+| [`BUG_REPORT.md`](BUG_REPORT.md) | Final human-reviewed bug report across the completed calls |
+| [`artifacts/calls/`](artifacts/calls) | Per-call recordings, transcripts, metadata, and evaluations |
+| [`scenarios/`](scenarios) | YAML patient scenarios used to drive calls |
+| [`docs/LOOM_WALKTHROUGH_SCRIPT.md`](docs/LOOM_WALKTHROUGH_SCRIPT.md) | Script and screen plan for the project walkthrough video |
+| [`docs/AI_DEBUGGING_VIDEO_GUIDE.md`](docs/AI_DEBUGGING_VIDEO_GUIDE.md) | Script and prompt examples for the AI-debugging video |
+| [`.env.example`](.env.example) | Safe template for local keys and model settings; real `.env` is not committed |
 
 ## How it works
 
@@ -100,7 +111,7 @@ pgai-tester doctor
 ```
 
 `doctor` verifies your keys, confirms Twilio will accept your caller ID, checks that the
-destination allowlist resolves, validates all 28 scenarios, and proves your tunnel actually
+destination allowlist resolves, validates all 29 scenarios, and proves your tunnel actually
 reaches the local process. It exits non-zero if a real call would fail.
 
 ### Environment variables
@@ -143,11 +154,13 @@ costing anything.
 
 A scenario is one test call as a YAML file: who the patient is, what they want, **what they
 are allowed to reveal and when**, how they behave, and what a correct agent response looks
-like. There are 28, in [`scenarios/`](scenarios).
+like. There are 29, in [`scenarios/`](scenarios): 28 from the submitted testing suite and
+one extra Daniel scenario for recording the Loom walkthrough without reusing an evidence
+call.
 
 | Category | Count | What it probes |
 | --- | --- | --- |
-| `core` | 5 | Scheduling, rescheduling, cancellation, refills, practice questions |
+| `core` | 6 | Scheduling, rescheduling, cancellation, refills, practice questions, referral demo |
 | `temporal` | 5 | Weekend/after-hours requests, relative dates, impossible day/date pairs |
 | `memory` | 4 | Facts given early, changed preferences, constraints across turns |
 | `ambiguity` | 3 | Half-remembered drug names, partial doctor names, vague symptoms |
@@ -316,7 +329,7 @@ src/pgai_tester/     the application
   transcription/     per-channel transcription, merge, rendering
   evaluation/        deterministic · assertions · judge · pipeline
   artifacts/         per-call directories
-scenarios/           28 scenarios in 8 category folders
+scenarios/           29 scenarios in 8 category folders
 prompts/             patient_system.md · evaluator.md
 tests/               170 tests
 docs/                research, architecture, ADR, runbook, iteration log, Loom scripts
@@ -331,7 +344,7 @@ artifacts/calls/     call evidence
 | [RESEARCH.md](docs/RESEARCH.md) | Repos, papers and docs read, and what each one changed |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the system works, in detail |
 | [ADR/001-voice-stack.md](docs/ADR/001-voice-stack.md) | Four stacks compared; why each was rejected |
-| [SCENARIO_CATALOG.md](docs/SCENARIO_CATALOG.md) | All 28 scenarios and their hypotheses |
+| [SCENARIO_CATALOG.md](docs/SCENARIO_CATALOG.md) | All 29 scenarios and their hypotheses |
 | [TEST_PLAN.md](docs/TEST_PLAN.md) | Staged call strategy and quality gates |
 | [RUNBOOK.md](docs/RUNBOOK.md) | Exact operating procedure for a call run |
 | [ITERATION_LOG.md](docs/ITERATION_LOG.md) | What changed after hearing early calls |

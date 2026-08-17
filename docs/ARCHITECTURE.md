@@ -20,21 +20,22 @@ evaluation layers: deterministic rules on the transcript, the scenario's own pas
 contract, and an LLM judge whose every quote is verified back against the transcript before
 it is accepted. Findings are bug *candidates* until a person confirms them against the audio.
 
-```mermaid
-flowchart LR
-    CLI["pgai-tester call<br/>--scenario X"] --> RUN[runner]
-    RUN --> TW["Twilio Calls API<br/>record: dual"]
-    TW -->|"dials"| PG["+1-805-439-8008<br/>Pretty Good AI agent"]
-    TW <-->|"Media Stream<br/>G.711 μ-law"| BR[MediaBridge]
-    BR <-->|"Realtime WS<br/>G.711 μ-law"| OA["OpenAI Realtime<br/>simulated patient"]
-    SC[("scenarios/*.yaml")] --> BR
-
-    TW -.->|"after hangup"| REC["recording.mp3<br/>recording.wav"]
-    REC --> SPLIT["split channels<br/>ch1 agent · ch2 patient"]
-    SPLIT --> TR[transcribe each channel]
-    TR --> MERGE["merge → transcript.json<br/>+ overlap detection"]
-    MERGE --> EV["L1 rules · L2 contract · L3 judge"]
-    EV --> BUG["BUG_REPORT.md<br/>(candidates → human verified)"]
+```text
+scenario.yaml
+  -> pgai-tester call
+  -> runner
+  -> Twilio Calls API
+  -> +1-805-439-8008 assessment line
+  -> Twilio Media Stream, G.711 mu-law audio
+  -> FastAPI MediaBridge
+  -> OpenAI Realtime simulated patient
+  -> Twilio dual-channel recording
+  -> recording.mp3 + recording.wav
+  -> split agent/patient channels
+  -> transcribe each channel
+  -> merge transcript + detect overlaps
+  -> deterministic rules + scenario contract + LLM judge
+  -> human-reviewed BUG_REPORT.md
 ```
 
 ---

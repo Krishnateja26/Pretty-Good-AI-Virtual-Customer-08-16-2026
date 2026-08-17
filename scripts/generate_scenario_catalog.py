@@ -164,7 +164,7 @@ def render_scenario(s: Scenario) -> list[str]:
     lines = [
         f"### `{s.id}`",
         "",
-        f"**{s.title}**  ",
+        f"**{s.title}**",
         f"*{s.difficulty.value}* · {s.patient.name}, {s.patient.age}, "
         f"{s.patient.temperament.value.replace('_', ' ')} · "
         f"up to {s.max_duration_seconds}s"
