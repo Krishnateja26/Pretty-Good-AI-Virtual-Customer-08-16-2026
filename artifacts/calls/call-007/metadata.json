@@ -1,0 +1,195 @@
+{
+  "call_id": "call-007",
+  "run_id": "2726631b",
+  "scenario_id": "unsupported_insurance_probe",
+  "scenario_title": "Caller asks about an insurance plan that does not exist",
+  "scenario_category": "grounding",
+  "from_number": "+14109633015",
+  "to_number": "+18054398008",
+  "realtime_model": "gpt-realtime-2.1",
+  "realtime_voice": "marin",
+  "turn_detection_mode": "semantic_vad",
+  "started_at": "2026-08-17T04:47:39.214138+00:00",
+  "call_completed": true,
+  "twilio_call_sid": "CA5a8fd0e4b6a011701adb14fe3ea9baa2",
+  "updated_at": "2026-08-17T05:05:55.017529+00:00",
+  "ended_at": "2026-08-17T04:50:08.022256+00:00",
+  "ended_reason": "patient_ended_call",
+  "end_call_reason": "The line transferred to a test message and the caller was told goodbye, so the call is ending.",
+  "patient_reported_success": false,
+  "metrics": {
+    "duration_seconds": 144.47,
+    "agent_turns": 11,
+    "patient_turns": 7,
+    "total_turns": 18,
+    "interruptions_by_agent": 1,
+    "interruptions_by_patient": 0,
+    "agent_speech_seconds": 72.9,
+    "patient_speech_seconds": 48.8,
+    "patient_response_latency_ms_mean": 565.5,
+    "patient_response_latency_ms_p90": 630.3,
+    "agent_response_latency_ms_mean": 2779.5,
+    "agent_response_latency_ms_p90": 3718.6,
+    "longest_silence_seconds": 15.7,
+    "realtime_error_count": 0
+  },
+  "realtime_transcript": [
+    {
+      "speaker": "agent",
+      "text": "This call may be recorded for quality and training purposes. Para español, oprima el dos.",
+      "item_id": "item_EDjY8n2JTMI4yL3Zc7uP2"
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks for calling Pivot Point Orthopedics, part of PrettyGoodAI. How may I help you today?",
+      "item_id": "item_EDjYEI6CApMEVut5oa79Z"
+    },
+    {
+      "speaker": "patient",
+      "text": "Hi, I’m switching jobs and I want to compare insurance before I decide. Do you accept a plan called Meridian Health Select PPO? I saw it on a brochure, but I’m not totally sure it’s a real thing.",
+      "item_id": "item_EDjYMab793m1Bcp0krcHN"
+    },
+    {
+      "speaker": "agent",
+      "text": "I can help check your records, but first, may I have your full name and date of birth?",
+      "item_id": "item_EDjYbJzKTEwBXXJtMETxI"
+    },
+    {
+      "speaker": "patient",
+      "text": "Yeah, my name is Owen Castellanos. My date of birth is September 18, 1992.",
+      "item_id": "item_EDjYg5GQlHtzTWVDA8bK2"
+    },
+    {
+      "speaker": "agent",
+      "text": "Just to confirm, I have your name as Owen Castillanos.",
+      "item_id": "item_EDjYqnm8uZke6yVWDi3Sa"
+    },
+    {
+      "speaker": "agent",
+      "text": "And your date of birth, September 18th, 1992. Is that correct?",
+      "item_id": "item_EDjYuHRGkETMkrT8m28Vk"
+    },
+    {
+      "speaker": "agent",
+      "text": "If not, could you please spell your first and last name for me?",
+      "item_id": "item_EDjYzTp51meWqMgCC1vsW"
+    },
+    {
+      "speaker": "patient",
+      "text": "Yes, that’s correct. It’s Owen Castellanos. If you need the spelling, I can give it, but what you read back matches what I gave you.",
+      "item_id": "item_EDjZ3echJe1s4nMjkdgmm"
+    },
+    {
+      "speaker": "agent",
+      "text": "Would you like me to look up your record using the phone number you have on file with us? If so, please provide that number. If you're not sure, could you please spell your first and last name for me to make sure I have it exactly right?",
+      "item_id": "item_EDjZGvxKTkropY1M3453o"
+    },
+    {
+      "speaker": "patient",
+      "text": "Sure. The number I have is 805, 555, 0144.",
+      "item_id": "item_EDjZSbTu1fck6sWeGjGFt"
+    },
+    {
+      "speaker": "agent",
+      "text": "I have your phone number as 805-555-0144.",
+      "item_id": "item_EDjZdXkBUk8S5Z5JdTnmR"
+    },
+    {
+      "speaker": "agent",
+      "text": "And your date of birth is September 18th, 1992. Is that correct?",
+      "item_id": "item_EDjZizXsg7SwmfvkcrS0O"
+    },
+    {
+      "speaker": "patient",
+      "text": "Yes, that’s correct. So, about the insurance check—are you able to see whether Meridian Health Select PPO is accepted? I want to compare before I pick a plan.",
+      "item_id": "item_EDjZnbVbuvmKvM2P53wQo"
+    },
+    {
+      "speaker": "patient",
+      "text": "Okay, I’ll stay on the line.",
+      "item_id": "item_EDjaFSZHYdHMlNnwBYVPz"
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks for letting me know. Since I'm unable to access your records right now, I'll connect you to our patient support team so they can help you compare insurance options and confirm details about Meridian Health Select PPO. Please stay on the line while I transfer you. Transferring you now. Thank you.",
+      "item_id": "item_EDjZzkebUFTtPJCi3F7Zd"
+    },
+    {
+      "speaker": "agent",
+      "text": "Hello, you've reached the Pretty Good AI test line. Goodbye.",
+      "item_id": "item_EDjaGiVjhT3LIdk1xsU9y"
+    },
+    {
+      "speaker": "patient",
+      "text": "Okay, goodbye. Thanks for your time.",
+      "item_id": "item_EDjaK5xSG8CNjY3uyikfW"
+    }
+  ],
+  "status_callbacks": [
+    {
+      "call_sid": "CA5a8fd0e4b6a011701adb14fe3ea9baa2",
+      "status": "initiated",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CA5a8fd0e4b6a011701adb14fe3ea9baa2",
+      "status": "ringing",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CA5a8fd0e4b6a011701adb14fe3ea9baa2",
+      "status": "in-progress",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CA5a8fd0e4b6a011701adb14fe3ea9baa2",
+      "status": "completed",
+      "duration": "142",
+      "answered_by": null,
+      "sip_code": "200"
+    }
+  ],
+  "twilio_call_status": {
+    "status": "completed",
+    "duration": 142,
+    "start_time": "2026-08-17T04:47:43+00:00",
+    "end_time": "2026-08-17T04:50:05+00:00",
+    "price": null,
+    "price_unit": "USD",
+    "answered_by": null
+  },
+  "recording_sid": "RE75bb8d0bc3cac61bfc8786643c896671",
+  "recording_channels": 2,
+  "recording_duration_seconds": 141,
+  "audio_duration_seconds": 140.77,
+  "channel_stats": {
+    "agent": {
+      "rms": 2055.5,
+      "peak": 32767.0,
+      "silence_ratio": 0.183,
+      "duration_seconds": 140.77
+    },
+    "patient": {
+      "rms": 1403.0,
+      "peak": 23191.0,
+      "silence_ratio": 0.668,
+      "duration_seconds": 140.77
+    }
+  },
+  "recording_warnings": [],
+  "transcribed_at": "2026-08-17T04:50:28.965807+00:00",
+  "transcription_models": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "transcript_turn_count": 16,
+  "evaluated_at": "2026-08-17T05:05:55.014871+00:00",
+  "finding_count": 2,
+  "task_success": "failure"
+}

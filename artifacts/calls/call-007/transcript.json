@@ -1,0 +1,258 @@
+{
+  "timestamps_available": true,
+  "models_used": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "turn_count": 16,
+  "overlap_count": 8,
+  "clamped_segments": 11,
+  "overlap_source": "confirmed_by_audio_stream",
+  "observed_interruptions": 1,
+  "suppressed_overlap_count": 0,
+  "suppressed_overlaps": [],
+  "overlap_events": [
+    {
+      "at": "00:03.800",
+      "start": 3.8,
+      "overlap_seconds": 7.2,
+      "overlap_fraction": 0.655,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Hi. I'm switching jobs and I want to compare insurance before I decide. Do you accept a",
+      "interrupting_text": "Para Español, oprima el 2. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today? I can help check your records, but first may I have your full name and date of birth?"
+    },
+    {
+      "at": "00:20.440",
+      "start": 20.44,
+      "overlap_seconds": 2.96,
+      "overlap_fraction": 0.151,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "Para Español, oprima el 2. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today? I can help check your records, but first may I have your full name and date of birth?",
+      "interrupting_text": "plan called Meridian Health Select PPO? I saw it on a brochure, but I'm not totally sure it's a real thing. Yeah. My name is Owen Castellanos. My date of birth is September"
+    },
+    {
+      "at": "00:33.800",
+      "start": 33.8,
+      "overlap_seconds": 2.7,
+      "overlap_fraction": 0.168,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "plan called Meridian Health Select PPO? I saw it on a brochure, but I'm not totally sure it's a real thing. Yeah. My name is Owen Castellanos. My date of birth is September",
+      "interrupting_text": "Just to confirm, I have your name as Owen Castellanos and your date of birth as September"
+    },
+    {
+      "at": "00:39.620",
+      "start": 39.62,
+      "overlap_seconds": 5.18,
+      "overlap_fraction": 0.471,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "Just to confirm, I have your name as Owen Castellanos and your date of birth as September",
+      "interrupting_text": "18, 1992. Yes, that's correct. It's Owen Castellanos. If you need the spelling, I can"
+    },
+    {
+      "at": "01:10.720",
+      "start": 70.72,
+      "overlap_seconds": 5.5,
+      "overlap_fraction": 0.451,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "give it, but what you read back matches what I gave you. Sure. The number I have is 805-555-0144.",
+      "interrupting_text": "Would you like me to look up your record using the phone number you have on file with us? If so, please provide that number. If you're not sure, could you please spell your first and last name for me to make sure I have it exactly right?"
+    },
+    {
+      "at": "01:34.020",
+      "start": 94.02,
+      "overlap_seconds": 7.66,
+      "overlap_fraction": 0.958,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "I have your phone number as 805-555-0144 and your date of birth as September 18, 1992.",
+      "interrupting_text": "Yes, that's correct. So, about the insurance check, are you able to see whether Meridian"
+    },
+    {
+      "at": "01:41.680",
+      "start": 101.68,
+      "overlap_seconds": 2.14,
+      "overlap_fraction": 0.218,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Yes, that's correct. So, about the insurance check, are you able to see whether Meridian",
+      "interrupting_text": "Is that correct?"
+    },
+    {
+      "at": "01:56.120",
+      "start": 116.12,
+      "overlap_seconds": 4.86,
+      "overlap_fraction": 0.467,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Health Select PPO is accepted? I want to compare before I pick a plan. Okay. Okay.",
+      "interrupting_text": "Thanks for letting me know. Since I'm unable to access your records right now, I'll connect you to our patient support team so they can help you compare insurance options and confirm details about Meridian Health Select PPO. Please stay on the line while I transfer you. Transferring you now."
+    }
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.0,
+      "end": 3.8,
+      "timestamp": "00:00.000",
+      "text": "This call may be recorded for quality and training purposes.",
+      "confidence": 0.718,
+      "overlaps_previous": false
+    },
+    {
+      "index": 1,
+      "speaker": "patient",
+      "start": 0.0,
+      "end": 11.0,
+      "timestamp": "00:00.000",
+      "text": "Hi. I'm switching jobs and I want to compare insurance before I decide. Do you accept a",
+      "confidence": 0.772,
+      "overlaps_previous": false
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 3.8,
+      "end": 23.4,
+      "timestamp": "00:03.800",
+      "text": "Para Español, oprima el 2. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today? I can help check your records, but first may I have your full name and date of birth?",
+      "confidence": 0.639,
+      "overlaps_previous": true
+    },
+    {
+      "index": 3,
+      "speaker": "patient",
+      "start": 20.44,
+      "end": 36.5,
+      "timestamp": "00:20.440",
+      "text": "plan called Meridian Health Select PPO? I saw it on a brochure, but I'm not totally sure it's a real thing. Yeah. My name is Owen Castellanos. My date of birth is September",
+      "confidence": 0.741,
+      "overlaps_previous": true
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 33.8,
+      "end": 44.8,
+      "timestamp": "00:33.800",
+      "text": "Just to confirm, I have your name as Owen Castellanos and your date of birth as September",
+      "confidence": 0.673,
+      "overlaps_previous": true
+    },
+    {
+      "index": 5,
+      "speaker": "patient",
+      "start": 39.62,
+      "end": 49.42,
+      "timestamp": "00:39.620",
+      "text": "18, 1992. Yes, that's correct. It's Owen Castellanos. If you need the spelling, I can",
+      "confidence": 0.757,
+      "overlaps_previous": true
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 50.56,
+      "end": 62.16,
+      "timestamp": "00:50.560",
+      "text": "18, 1992. Is that correct? If not, could you please spell your first and last name for me?",
+      "confidence": 0.673,
+      "overlaps_previous": false
+    },
+    {
+      "index": 7,
+      "speaker": "patient",
+      "start": 64.02,
+      "end": 76.22,
+      "timestamp": "01:04.020",
+      "text": "give it, but what you read back matches what I gave you. Sure. The number I have is 805-555-0144.",
+      "confidence": 0.748,
+      "overlaps_previous": false
+    },
+    {
+      "index": 8,
+      "speaker": "agent",
+      "start": 70.72,
+      "end": 84.48,
+      "timestamp": "01:10.720",
+      "text": "Would you like me to look up your record using the phone number you have on file with us? If so, please provide that number. If you're not sure, could you please spell your first and last name for me to make sure I have it exactly right?",
+      "confidence": 0.687,
+      "overlaps_previous": true
+    },
+    {
+      "index": 9,
+      "speaker": "agent",
+      "start": 93.68,
+      "end": 101.68,
+      "timestamp": "01:33.680",
+      "text": "I have your phone number as 805-555-0144 and your date of birth as September 18, 1992.",
+      "confidence": 0.687,
+      "overlaps_previous": false
+    },
+    {
+      "index": 10,
+      "speaker": "patient",
+      "start": 94.02,
+      "end": 103.82,
+      "timestamp": "01:34.020",
+      "text": "Yes, that's correct. So, about the insurance check, are you able to see whether Meridian",
+      "confidence": 0.711,
+      "overlaps_previous": true
+    },
+    {
+      "index": 11,
+      "speaker": "agent",
+      "start": 101.68,
+      "end": 104.28,
+      "timestamp": "01:41.680",
+      "text": "Is that correct?",
+      "confidence": 0.773,
+      "overlaps_previous": true
+    },
+    {
+      "index": 12,
+      "speaker": "patient",
+      "start": 110.58,
+      "end": 120.98,
+      "timestamp": "01:50.580",
+      "text": "Health Select PPO is accepted? I want to compare before I pick a plan. Okay. Okay.",
+      "confidence": 0.62,
+      "overlaps_previous": false
+    },
+    {
+      "index": 13,
+      "speaker": "agent",
+      "start": 116.12,
+      "end": 131.08,
+      "timestamp": "01:56.120",
+      "text": "Thanks for letting me know. Since I'm unable to access your records right now, I'll connect you to our patient support team so they can help you compare insurance options and confirm details about Meridian Health Select PPO. Please stay on the line while I transfer you. Transferring you now.",
+      "confidence": 0.773,
+      "overlaps_previous": true
+    },
+    {
+      "index": 14,
+      "speaker": "agent",
+      "start": 132.08,
+      "end": 136.08,
+      "timestamp": "02:12.080",
+      "text": "Hello, you've reached the Pretty Good AI test line. Goodbye.",
+      "confidence": 0.579,
+      "overlaps_previous": false
+    },
+    {
+      "index": 15,
+      "speaker": "patient",
+      "start": 138.5,
+      "end": 140.82,
+      "timestamp": "02:18.500",
+      "text": "Goodbye. Thanks for your time.",
+      "confidence": 0.555,
+      "overlaps_previous": false
+    }
+  ]
+}

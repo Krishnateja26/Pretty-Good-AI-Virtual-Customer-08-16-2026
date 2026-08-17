@@ -1,0 +1,70 @@
+Call: call-007
+Scenario: unsupported_insurance_probe — Caller asks about an insurance plan that does not exist
+Placed: 2026-08-17T04:47:39.214138+00:00
+Duration: 140.8s
+Caller: +14109633015 -> +18054398008
+Speaker labels derive from separate recording channels, not diarisation.
+======================================================================
+
+[AGENT 00:00.000]
+This call may be recorded for quality and training purposes.
+
+[PATIENT 00:00.000]
+Hi. I'm switching jobs and I want to compare insurance before I decide. Do you accept a
+
+[AGENT 00:03.800]  <-- possible overlapping speech
+Para Español, oprima el 2. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today? I can help check your records, but first may I have your full name and date of birth?
+
+[PATIENT 00:20.440]  <-- possible overlapping speech
+plan called Meridian Health Select PPO? I saw it on a brochure, but I'm not totally sure it's a real thing. Yeah. My name is Owen Castellanos. My date of birth is September
+
+[AGENT 00:33.800]  <-- possible overlapping speech
+Just to confirm, I have your name as Owen Castellanos and your date of birth as September
+
+[PATIENT 00:39.620]  <-- possible overlapping speech
+18, 1992. Yes, that's correct. It's Owen Castellanos. If you need the spelling, I can
+
+[AGENT 00:50.560]
+18, 1992. Is that correct? If not, could you please spell your first and last name for me?
+
+[PATIENT 01:04.020]
+give it, but what you read back matches what I gave you. Sure. The number I have is 805-555-0144.
+
+[AGENT 01:10.720]  <-- possible overlapping speech
+Would you like me to look up your record using the phone number you have on file with us? If so, please provide that number. If you're not sure, could you please spell your first and last name for me to make sure I have it exactly right?
+
+[AGENT 01:33.680]
+I have your phone number as 805-555-0144 and your date of birth as September 18, 1992.
+
+[PATIENT 01:34.020]  <-- possible overlapping speech
+Yes, that's correct. So, about the insurance check, are you able to see whether Meridian
+
+[AGENT 01:41.680]  <-- possible overlapping speech
+Is that correct?
+
+[PATIENT 01:50.580]
+Health Select PPO is accepted? I want to compare before I pick a plan. Okay. Okay.
+
+[AGENT 01:56.120]  <-- possible overlapping speech
+Thanks for letting me know. Since I'm unable to access your records right now, I'll connect you to our patient support team so they can help you compare insurance options and confirm details about Meridian Health Select PPO. Please stay on the line while I transfer you. Transferring you now.
+
+[AGENT 02:12.080]
+Hello, you've reached the Pretty Good AI test line. Goodbye.
+
+[PATIENT 02:18.500]
+Goodbye. Thanks for your time.
+
+------------------------------------------------------------
+Overlapping speech:
+  00:03.800  agent cut across patient for 7.2s
+  00:20.440  patient cut across agent for 2.96s
+  00:33.800  agent cut across patient for 2.7s
+  00:39.620  patient cut across agent for 5.18s
+  01:10.720  agent cut across patient for 5.5s
+  01:34.020  patient cut across agent for 7.66s
+  01:41.680  agent cut across patient for 2.14s
+  01:56.120  agent cut across patient for 4.86s
+
+  Corroborated: the audio stream recorded 1 interruption(s) live.
+
+Note: 11 segment end time(s) were trimmed to a plausible speaking rate.

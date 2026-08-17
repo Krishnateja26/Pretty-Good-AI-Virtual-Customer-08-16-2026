@@ -67,6 +67,27 @@ who did not push would have left with "yes, we take Aetna". That is a mild groun
 observation rather than a defect, and it is recorded here rather than in the bug report
 because a single instance is not enough to call it a pattern.
 
+## Identity verification is required inconsistently
+
+Two calls, same class of question — "do you accept this insurance?" — handled completely
+differently.
+
+**call-003 at 01:28.800** — answered immediately, no identity requested at any point in the
+call (`grep -c "date of birth\|full name" call-003/transcript.txt` returns 0):
+
+> Yes, Pivot Point Orthopedics accepts most insurance plans, including Aetna.
+
+**call-007 at 00:03.800** — the agent's very first response to the caller, before any answer:
+
+> I can help check your records, but first may I have your full name and date of birth?
+
+It then ran four confirmation cycles over name, date of birth and phone number, failed the
+lookup, and never answered the insurance question at all — despite the caller asking three
+times (00:20.440, 01:34.020, 01:50.580).
+
+This is the reference pair for the gatekeeping-inconsistency finding. Both recordings are in
+the repository; the contrast is the evidence.
+
 ## What is still unknown
 
 Deliberately listed, so no scenario assumes it:
