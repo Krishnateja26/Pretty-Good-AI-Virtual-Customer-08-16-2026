@@ -27,7 +27,7 @@ row names the artifact that satisfies it.
 
 | Requirement | Artifact | Status |
 | --- | --- | --- |
-| Working code, **written in Python** | [`src/pgai_tester/`](../src/pgai_tester) — Python 3.11+, 122 passing tests, ruff clean | DONE |
+| Working code, **written in Python** | [`src/pgai_tester/`](../src/pgai_tester) — Python 3.11+, 143 passing tests, ruff clean | DONE |
 | README with clear setup and run instructions, ideally a single command | [`README.md`](../README.md); the single command is `pgai-tester call --scenario <id>` | DONE |
 | Architecture doc, 1–2 paragraphs on how it works and why | [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) — reviewer summary at the top, detail below; [`docs/ADR/001-voice-stack.md`](ADR/001-voice-stack.md) | DONE |
 | **Minimum 10 calls**, both sides of each conversation | `artifacts/calls/call-NNN/` | PENDING |
@@ -130,5 +130,5 @@ cp .env.example .env   # then fill in the five values and run: pgai-tester docto
 ```
 
 Everything that does not require those credentials is complete and verified: the code, the
-24 scenarios, the 122 tests, the evaluation pipeline, and all documentation. See
+24 scenarios, the 143 tests, the evaluation pipeline, and all documentation. See
 [RUNBOOK.md](RUNBOOK.md) for the exact call sequence once credentials are in place.

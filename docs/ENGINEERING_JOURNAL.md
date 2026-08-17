@@ -128,7 +128,7 @@ common phone-agent bug structurally undetectable.
 
 **Attempted.** Test the parts where being wrong is expensive.
 
-**Happened.** 122 tests. Two real defects surfaced.
+**Happened.** 143 tests. Two real defects surfaced.
 
 **The prompt leaked the answer key.** `build_patient_prompt` was rendering the whole scenario
 including `assertions`, so the caller could see the expected agent behaviours it was meant to
@@ -145,7 +145,7 @@ after dialling costs money; found before dialling it costs nothing.
 8s. Fixed the test, not the threshold — and rewrote it to cover both sides of the boundary
 rather than one value near it.
 
-**Result.** 122 passing, `ruff check .` clean.
+**Result.** 143 passing, `ruff check .` clean.
 
 **Next.** Documentation, then the blocker.
 

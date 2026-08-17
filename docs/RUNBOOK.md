@@ -30,7 +30,7 @@ common cause of a failed run.
 Nothing here touches the phone network.
 
 ```bash
-pytest                        # expect: 122 passed
+pytest                        # expect: 143 passed
 ruff check .                  # expect: All checks passed!
 pgai-tester validate-scenarios # expect: 24 valid
 pgai-tester dry-run --scenario weekend_appointment_request

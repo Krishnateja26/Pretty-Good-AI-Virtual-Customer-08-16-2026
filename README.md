@@ -21,7 +21,7 @@ speaker separately, and writes an evaluation with transcript-anchored bug candid
 
 | | |
 | --- | --- |
-| Code | Complete — 122 tests passing, `ruff` clean |
+| Code | Complete — 143 tests passing, `ruff` clean |
 | Scenarios | 24, across 8 categories |
 | Evaluation pipeline | Complete — 3 automated layers + human verification |
 | Documentation | Complete |
@@ -257,7 +257,7 @@ under a minute.
 ## Testing
 
 ```bash
-pytest          # 122 tests
+pytest          # 143 tests
 ruff check .    # lint
 ```
 
@@ -331,7 +331,7 @@ src/pgai_tester/     the application
   artifacts/         per-call directories
 scenarios/           24 scenarios in 8 category folders
 prompts/             patient_system.md · evaluator.md
-tests/               122 tests
+tests/               143 tests
 docs/                research, architecture, ADR, runbook, iteration log, Loom scripts
 artifacts/calls/     call evidence
 ```

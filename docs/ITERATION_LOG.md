@@ -4,13 +4,14 @@ The challenge asks for evidence that the bot improved after hearing early result
 that record.
 
 It is split into two parts. **Part 1** is build-phase iteration — problems found while
-developing and testing offline, all of which happened and are verifiable in the repository.
-**Part 2** is the call-driven loop, which is prepared but **not yet executed**, because no
-real calls have been placed (no telephony credentials in this environment). Its entries are
-templates with empty result fields.
+developing and testing offline. **Part 2** is the call-driven loop, which began on
+2026-08-16 once telephony credentials were available.
 
-Nothing in Part 2 is filled in speculatively. An iteration log with invented "results" would
-be worse than an empty one.
+Every entry describes something that actually happened and is verifiable in the repository.
+Entries C1–C4 were driven by real recorded calls; the call ids and timestamps they cite can
+be opened and checked. The remaining loop items at the end are still templates with empty
+result fields, and they stay that way until a call fills them in — an iteration log with
+invented results would be worse than an empty one.
 
 ---
 

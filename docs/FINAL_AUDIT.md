@@ -107,7 +107,7 @@ Followed the README from a clean state:
 
 - [x] `python -m venv .venv` → `pip install -e ".[dev]"` succeeds on Python 3.14
 - [x] No external binaries needed (`ffmpeg` deliberately avoided)
-- [x] `pytest` → 122 passed
+- [x] `pytest` → 143 passed
 - [x] `ruff check .` → All checks passed
 - [x] `pgai-tester --help` renders every documented command
 - [x] `pgai-tester validate-scenarios` → 24 valid
@@ -120,7 +120,14 @@ Followed the README from a clean state:
 - [x] No absolute path is required at runtime — paths derive from the package location
 
 One correction made during this audit: the test count appeared in seven documents and was
-stale in all of them after tests were added. Now synchronised at 122.
+stale in all of them after tests were added. Now synchronised at 143.
+
+**Superseded in part.** This audit was written before any call was placed. Sections 4 and 6
+have since moved: real calls began on 2026-08-16, and the first two produced three genuine
+harness defects that offline review had not caught — inflated transcript timing, a
+false-positive deterministic finding, and a metrics race. All three are fixed and written up
+as C1–C3 in [ITERATION_LOG.md](ITERATION_LOG.md). The lesson is worth keeping: reading the
+code found the barge-in bugs, but only real audio found the transcript-timing one.
 
 ## 6 · Submission audit
 
