@@ -27,6 +27,19 @@ log = logging.getLogger("pgai_tester.transcription")
 # interleaved into a single conversation.
 TIMESTAMPED_FALLBACK_MODEL = "whisper-1"
 
+# Models discovered at runtime not to support `verbose_json` + segment
+# timestamps. A rejected request still costs money -- and a call has two
+# channels, so without this the same doomed attempt is paid for twice per call,
+# every call. Remembering the refusal turns that into one wasted request per
+# process, and the set is rebuilt on each run so the day a model gains
+# timestamp support it is picked up automatically.
+_NO_TIMESTAMP_SUPPORT: set[str] = set()
+
+
+def reset_transcription_capability_cache() -> None:
+    """Forget which models refused timestamps. For tests."""
+    _NO_TIMESTAMP_SUPPORT.clear()
+
 
 @dataclass
 class Segment:
@@ -68,15 +81,20 @@ def transcribe_channel(
     Falls back to a model known to return segment timestamps if the configured
     one refuses ``verbose_json``.
     """
-    for attempt_model in (model, TIMESTAMPED_FALLBACK_MODEL):
+    candidates = [m for m in (model, TIMESTAMPED_FALLBACK_MODEL) if m not in _NO_TIMESTAMP_SUPPORT]
+    if not candidates:
+        candidates = [TIMESTAMPED_FALLBACK_MODEL]
+
+    for attempt_model in dict.fromkeys(candidates):
         try:
             return _transcribe_verbose(client, audio_path, speaker, attempt_model, language)
         except Exception as exc:  # noqa: BLE001 - provider errors vary by model
+            _NO_TIMESTAMP_SUPPORT.add(attempt_model)
             log.info(
-                "timestamped transcription with %s failed for %s (%s); trying next option",
+                "%s does not return segment timestamps (%s); using %s for the rest of this run",
                 attempt_model,
-                audio_path.name,
                 exc,
+                TIMESTAMPED_FALLBACK_MODEL,
             )
 
     # Last resort: plain text, one segment spanning the channel.

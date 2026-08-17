@@ -26,7 +26,12 @@ describes as a good call.
 | LLM judge | ~4k in / ~2k out, one call | $0.05–0.10 |
 | **Total per call** | | **$0.55–0.85** |
 
-Realtime audio dominates by roughly an order of magnitude. Everything else is rounding.
+> **This estimate is unverified and probably high.** It was written before any call was
+> placed and before the published `gpt-realtime-2.1` rates below were checked; a rough
+> recomputation against call-003's actual 126s duration lands nearer $0.25. It is left here
+> unaltered rather than replaced with a second guess. Three calls of real usage now exist, so
+> the honest move is to read the actual figure from the OpenAI and Twilio dashboards and fill
+> in the Actual spend table — which the submission needs anyway.
 
 ## Estimate per run
 
@@ -41,6 +46,43 @@ Realtime audio dominates by roughly an order of magnitude. Everything else is ro
 
 That leaves headroom inside $20 for a few failed or retried calls. If it gets tight, the first
 lever is dropping Stage E and reporting 15 calls instead of 18 — well above the minimum of 10.
+
+## Model prices, and where the money actually goes
+
+Published rates per 1M audio tokens:
+
+| Model | Audio in | Audio out |
+| --- | --- | --- |
+| `gpt-realtime-2.1` | $32 | $64 |
+| `gpt-realtime-2.1-mini` | $10 | $20 |
+
+**Input audio is billed for the entire call**, because every frame from the line is streamed
+to the model. Output audio is billed only for what the caller actually says. On call-003 that
+was 126s of input against 41.2s of output — so **call duration is the dominant cost driver**,
+ahead of any model choice.
+
+That also means the cheapest real saving is a call that ends when the conversation is done.
+call-002 ran to its 180s cap; call-003 ended naturally at 126s. The `end_call` tool exists for
+naturalness, and this is the second reason to keep it working.
+
+### Waste found and removed (2026-08-16)
+
+`TRANSCRIBE_MODEL` was set to `gpt-transcribe`, which does not support `verbose_json` segment
+timestamps. Every post-call transcription therefore made a request that was rejected — and a
+rejected request still bills — before falling back to `whisper-1`, which produced both
+transcripts. With two channels per call that was **two wasted requests on every call**.
+
+`transcribe_channel` now remembers a model's refusal for the rest of the run, and the shipped
+default is `whisper-1`. Verify which model actually produced a transcript with:
+
+```bash
+grep transcription_models artifacts/calls/*/metadata.json
+```
+
+Live transcription during the call is now configured separately
+(`REALTIME_TRANSCRIBE_MODEL`), because it serves a different purpose: it is a cross-check on
+the authoritative post-call transcript, not evidence in its own right. The cheapest capable
+model is the right choice, and `off` disables it entirely.
 
 ## What keeps it down
 

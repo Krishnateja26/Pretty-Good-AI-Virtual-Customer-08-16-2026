@@ -70,6 +70,22 @@ def build_turn_detection(settings: Settings) -> dict[str, Any]:
     }
 
 
+def build_audio_input(settings: Settings) -> dict[str, Any]:
+    """Input-side audio config, including the optional live transcription.
+
+    Transcribing the agent live is a *cross-check* on the authoritative
+    post-call transcript, not the source of evidence. It is billed per call, so
+    it uses the cheapest capable model and can be switched off entirely.
+    """
+    audio_input: dict[str, Any] = {
+        "format": {"type": "audio/pcmu"},
+        "turn_detection": build_turn_detection(settings),
+    }
+    if settings.realtime_transcribe_model.strip().lower() not in {"off", "none", ""}:
+        audio_input["transcription"] = {"model": settings.realtime_transcribe_model}
+    return audio_input
+
+
 def build_session_update(scenario: Scenario, settings: Settings) -> dict[str, Any]:
     """The first message we send after the Realtime socket opens."""
     return {
@@ -80,14 +96,7 @@ def build_session_update(scenario: Scenario, settings: Settings) -> dict[str, An
             "output_modalities": ["audio"],
             "instructions": build_patient_prompt(scenario, settings.prompts_dir),
             "audio": {
-                "input": {
-                    "format": {"type": "audio/pcmu"},
-                    "turn_detection": build_turn_detection(settings),
-                    # Transcribing the inbound leg in realtime gives us a live
-                    # view of what the agent said. The authoritative transcript
-                    # is still produced post-call from the recording.
-                    "transcription": {"model": settings.transcribe_model},
-                },
+                "input": build_audio_input(settings),
                 "output": {
                     "format": {"type": "audio/pcmu"},
                     "voice": settings.realtime_voice,

@@ -73,6 +73,38 @@ def test_assessment_number_default_is_the_allowlisted_one() -> None:
     assert Settings().pgai_test_number == PGAI_ASSESSMENT_NUMBER
 
 
+def test_post_call_transcription_defaults_to_a_timestamped_model() -> None:
+    """Segment timestamps are mandatory: the channels are interleaved by time.
+
+    Read with `_env_file=None` so this asserts the shipped default rather than
+    whatever the developer happens to have in their own .env.
+    """
+    assert Settings(_env_file=None).transcribe_model == "whisper-1"
+
+
+def test_live_transcription_can_be_switched_off() -> None:
+    """It is a cross-check, not evidence, so paying for it is optional."""
+    from pgai_tester.realtime.session import build_audio_input
+
+    on = build_audio_input(Settings(realtime_transcribe_model="gpt-4o-mini-transcribe"))
+    assert on["transcription"] == {"model": "gpt-4o-mini-transcribe"}
+
+    for disabled in ("off", "none", "", "  OFF  "):
+        assert "transcription" not in build_audio_input(
+            Settings(realtime_transcribe_model=disabled)
+        )
+
+
+def test_live_and_post_call_transcription_are_configured_separately() -> None:
+    """They have different jobs, so they must not share one setting."""
+    settings = Settings(
+        transcribe_model="whisper-1", realtime_transcribe_model="gpt-4o-mini-transcribe"
+    )
+    from pgai_tester.realtime.session import build_audio_input
+
+    assert build_audio_input(settings)["transcription"]["model"] != settings.transcribe_model
+
+
 # ------------------------------------------------------------------- twiml
 
 

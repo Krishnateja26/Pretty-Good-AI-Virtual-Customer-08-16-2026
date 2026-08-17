@@ -47,8 +47,19 @@ class Settings(BaseSettings):
         description="Realtime output voice used for the simulated patient.",
     )
     transcribe_model: str = Field(
-        default="gpt-transcribe",
-        description="Post-call transcription model applied to each recording channel.",
+        default="whisper-1",
+        description=(
+            "Post-call transcription model. Must support verbose_json segment "
+            "timestamps, since the channels are interleaved by time."
+        ),
+    )
+    realtime_transcribe_model: str = Field(
+        default="gpt-4o-mini-transcribe",
+        description=(
+            "Model transcribing the agent live during the call. Only a cross-check "
+            "against the post-call transcript, so the cheapest capable model is right. "
+            "Set to 'off' to disable and save the per-call cost."
+        ),
     )
     judge_model: str = Field(
         default="gpt-5.6-sol",

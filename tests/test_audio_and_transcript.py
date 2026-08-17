@@ -157,6 +157,40 @@ def test_genuinely_different_channels_pass_verification(tmp_path: Path) -> None:
     assert verify_channels(result) == []
 
 
+def test_a_model_that_refuses_timestamps_is_only_tried_once(monkeypatch) -> None:
+    """A rejected transcription request still bills, and a call has two channels.
+
+    Without memoising the refusal the same doomed attempt is paid for twice per
+    call, every call — which is exactly what calls 002 and 003 did.
+    """
+    from pgai_tester.transcription import transcriber
+
+    transcriber.reset_transcription_capability_cache()
+    attempts: list[str] = []
+
+    def fake_verbose(client, audio_path, speaker, model, language):
+        attempts.append(model)
+        if model != "whisper-1":
+            raise ValueError("does not support verbose_json")
+        return transcriber.ChannelTranscript(
+            speaker=speaker,
+            model=model,
+            text="ok",
+            segments=[transcriber.Segment(speaker=speaker, start=0.0, end=1.0, text="ok")],
+        )
+
+    monkeypatch.setattr(transcriber, "_transcribe_verbose", fake_verbose)
+
+    for speaker in ("agent", "patient"):
+        transcriber.transcribe_channel(
+            client=None, audio_path=Path("x.wav"), speaker=speaker, model="gpt-transcribe"
+        )
+
+    assert attempts.count("gpt-transcribe") == 1, "the refusal must be remembered"
+    assert attempts.count("whisper-1") == 2
+    transcriber.reset_transcription_capability_cache()
+
+
 # ----------------------------------------------------------------- merging
 
 
