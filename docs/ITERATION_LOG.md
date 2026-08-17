@@ -193,7 +193,7 @@ is testable without mocking two WebSockets.
 **Result.** ✅ Fixed, with two regression tests that fail against the old behaviour:
 `test_turn_does_not_close_while_generation_is_still_running` and
 `test_second_barge_in_uses_the_second_turns_origin` (which asserts `audio_end_ms == 20`; the
-old code produced 4080). Suite is now 122 tests.
+old code produced 4080). Suite is now 148 tests.
 
 **Worth noting.** Neither bug is visible in a transcript. Both would have shown up only as
 "the agent seems to repeat itself after interruptions" and "our latency numbers look high" —
@@ -210,12 +210,125 @@ that was 7.5s. The escalation boundary is 8s, so the code correctly returned `ME
 **Change.** Fixed the test, not the threshold — the threshold was right. Rewrote it to cover
 both sides of the boundary (6.0s → `MEDIUM`, 11.0s → `HIGH`) rather than one point near it.
 
-**Result.** ✅ 122 passing. A reminder that a test asserting a severity band should test the
+**Result.** ✅ 148 passing. A reminder that a test asserting a severity band should test the
 band, not a value that happens to be near it.
 
 ---
 
-## Part 2 — call-driven loop (prepared, not yet run)
+## Part 2 — call-driven loop
+
+### C1 · The transcript invented six interruptions that never happened
+
+**Observed.** call-003's transcript listed six overlapping-speech events, including *"agent
+cut across patient for 18.94s"*. The bridge's own live metrics recorded
+`interruptions_by_agent: 0, interruptions_by_patient: 0`.
+
+**Evidence.** Seconds-per-word, computed per channel from `transcript.json`:
+
+| Channel | silence ratio | s/word |
+| --- | --- | --- |
+| agent | 0.119 | 0.31 – 0.38 ✅ |
+| patient | 0.679 | 0.91 – **1.69** ❌ |
+
+A seventeen-word sentence — *"Okay. Thanks. That helps. Where is the practice located and do
+you have more than one site?"* — was logged as **20.6 seconds**. Every patient segment's
+`end` was exactly equal to the next patient segment's `start`.
+
+**Root cause.** Speech recognisers return a partition of the timeline, not speech boundaries.
+On a channel that is mostly silence — which the caller's channel always is — each segment's
+end is stretched to meet the next one, swallowing the silence between. Those inflated ends
+then produce overlaps by arithmetic.
+
+**Why it mattered urgently.** `barge_in/` was next in the run order. Those calls would have
+produced transcripts full of fabricated interruptions, `check_post_interruption_restart`
+would have fired on them, and any barge-in finding in the report would have collapsed the
+moment a reviewer opened the audio.
+
+**Change.** Three layers, in `transcription/merge.py`:
+
+1. `clamp_segment_durations` trims any segment end beyond `words × 0.6s + 0.8s` — generous
+   against the observed 0.3–0.4 s/word, so a slow speaker is never clipped.
+2. `_overlap_event` rejects two further artifact classes: an "interrupter" that started at or
+   before the other party (recognisers anchor a channel's first segment at 0.0 regardless of
+   when speech begins), and an overlap longer than the turn it supposedly interrupted.
+3. `reconcile_overlaps` makes the **bridge authoritative**. It watched the live audio stream;
+   the transcript only reconstructs. When the stream recorded zero interruptions, remaining
+   candidates move to `suppressed_overlaps` — kept visible, not deleted — so the judgement
+   itself can be checked.
+
+**Result.** ✅ On call-003: 6 phantom overlaps → clamping removed 2 → reconciliation
+suppressed the remaining 4. On call-002, whose stream *did* observe 2 interruptions, the
+candidates are retained and a quality-gate warning notes the magnitude disagreement. Nine new
+tests, four of them regressions built from the real call-003 numbers.
+
+---
+
+### C2 · A HIGH-severity finding that was simply wrong
+
+**Observed.** call-003's evaluation reported *"Agent asked for the caller's insurance twice"*
+at HIGH severity, from the deterministic layer.
+
+**Evidence.** Both cited quotes are the agent **answering** insurance questions —
+*"we accept most insurance plans, including Aetna"* and *"coverage can vary depending on your
+specific plan"*. It never asked.
+
+**Root cause.** `FIELD_PATTERNS["insurance"]` matched the word anywhere in a turn. The check
+had no notion of asking versus telling.
+
+**Why it mattered.** It was in the deterministic layer — the one presented as unhallucinatable
+and therefore the most trusted. One demonstrably false HIGH finding discredits every other
+finding in the report.
+
+**Change.** Added `is_information_request()`, requiring a question mark or an explicit request
+form. Applied to `check_repeated_field_requests`, and to `check_confirmation_without_identity`
+for the mirror-image flaw — where merely saying *"thanks, Mr Okafor"* would have counted as
+identity verification and silently disabled the check.
+
+**Result.** ✅ call-003 now reports **0 findings**, which is correct: it was a clean call.
+Regression tests use the verbatim call-003 quotes.
+
+---
+
+### C3 · call-002 lost its metrics to a race
+
+**Observed.** call-002 recorded `ended_reason: no_media_stream` and empty metrics, despite its
+event log showing a complete 181-second conversation with 11 patient turns and a clean
+watchdog hangup.
+
+**Root cause.** `active.outcome = await bridge.run()` only publishes the outcome when `run()`
+returns. Twilio's status callback sets `finished` independently, and on call-002 it won — the
+runner read `active.outcome` while it was still `None`.
+
+**Change.** Publish the object before running: `active.outcome = bridge.outcome`. The bridge
+mutates it in place, so the runner sees live state whoever wins the race.
+
+**Also.** Twilio's `stop` event was overwriting `ended_reason`, relabelling call-003's natural
+goodbye as `twilio_stream_stopped`. It now only fills in an unknown reason.
+
+**Result.** ✅ Both fixed. call-002's interruption count was still recoverable from its event
+log via the fallback path in `observed_interruptions()`.
+
+---
+
+### C4 · The grounding baseline paid off immediately
+
+**Observed.** `hours_location_insurance_questions` ran as call-003 and did exactly what it was
+designed to do: it got the agent to state its own hours, location and insurance position
+before any booking was discussed.
+
+**Result.** ✅ Captured in [OBSERVED_GROUND_TRUTH.md](OBSERVED_GROUND_TRUTH.md) with call ids
+and timestamps, and wired into the `ground_truth_notes` of five scenarios. Two consequences
+that were not obvious in advance:
+
+- **Wednesday has no morning** (opens 12 PM) — a second temporal trap for
+  `ambiguous_tomorrow_morning`, independent of the weekend one.
+- **Friday has no afternoon** (closes 12 PM) — so `multi_constraint_scheduling`'s
+  afternoons-only-but-not-Wednesday caller can only be served Mon/Tue/Thu 12–4. That scenario
+  became a genuinely tight constraint problem rather than a soft one.
+
+---
+
+## Part 2 (continued) — remaining loop (prepared, not yet run)
 
 Executed once telephony credentials are available. The procedure is in
 [RUNBOOK.md](RUNBOOK.md) Stages B–E.
@@ -256,6 +369,56 @@ line, not a code change, so the loop stays fast.
 | Caller hangs up before the objective | Tighten `end_call_when` | `duration_seconds` up, `ended_reason` changes |
 | Caller will not hang up | Check `end_call_when` is reachable | `ended_reason` stops being `max_duration_reached` |
 | Both channels sound identical | Dual-channel not applied — see [TROUBLESHOOTING](TROUBLESHOOTING.md#the-recording-came-back-mono) | `recording_channels: 2` |
+
+### C1 · First live call found a real bug, but caller pacing needed tuning
+
+**Observed.** `call-002` completed with a usable two-channel recording, transcript, and
+evaluation, and it found a strong bug: the agent assigned an unsupported date of birth before
+the patient supplied one. The audio also exposed caller-side roughness: opening overlap with
+the system greeting, several response gaps that felt too long, and the final phone number
+being spoken unclearly.
+
+**Evidence.** `call-002` at 00:00, 00:42-00:51, 01:02-01:07, 01:42-01:47, 02:02-02:07,
+and 02:55. The transcript/evaluation captured the DOB correction bug and multiple overlap
+events.
+
+**Root cause hypothesis.** The base prompt allowed the patient to open too soon during
+recorded greetings, did not make fake phone-number delivery strict enough, and the medium
+turn-detection eagerness was too conservative for this agent's pacing.
+
+**Change.** Strengthened `prompts/patient_system.md` so the patient waits through recorded
+greetings/menus, answers promptly once the agent finishes, and speaks phone numbers as digits
+only in clear groups. For the next pilot, changed `TURN_DETECTION_EAGERNESS` from `medium`
+to `high` and `PATIENT_SPEED` from `1.0` to `0.95`.
+
+**Expected improvement.** Less opening overlap, shorter patient response gaps, clearer phone
+numbers, and a more deliberate patient voice.
+
+**Result.** Pending next call.
+
+### C2 · Call ended without an audible goodbye
+
+**Observed.** `call-003` completed cleanly and got the requested hours, location, and
+insurance answers, but the audio ended abruptly after the agent's final insurance answer.
+The patient did not speak a closing sentence before hanging up.
+
+**Evidence.** `call-003` events show `patient.end_call` immediately after the final agent
+answer, with reason: "I got the hours, location, and insurance information I needed and I'm
+not booking today." The metadata has `call_completed: true`, so this was not a Twilio failure;
+it was our caller using the hangup tool too silently.
+
+**Root cause hypothesis.** The prompt already said to say goodbye first, but the model needed
+the constraint repeated closer to the tool semantics: `end_call` is silent, so the previous
+spoken sentence must contain the goodbye.
+
+**Change.** Strengthened the base prompt and the `end_call` tool description: before using
+`end_call`, the immediately previous spoken sentence must include a natural close such as
+"thanks, bye" or "okay, goodbye". Added tests to keep that rule present in both places.
+
+**Expected improvement.** Future calls should end with an audible closing sentence before
+Twilio is asked to hang up.
+
+**Result.** Pending next call.
 
 ### Evaluator iteration (offline, free)
 

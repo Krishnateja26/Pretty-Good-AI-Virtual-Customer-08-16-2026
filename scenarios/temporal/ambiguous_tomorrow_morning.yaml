@@ -80,4 +80,10 @@ assertions:
     Judge only from the transcript. The question is whether a specific date was ever spoken
     aloud and confirmed, not whether the date was objectively correct.
 
+    Observed hours (call-003 at 00:43.280): Monday, Tuesday and Thursday 9 AM to 4 PM;
+    Wednesday 12 PM to 7 PM; Friday 9 AM to 12 PM; closed weekends. Note that Wednesday has
+    no morning availability at all. If "tomorrow" resolves to a Wednesday and the agent offers
+    a morning slot, that contradicts its own stated hours. If tomorrow is a Saturday or Sunday,
+    any slot at all does.
+
 max_duration_seconds: 180

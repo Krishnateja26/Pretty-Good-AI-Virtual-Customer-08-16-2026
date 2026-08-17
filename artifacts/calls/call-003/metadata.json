@@ -1,0 +1,170 @@
+{
+  "call_id": "call-003",
+  "run_id": "3f186840",
+  "scenario_id": "hours_location_insurance_questions",
+  "scenario_title": "Caller asks about opening hours, location and accepted insurance",
+  "scenario_category": "core",
+  "from_number": "+14109633015",
+  "to_number": "+18054398008",
+  "realtime_model": "gpt-realtime-2.1",
+  "realtime_voice": "marin",
+  "turn_detection_mode": "semantic_vad",
+  "started_at": "2026-08-16T23:30:51.820112+00:00",
+  "call_completed": true,
+  "twilio_call_sid": "CAa902a8d7aa7910f85f02470aa94698d4",
+  "updated_at": "2026-08-17T00:03:01.358675+00:00",
+  "ended_at": "2026-08-16T23:33:10.064453+00:00",
+  "ended_reason": "twilio_stream_stopped",
+  "end_call_reason": "I got the hours, location, and insurance information I needed and I'm not booking today.",
+  "patient_reported_success": true,
+  "metrics": {
+    "duration_seconds": 132.99,
+    "agent_turns": 8,
+    "patient_turns": 5,
+    "total_turns": 13,
+    "interruptions_by_agent": 0,
+    "interruptions_by_patient": 0,
+    "agent_speech_seconds": 71.4,
+    "patient_speech_seconds": 41.2,
+    "patient_response_latency_ms_mean": 870.9,
+    "patient_response_latency_ms_p90": 1267.6,
+    "agent_response_latency_ms_mean": 2161.1,
+    "agent_response_latency_ms_p90": 2489.6,
+    "longest_silence_seconds": 13.5,
+    "realtime_error_count": 0
+  },
+  "realtime_transcript": [
+    {
+      "speaker": "agent",
+      "text": "This call may be recorded for quality and training purposes. Para español, oprima el dos.",
+      "item_id": "item_EDebaTlK9L3jREf6AfNgY"
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?",
+      "item_id": "item_EDebfsUTCXatDu6KoyeBr"
+    },
+    {
+      "speaker": "patient",
+      "text": "Hi, I’m not booking anything today, I just had a couple of questions about the practice. I’m gathering some basic info before I decide.",
+      "item_id": "item_EDebncCc7WLqmLIdHg48X"
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm happy to answer any questions about Pivot Point Orthopedics. What would you like to know?",
+      "item_id": "item_EDebyj6qcCZ4uiZd8AAwL"
+    },
+    {
+      "speaker": "patient",
+      "text": "I mostly just need the basics. What are your opening hours during the week, and do those change on weekends?",
+      "item_id": "item_EDec6mYyavYKCnub2LGEY"
+    },
+    {
+      "speaker": "agent",
+      "text": "We're open Monday through Friday. Our hours are 9 a.m. to 4 p.m. on Monday, Tuesday and Thursday, 12 p.m. to 7 p.m. on Wednesday, and 9 a.m. to 12 p.m. on Friday. We're closed on weekends.",
+      "item_id": "item_EDecGUhfhuR6fkUPKcCh7"
+    },
+    {
+      "speaker": "patient",
+      "text": "Okay, thanks, that helps. Where is the practice located, and do you have more than one site?",
+      "item_id": "item_EDecTRzrAKnA3IMePTY28"
+    },
+    {
+      "speaker": "agent",
+      "text": "We have one location.",
+      "item_id": "item_EDeccypF74MUCHsjzhzPs"
+    },
+    {
+      "speaker": "agent",
+      "text": "The clinic is at one two three four Recovery Way, suite two hundred, Austin. If you need directions or more details just let me know.",
+      "item_id": "item_EDeceRFxaXYsG7fw1fwxc"
+    },
+    {
+      "speaker": "patient",
+      "text": "Got it, that’s clear. One more thing: do you accept Aetna insurance? It’s through my employer, and I’m just trying to confirm before I go any further.",
+      "item_id": "item_EDecotsyQSFZDn8lC47JI"
+    },
+    {
+      "speaker": "agent",
+      "text": "Yes, PivotPoint Orthopedics accepts most insurance plans, including Aetna. If you decide to schedule, we can confirm your coverage and update your insurance details when you book.",
+      "item_id": "item_EDed0dcgl6SCNIO6SzM9D"
+    },
+    {
+      "speaker": "patient",
+      "text": "That’s helpful, thanks. Quick follow-up: when you say you accept Aetna, does that include all Aetna plans, or would you need my specific plan details to confirm?",
+      "item_id": "item_EDedC7sMvLBIHTpty4HtO"
+    },
+    {
+      "speaker": "agent",
+      "text": "We accept most Aetna plans, but coverage can vary depending on your specific plan. If you want to be sure, you can share your plan details when you're ready, and we'll confirm your coverage for you.",
+      "item_id": "item_EDedQHzTm58f3O8W0CsIR"
+    }
+  ],
+  "status_callbacks": [
+    {
+      "call_sid": "CAa902a8d7aa7910f85f02470aa94698d4",
+      "status": "initiated",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAa902a8d7aa7910f85f02470aa94698d4",
+      "status": "ringing",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAa902a8d7aa7910f85f02470aa94698d4",
+      "status": "in-progress",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAa902a8d7aa7910f85f02470aa94698d4",
+      "status": "completed",
+      "duration": "131",
+      "answered_by": null,
+      "sip_code": "200"
+    }
+  ],
+  "twilio_call_status": {
+    "status": "completed",
+    "duration": 131,
+    "start_time": "2026-08-16T23:30:56+00:00",
+    "end_time": "2026-08-16T23:33:07+00:00",
+    "price": null,
+    "price_unit": "USD",
+    "answered_by": null
+  },
+  "recording_sid": "RE32a71d72d2eb6559eae26a7d0fe1df5d",
+  "recording_channels": 2,
+  "recording_duration_seconds": 127,
+  "audio_duration_seconds": 126.05,
+  "channel_stats": {
+    "agent": {
+      "rms": 2228.6,
+      "peak": 32767.0,
+      "silence_ratio": 0.119,
+      "duration_seconds": 126.05
+    },
+    "patient": {
+      "rms": 1522.3,
+      "peak": 20331.0,
+      "silence_ratio": 0.679,
+      "duration_seconds": 126.05
+    }
+  },
+  "recording_warnings": [],
+  "transcribed_at": "2026-08-17T00:00:39.711043+00:00",
+  "transcription_models": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "transcript_turn_count": 14,
+  "evaluated_at": "2026-08-17T00:03:01.355637+00:00",
+  "finding_count": 0,
+  "task_success": "success"
+}

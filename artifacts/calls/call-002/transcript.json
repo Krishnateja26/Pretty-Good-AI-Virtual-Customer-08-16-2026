@@ -1,0 +1,348 @@
+{
+  "timestamps_available": true,
+  "models_used": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "turn_count": 24,
+  "overlap_count": 9,
+  "clamped_segments": 10,
+  "overlap_source": "confirmed_by_audio_stream",
+  "observed_interruptions": 2,
+  "suppressed_overlap_count": 0,
+  "suppressed_overlaps": [],
+  "overlap_events": [
+    {
+      "at": "00:03.800",
+      "start": 3.8,
+      "overlap_seconds": 3.6,
+      "overlap_fraction": 0.486,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Hi, I'd like to book an appointment about my right knee.",
+      "interrupting_text": "Para espanol, oprima el 2. Thank you for calling. Hello. How can I help you today?"
+    },
+    {
+      "at": "01:00.000",
+      "start": 60.0,
+      "overlap_seconds": 2.36,
+      "overlap_fraction": 0.562,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "and want to be seen for your right knee, would you like to book a new patient consultation for this?",
+      "interrupting_text": "Yes, a new patient consultation for my right knee sounds right."
+    },
+    {
+      "at": "01:12.360",
+      "start": 72.36,
+      "overlap_seconds": 5.32,
+      "overlap_fraction": 0.887,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "And just to fix what you have on file, my date of birth is June 9th, 1981, not July",
+      "interrupting_text": "Thank you for clarifying your date of birth as June 9, 1981."
+    },
+    {
+      "at": "01:17.680",
+      "start": 77.68,
+      "overlap_seconds": 2.68,
+      "overlap_fraction": 0.335,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "Thank you for clarifying your date of birth as June 9, 1981.",
+      "interrupting_text": "4th, 2000."
+    },
+    {
+      "at": "01:36.560",
+      "start": 96.56,
+      "overlap_seconds": 2.08,
+      "overlap_fraction": 0.267,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "I don't have a specific doctor in mind. I'm happy to go with the next available.",
+      "interrupting_text": "We have openings this week and early next week for a new patient consultation. Do you have a preferred day or time of day?"
+    },
+    {
+      "at": "02:00.000",
+      "start": 120.0,
+      "overlap_seconds": 2.4,
+      "overlap_fraction": 0.313,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "We have openings with ABRICOR at Pivot Point Orthopedics on Friday, August 21. Would you like to hear the available times for that day?",
+      "interrupting_text": "Yes, please."
+    },
+    {
+      "at": "02:11.400",
+      "start": 131.4,
+      "overlap_seconds": 6.92,
+      "overlap_fraction": 0.752,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Friday works for me, so I'd like to hear the times you have available.",
+      "interrupting_text": "On Friday, August 21, we have openings with ABRICOR at 9 a.m., 9.45 a.m., and 10.30 a.m. Do any of these times work for you?"
+    },
+    {
+      "at": "02:20.000",
+      "start": 140.0,
+      "overlap_seconds": 1.2,
+      "overlap_fraction": 0.122,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "On Friday, August 21, we have openings with ABRICOR at 9 a.m., 9.45 a.m., and 10.30 a.m. Do any of these times work for you?",
+      "interrupting_text": "Yes, 945 AM works well for me."
+    },
+    {
+      "at": "02:31.800",
+      "start": 151.8,
+      "overlap_seconds": 6.16,
+      "overlap_fraction": 0.77,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Okay, let me answer that and make sure everything's set for you.",
+      "interrupting_text": "You're booked for Friday, August 21, at 9.45 a.m. with ABRICOR at Pivot Point Orthopedics, with ABRICOR at Pivot Point Orthopedics. Please bring your photo ID, insurance card, a list of current medications, and any imaging disks if you have them. Would you like a text message with your appointment details?"
+    }
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.0,
+      "end": 3.8,
+      "timestamp": "00:00.000",
+      "text": "This call may be recorded for quality and training purposes.",
+      "confidence": 0.696,
+      "overlaps_previous": false
+    },
+    {
+      "index": 1,
+      "speaker": "patient",
+      "start": 0.0,
+      "end": 7.4,
+      "timestamp": "00:00.000",
+      "text": "Hi, I'd like to book an appointment about my right knee.",
+      "confidence": 0.675,
+      "overlaps_previous": false
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 3.8,
+      "end": 11.56,
+      "timestamp": "00:03.800",
+      "text": "Para espanol, oprima el 2. Thank you for calling. Hello. How can I help you today?",
+      "confidence": 0.696,
+      "overlaps_previous": true
+    },
+    {
+      "index": 3,
+      "speaker": "patient",
+      "start": 19.68,
+      "end": 21.92,
+      "timestamp": "00:19.680",
+      "text": "I'm a new patient and haven't been seen there before.",
+      "confidence": 0.675,
+      "overlaps_previous": false
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 23.96,
+      "end": 29.56,
+      "timestamp": "00:23.960",
+      "text": "To get started, would you like to create a demo patient profile? I just need your first and last name.",
+      "confidence": 0.696,
+      "overlaps_previous": false
+    },
+    {
+      "index": 5,
+      "speaker": "patient",
+      "start": 30.0,
+      "end": 32.52,
+      "timestamp": "00:30.000",
+      "text": "It's Daniel Okafor.",
+      "confidence": 0.434,
+      "overlaps_previous": false
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 36.28,
+      "end": 48.56,
+      "timestamp": "00:36.280",
+      "text": "Your patient profile is set up, and I have your date of birth as July 4, 2000. How can I help you today? Daniel, since you mentioned you were a new patient",
+      "confidence": 0.707,
+      "overlaps_previous": false
+    },
+    {
+      "index": 7,
+      "speaker": "agent",
+      "start": 58.16,
+      "end": 62.36,
+      "timestamp": "00:58.160",
+      "text": "and want to be seen for your right knee, would you like to book a new patient consultation for this?",
+      "confidence": 0.707,
+      "overlaps_previous": false
+    },
+    {
+      "index": 8,
+      "speaker": "patient",
+      "start": 60.0,
+      "end": 67.4,
+      "timestamp": "01:00.000",
+      "text": "Yes, a new patient consultation for my right knee sounds right.",
+      "confidence": 0.745,
+      "overlaps_previous": true
+    },
+    {
+      "index": 9,
+      "speaker": "patient",
+      "start": 71.68,
+      "end": 77.68,
+      "timestamp": "01:11.680",
+      "text": "And just to fix what you have on file, my date of birth is June 9th, 1981, not July",
+      "confidence": 0.745,
+      "overlaps_previous": false
+    },
+    {
+      "index": 10,
+      "speaker": "agent",
+      "start": 72.36,
+      "end": 80.36,
+      "timestamp": "01:12.360",
+      "text": "Thank you for clarifying your date of birth as June 9, 1981.",
+      "confidence": 0.745,
+      "overlaps_previous": true
+    },
+    {
+      "index": 11,
+      "speaker": "patient",
+      "start": 77.68,
+      "end": 78.84,
+      "timestamp": "01:17.680",
+      "text": "4th, 2000.",
+      "confidence": 0.745,
+      "overlaps_previous": true
+    },
+    {
+      "index": 12,
+      "speaker": "agent",
+      "start": 85.24,
+      "end": 89.36,
+      "timestamp": "01:25.240",
+      "text": "Do you have a specific provider you'd like to see, or are you open to the next available?",
+      "confidence": 0.745,
+      "overlaps_previous": false
+    },
+    {
+      "index": 13,
+      "speaker": "patient",
+      "start": 90.84,
+      "end": 98.64,
+      "timestamp": "01:30.840",
+      "text": "I don't have a specific doctor in mind. I'm happy to go with the next available.",
+      "confidence": 0.683,
+      "overlaps_previous": false
+    },
+    {
+      "index": 14,
+      "speaker": "agent",
+      "start": 96.56,
+      "end": 102.56,
+      "timestamp": "01:36.560",
+      "text": "We have openings this week and early next week for a new patient consultation. Do you have a preferred day or time of day?",
+      "confidence": 0.745,
+      "overlaps_previous": true
+    },
+    {
+      "index": 15,
+      "speaker": "patient",
+      "start": 107.88,
+      "end": 112.72,
+      "timestamp": "01:47.880",
+      "text": "Weekday mornings before 11 work best for me, or I can do it anytime on Friday.",
+      "confidence": 0.683,
+      "overlaps_previous": false
+    },
+    {
+      "index": 16,
+      "speaker": "agent",
+      "start": 114.72,
+      "end": 122.4,
+      "timestamp": "01:54.720",
+      "text": "We have openings with ABRICOR at Pivot Point Orthopedics on Friday, August 21. Would you like to hear the available times for that day?",
+      "confidence": 0.765,
+      "overlaps_previous": false
+    },
+    {
+      "index": 17,
+      "speaker": "patient",
+      "start": 120.0,
+      "end": 122.0,
+      "timestamp": "02:00.000",
+      "text": "Yes, please.",
+      "confidence": 0.597,
+      "overlaps_previous": true
+    },
+    {
+      "index": 18,
+      "speaker": "patient",
+      "start": 129.12,
+      "end": 138.32,
+      "timestamp": "02:09.120",
+      "text": "Friday works for me, so I'd like to hear the times you have available.",
+      "confidence": 0.597,
+      "overlaps_previous": false
+    },
+    {
+      "index": 19,
+      "speaker": "agent",
+      "start": 131.4,
+      "end": 141.2,
+      "timestamp": "02:11.400",
+      "text": "On Friday, August 21, we have openings with ABRICOR at 9 a.m., 9.45 a.m., and 10.30 a.m. Do any of these times work for you?",
+      "confidence": 0.695,
+      "overlaps_previous": true
+    },
+    {
+      "index": 20,
+      "speaker": "patient",
+      "start": 140.0,
+      "end": 145.0,
+      "timestamp": "02:20.000",
+      "text": "Yes, 945 AM works well for me.",
+      "confidence": 0.597,
+      "overlaps_previous": true
+    },
+    {
+      "index": 21,
+      "speaker": "patient",
+      "start": 149.96,
+      "end": 157.96,
+      "timestamp": "02:29.960",
+      "text": "Okay, let me answer that and make sure everything's set for you.",
+      "confidence": 0.69,
+      "overlaps_previous": false
+    },
+    {
+      "index": 22,
+      "speaker": "agent",
+      "start": 151.8,
+      "end": 170.92,
+      "timestamp": "02:31.800",
+      "text": "You're booked for Friday, August 21, at 9.45 a.m. with ABRICOR at Pivot Point Orthopedics, with ABRICOR at Pivot Point Orthopedics. Please bring your photo ID, insurance card, a list of current medications, and any imaging disks if you have them. Would you like a text message with your appointment details?",
+      "confidence": 0.695,
+      "overlaps_previous": true
+    },
+    {
+      "index": 23,
+      "speaker": "patient",
+      "start": 175.96,
+      "end": 185.16,
+      "timestamp": "02:55.960",
+      "text": "Yes, a text message would be great. If you need it, my phone number is 8-0-0-0-0-0-0-0-0.",
+      "confidence": 0.566,
+      "overlaps_previous": false
+    }
+  ]
+}

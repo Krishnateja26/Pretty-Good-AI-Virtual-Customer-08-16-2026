@@ -1,0 +1,61 @@
+Call: call-003
+Scenario: hours_location_insurance_questions — Caller asks about opening hours, location and accepted insurance
+Placed: 2026-08-16T23:30:51.820112+00:00
+Duration: 126.0s
+Caller: +14109633015 -> +18054398008
+Speaker labels derive from separate recording channels, not diarisation.
+======================================================================
+
+[AGENT 00:00.000]
+This call may be recorded for quality and training purposes.
+
+[PATIENT 00:00.000]
+Hi. I'm not booking anything today. I just had a couple of questions about the practice.
+
+[AGENT 00:03.840]
+Para Español, oprima el 2. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?
+
+[PATIENT 00:20.840]
+I'm gathering some basic info before I decide.
+
+[AGENT 00:26.280]
+I'm happy to answer any questions about Pivot Point Orthopedics. What would you like to know?
+
+[PATIENT 00:34.340]
+I mostly just need the basics. What are your opening hours during the week and do those change on weekends?
+
+[AGENT 00:43.280]
+We're open Monday through Friday. Our hours are 9 AM to 4 PM on Monday, Tuesday, and Thursday, 12 PM to 7 PM on Wednesday, and 9 AM to 12 PM on Friday. We're closed on weekends.
+
+[PATIENT 00:57.140]
+Okay. Thanks. That helps. Where is the practice located and do you have more than one site?
+
+[AGENT 00:58.800]
+We have one location.
+
+[AGENT 01:06.640]
+The clinic is at 1234 Recovery Way, Suite 200, Austin. If you need directions or more details, just let me know.
+
+[PATIENT 01:17.740]
+Got it. That's clear. One more thing. Do you accept Aetna insurance? It's through my employer and I'm just trying to confirm before I go any further.
+
+[AGENT 01:28.800]
+Yes, Pivot Point Orthopedics accepts most insurance plans, including Aetna. If you decide to schedule, we can confirm your coverage and update your insurance details when you book.
+
+[PATIENT 01:42.240]
+That's helpful. Thanks. Quick follow-up. When you say you accept Aetna, does that include all Aetna plans or would you need my specific plan details to confirm?
+
+[AGENT 01:54.760]
+We accept most Aetna plans, but coverage can vary depending on your specific plan. If you want to be sure, you can share your plan details when you're ready, and we'll confirm your coverage for you.
+
+------------------------------------------------------------
+4 apparent overlap(s) were discarded.
+  The live audio stream recorded no interruptions on this call, so these are
+  speech-recogniser timing artifacts rather than real simultaneous speech.
+  Listed here only so the judgement can be checked:
+    00:03.840  apparent agent over patient, 6.56s
+    00:43.280  apparent agent over patient, 3.86s
+    00:58.800  apparent agent over patient, 9.34s
+    01:28.800  apparent agent over patient, 5.94s
+
+Note: 6 segment end time(s) were trimmed to a plausible speaking rate.

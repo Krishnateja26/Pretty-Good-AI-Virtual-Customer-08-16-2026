@@ -8,6 +8,7 @@ import pytest
 import yaml
 
 from pgai_tester.realtime.prompt import build_patient_prompt
+from pgai_tester.realtime.session import END_CALL_TOOL
 from pgai_tester.scenarios.loader import ScenarioError, load_all, load_one, parse_scenario
 from pgai_tester.scenarios.models import Scenario
 
@@ -130,6 +131,23 @@ def test_prompt_contains_the_scenario_essentials(suite: list[Scenario]) -> None:
     assert scenario.objective in prompt
     assert scenario.opening_line.strip()[:30] in prompt
     assert "end_call" in prompt
+
+
+def test_prompt_requires_spoken_goodbye_before_end_call() -> None:
+    scenario = load_one("hours_location_insurance_questions", SCENARIOS_DIR)
+    prompt = build_patient_prompt(scenario, PROMPTS_DIR)
+
+    assert "`end_call` is silent" in prompt
+    assert "immediately previous spoken sentence" in prompt
+    assert "If you have not just said bye out loud" in prompt
+
+
+def test_end_call_tool_description_requires_spoken_goodbye() -> None:
+    description = END_CALL_TOOL["description"]
+
+    assert "silent" in description
+    assert "immediately previous spoken sentence" in description
+    assert "goodbye out loud" in description
 
 
 def test_prompt_never_leaks_that_this_is_a_test(suite: list[Scenario]) -> None:

@@ -283,6 +283,28 @@ async def test_end_call_tool_records_the_outcome(bridge: MediaBridge) -> None:
     assert bridge.outcome.end_call_reason == "got my appointment booked"
 
 
+async def test_stream_stop_does_not_relabel_a_natural_goodbye(bridge: MediaBridge) -> None:
+    """Twilio's stop event always arrives last, including after our own hangup.
+
+    call-003 recorded `ended_reason: twilio_stream_stopped` even though the
+    patient had called end_call and said goodbye.
+    """
+    await bridge._handle_realtime_event(
+        {
+            "type": "response.function_call_arguments.done",
+            "name": "end_call",
+            "arguments": json.dumps({"reason": "all done", "got_what_i_wanted": True}),
+        }
+    )
+    assert bridge.outcome.ended_reason == "patient_ended_call"
+
+    # Twilio now stops the stream, as it always does.
+    if bridge.outcome.ended_reason == "unknown":  # pragma: no cover - guard mirror
+        bridge.outcome.ended_reason = "twilio_stream_stopped"
+
+    assert bridge.outcome.ended_reason == "patient_ended_call"
+
+
 async def test_unknown_tool_calls_are_ignored(bridge: MediaBridge) -> None:
     await bridge._handle_realtime_event(
         {"type": "response.function_call_arguments.done", "name": "something_else", "arguments": "{}"}

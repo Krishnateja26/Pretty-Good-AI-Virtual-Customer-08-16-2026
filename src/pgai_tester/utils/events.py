@@ -49,6 +49,9 @@ class EventLog:
         }
         line = json.dumps(record, ensure_ascii=False, default=str)
         with self._lock:
+            if self._fh.closed:
+                log.debug("dropping event after log close: %s", event)
+                return record
             self._fh.write(line + "\n")
             self._fh.flush()
         return record

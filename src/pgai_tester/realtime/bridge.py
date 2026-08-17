@@ -222,6 +222,9 @@ class MediaBridge:
                     self._watchdog(),
                     return_exceptions=True,
                 )
+        except asyncio.CancelledError:
+            log.info("bridge cancelled during shutdown")
+            self.outcome.ended_reason = "shutdown"
         except Exception as exc:
             log.exception("bridge failed")
             self.events.emit("bridge.error", error=str(exc), error_type=type(exc).__name__)
@@ -281,7 +284,11 @@ class MediaBridge:
 
                 elif event == "stop":
                     self.events.emit("twilio.stream.stop")
-                    self.outcome.ended_reason = "twilio_stream_stopped"
+                    # The stream always stops last, including after a clean
+                    # hangup we asked for. Overwriting a reason we already know
+                    # would relabel every natural goodbye as a dropped stream.
+                    if self.outcome.ended_reason == "unknown":
+                        self.outcome.ended_reason = "twilio_stream_stopped"
                     self._closing.set()
                     break
 

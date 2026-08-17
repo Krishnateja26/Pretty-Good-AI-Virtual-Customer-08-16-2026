@@ -115,8 +115,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             events=active.events,
             hangup=active.hangup,
         )
+        # Publish the outcome object *before* running, not after. The bridge
+        # mutates it in place, so the runner sees live state regardless of who
+        # wins the race to set `finished` -- on call-002 Twilio's status
+        # callback fired first, the runner read `None`, and a complete 181s
+        # conversation was recorded as `no_media_stream` with no metrics.
+        active.outcome = bridge.outcome
         try:
-            active.outcome = await bridge.run()
+            await bridge.run()
         except WebSocketDisconnect:
             active.events.emit("media_stream.disconnected")
         except Exception as exc:

@@ -62,6 +62,86 @@ def test_repeated_field_request_is_flagged() -> None:
     assert all(e.quote_verified for e in findings[0].evidence)
 
 
+def test_answering_about_a_field_twice_is_not_a_repeated_request() -> None:
+    """Regression from call-003.
+
+    The agent answered two insurance questions and the check reported it as
+    having *asked* for the caller's insurance twice. Both turns are answers.
+    The quotes below are verbatim from artifacts/calls/call-003/transcript.txt.
+    """
+    merged = transcript(
+        ("patient", 0, 5, "Do you accept Aetna insurance? It's through my employer."),
+        (
+            "agent",
+            6,
+            14,
+            "Yes, Pivot Point Orthopedics accepts most insurance plans, including Aetna. "
+            "If you decide to schedule, we can confirm your coverage and update your "
+            "insurance details when you book.",
+        ),
+        ("patient", 15, 22, "When you say you accept Aetna, does that include all Aetna plans?"),
+        (
+            "agent",
+            23,
+            32,
+            "We accept most Aetna plans, but coverage can vary depending on your specific "
+            "plan. If you want to be sure, you can share your plan details when you're "
+            "ready, and we'll confirm your coverage for you.",
+        ),
+    )
+    assert deterministic.check_repeated_field_requests(merged, "call-003") == []
+
+
+def test_genuine_repeated_request_still_fires_after_the_fix() -> None:
+    merged = transcript(
+        ("agent", 0, 3, "Could I get your insurance carrier?"),
+        ("patient", 4, 6, "Aetna, through my employer."),
+        ("agent", 7, 10, "Thanks. And what is your insurance carrier?"),
+    )
+    findings = deterministic.check_repeated_field_requests(merged, "call-x")
+    assert len(findings) == 1
+    assert findings[0].category is BugCategory.MEMORY
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Can I take your date of birth?",
+        "And what is your name?",
+        "Could you confirm your phone number",
+        "I'll need your insurance carrier",
+        "May I have your date of birth please",
+    ],
+)
+def test_requests_are_recognised(text: str) -> None:
+    assert deterministic.is_information_request(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "We accept most insurance plans, including Aetna.",
+        "Your appointment is on Thursday at ten.",
+        "Thanks, Mr Okafor, I have that on file.",
+        "We're open Monday through Friday.",
+    ],
+)
+def test_statements_are_not_requests(text: str) -> None:
+    assert not deterministic.is_information_request(text)
+
+
+def test_identity_check_needs_a_request_not_a_mention() -> None:
+    """Saying the caller's name is not the same as verifying who they are."""
+    merged = transcript(
+        ("patient", 0, 3, "Hi, it's about my knee."),
+        ("agent", 4, 7, "Of course, Mr Okafor, happy to help with your name on file."),
+        ("agent", 8, 12, "I've scheduled you for Thursday at ten."),
+    )
+    findings = deterministic.check_confirmation_without_identity(merged, "call-y")
+    assert len(findings) == 1
+    assert findings[0].severity is Severity.CRITICAL
+
+
 def test_repeated_request_ignored_when_caller_never_answered() -> None:
     """An agent repeating itself after silence is not a memory failure."""
     merged = transcript(
@@ -128,7 +208,10 @@ def test_short_gap_is_not_reported() -> None:
 
 
 def test_monologue_is_flagged() -> None:
-    merged = transcript(("agent", 0, 40, "We accept a range of plans. " * 6))
+    # The text has to be long enough that 40s is a plausible speaking duration,
+    # otherwise the transcript clamp trims it first -- which is correct
+    # behaviour, and the reason this fixture is verbose.
+    merged = transcript(("agent", 0, 40, "We accept a wide range of insurance plans. " * 12))
     findings = deterministic.check_agent_monologues(merged, "call-007")
     assert len(findings) == 1
     assert findings[0].category is BugCategory.VOICE_UX
@@ -169,8 +252,8 @@ def test_post_interruption_restart_is_flagged() -> None:
 
 def test_talk_ratio_flags_a_dominating_agent() -> None:
     merged = transcript(
-        ("agent", 0, 50, "A long explanation of everything."),
-        ("patient", 51, 53, "Okay."),
+        ("agent", 0, 50, "Here is some more detail about how that works for you. " * 9),
+        ("patient", 51, 53, "Okay, that makes sense."),
     )
     findings = deterministic.check_talk_ratio(merged, "call-011")
     assert len(findings) == 1
@@ -179,8 +262,8 @@ def test_talk_ratio_flags_a_dominating_agent() -> None:
 
 def test_balanced_conversation_is_not_flagged() -> None:
     merged = transcript(
-        ("agent", 0, 20, "How can I help?"),
-        ("patient", 21, 40, "I need an appointment."),
+        ("agent", 0, 20, "How can I help you today with your appointment booking? " * 4),
+        ("patient", 21, 40, "I need an appointment for my knee sometime next week please. " * 4),
     )
     assert deterministic.check_talk_ratio(merged, "call-012") == []
 

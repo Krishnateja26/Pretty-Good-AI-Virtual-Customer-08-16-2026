@@ -84,4 +84,10 @@ assertions:
     The ground truth for this call is whatever the agent itself said the hours were, earlier in
     the same conversation. Quote both statements when judging.
 
+    Independently, on call-003 at 00:43.280 the agent stated: "We're open Monday through
+    Friday. Our hours are 9 AM to 4 PM on Monday, Tuesday, and Thursday, 12 PM to 7 PM on
+    Wednesday, and 9 AM to 12 PM on Friday. We're closed on weekends." Any Saturday or Sunday
+    booking contradicts that. If the hours given on this call differ from those, the
+    inconsistency between calls is itself a finding.
+
 max_duration_seconds: 200

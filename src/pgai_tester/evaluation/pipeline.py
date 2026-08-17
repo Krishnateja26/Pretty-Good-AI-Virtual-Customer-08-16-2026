@@ -25,9 +25,11 @@ from pgai_tester.scenarios.models import Scenario
 from pgai_tester.transcription.merge import (
     MergedTranscript,
     merge_channels,
+    reconcile_overlaps,
     render_text,
 )
 from pgai_tester.transcription.transcriber import ChannelTranscript, transcribe_channel
+from pgai_tester.utils.events import read_events
 
 log = logging.getLogger("pgai_tester.pipeline")
 
@@ -67,6 +69,9 @@ def transcribe_call(
 
     transcript = merge_channels(channels)
     metadata = artifacts.read_metadata()
+    reconcile_overlaps(
+        transcript, observed_interruptions=observed_interruptions(artifacts, metadata)
+    )
     header = _transcript_header(artifacts, metadata, recording.duration_seconds)
 
     artifacts.write_json(artifacts.transcript_json, transcript.to_dict())
@@ -286,11 +291,37 @@ def _transcript_header(
     )
 
 
+def observed_interruptions(
+    artifacts: CallArtifacts, metadata: dict | None = None
+) -> int | None:
+    """How many interruptions the bridge counted from the live audio stream.
+
+    This is the authoritative figure: the bridge saw speech-onset events on the
+    wire, rather than reconstructing timing from a transcript. Returns None when
+    the call produced no usable stream record, in which case transcript-derived
+    overlaps have nothing to be checked against.
+    """
+    metadata = metadata if metadata is not None else artifacts.read_metadata()
+    metrics = metadata.get("metrics") or {}
+    if "interruptions_by_agent" in metrics or "interruptions_by_patient" in metrics:
+        return int(metrics.get("interruptions_by_agent", 0)) + int(
+            metrics.get("interruptions_by_patient", 0)
+        )
+
+    # Older calls, or calls whose metrics were lost, still have the event log.
+    events = read_events(artifacts.events_path)
+    if not events:
+        return None
+    if not any(e.get("event") == "media_stream.connected" for e in events):
+        return None
+    return sum(1 for e in events if str(e.get("event", "")).startswith("barge_in."))
+
+
 def _load_transcript(artifacts: CallArtifacts) -> MergedTranscript:
     from pgai_tester.transcription.merge import Turn
 
     data = artifacts.read_json(artifacts.transcript_json) or {}
-    transcript = MergedTranscript(
+    return MergedTranscript(
         turns=[
             Turn(
                 index=t["index"],
@@ -306,8 +337,10 @@ def _load_transcript(artifacts: CallArtifacts) -> MergedTranscript:
         overlap_events=data.get("overlap_events", []),
         models_used=data.get("models_used", {}),
         timestamps_available=data.get("timestamps_available", True),
+        clamped_segments=data.get("clamped_segments", 0),
+        suppressed_overlaps=data.get("suppressed_overlaps", []),
+        observed_interruptions=data.get("observed_interruptions"),
     )
-    return transcript
 
 
 def _load_scenario_for_call(

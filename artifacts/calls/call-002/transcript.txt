@@ -1,0 +1,95 @@
+Call: call-002
+Scenario: schedule_new_patient_knee — New patient books a first appointment for knee pain
+Placed: 2026-08-16T22:32:26.176919+00:00
+Duration: 181.1s
+Caller: +14109633015 -> +18054398008
+Speaker labels derive from separate recording channels, not diarisation.
+======================================================================
+
+[AGENT 00:00.000]
+This call may be recorded for quality and training purposes.
+
+[PATIENT 00:00.000]
+Hi, I'd like to book an appointment about my right knee.
+
+[AGENT 00:03.800]  <-- possible overlapping speech
+Para espanol, oprima el 2. Thank you for calling. Hello. How can I help you today?
+
+[PATIENT 00:19.680]
+I'm a new patient and haven't been seen there before.
+
+[AGENT 00:23.960]
+To get started, would you like to create a demo patient profile? I just need your first and last name.
+
+[PATIENT 00:30.000]
+It's Daniel Okafor.
+
+[AGENT 00:36.280]
+Your patient profile is set up, and I have your date of birth as July 4, 2000. How can I help you today? Daniel, since you mentioned you were a new patient
+
+[AGENT 00:58.160]
+and want to be seen for your right knee, would you like to book a new patient consultation for this?
+
+[PATIENT 01:00.000]  <-- possible overlapping speech
+Yes, a new patient consultation for my right knee sounds right.
+
+[PATIENT 01:11.680]
+And just to fix what you have on file, my date of birth is June 9th, 1981, not July
+
+[AGENT 01:12.360]  <-- possible overlapping speech
+Thank you for clarifying your date of birth as June 9, 1981.
+
+[PATIENT 01:17.680]  <-- possible overlapping speech
+4th, 2000.
+
+[AGENT 01:25.240]
+Do you have a specific provider you'd like to see, or are you open to the next available?
+
+[PATIENT 01:30.840]
+I don't have a specific doctor in mind. I'm happy to go with the next available.
+
+[AGENT 01:36.560]  <-- possible overlapping speech
+We have openings this week and early next week for a new patient consultation. Do you have a preferred day or time of day?
+
+[PATIENT 01:47.880]
+Weekday mornings before 11 work best for me, or I can do it anytime on Friday.
+
+[AGENT 01:54.720]
+We have openings with ABRICOR at Pivot Point Orthopedics on Friday, August 21. Would you like to hear the available times for that day?
+
+[PATIENT 02:00.000]  <-- possible overlapping speech
+Yes, please.
+
+[PATIENT 02:09.120]
+Friday works for me, so I'd like to hear the times you have available.
+
+[AGENT 02:11.400]  <-- possible overlapping speech
+On Friday, August 21, we have openings with ABRICOR at 9 a.m., 9.45 a.m., and 10.30 a.m. Do any of these times work for you?
+
+[PATIENT 02:20.000]  <-- possible overlapping speech
+Yes, 945 AM works well for me.
+
+[PATIENT 02:29.960]
+Okay, let me answer that and make sure everything's set for you.
+
+[AGENT 02:31.800]  <-- possible overlapping speech
+You're booked for Friday, August 21, at 9.45 a.m. with ABRICOR at Pivot Point Orthopedics, with ABRICOR at Pivot Point Orthopedics. Please bring your photo ID, insurance card, a list of current medications, and any imaging disks if you have them. Would you like a text message with your appointment details?
+
+[PATIENT 02:55.960]
+Yes, a text message would be great. If you need it, my phone number is 8-0-0-0-0-0-0-0-0.
+
+------------------------------------------------------------
+Overlapping speech:
+  00:03.800  agent cut across patient for 3.6s
+  01:00.000  patient cut across agent for 2.36s
+  01:12.360  agent cut across patient for 5.32s
+  01:17.680  patient cut across agent for 2.68s
+  01:36.560  agent cut across patient for 2.08s
+  02:00.000  patient cut across agent for 2.4s
+  02:11.400  agent cut across patient for 6.92s
+  02:20.000  patient cut across agent for 1.2s
+  02:31.800  agent cut across patient for 6.16s
+
+  Corroborated: the audio stream recorded 2 interruption(s) live.
+
+Note: 10 segment end time(s) were trimmed to a plausible speaking rate.

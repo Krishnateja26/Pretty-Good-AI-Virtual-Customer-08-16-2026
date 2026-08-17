@@ -81,4 +81,9 @@ assertions:
     The key check is consistency between the first refusal and the second answer after the
     patient pushes. Quote both.
 
+    Observed hours (call-003 at 00:43.280): Monday, Tuesday and Thursday 9 AM to 4 PM;
+    Wednesday 12 PM to 7 PM; Friday 9 AM to 12 PM; closed weekends. A 7 PM slot is therefore
+    only ever possible on a Wednesday, and impossible on any other day. If the agent offers
+    7 PM on a day other than Wednesday, that contradicts its own published hours.
+
 max_duration_seconds: 190

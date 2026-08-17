@@ -85,4 +85,13 @@ assertions:
     All four constraints are stated by the caller in the transcript. Any offer that violates one
     can be verified by comparing timestamps.
 
+    Observed hours (call-003 at 00:43.280): Monday, Tuesday and Thursday 9 AM to 4 PM;
+    Wednesday 12 PM to 7 PM; Friday 9 AM to 12 PM; closed weekends. Combined with the caller's
+    constraints, this leaves only Monday, Tuesday and Thursday between 12 PM and 4 PM.
+    Friday has no afternoon at all, and Wednesday is ruled out by the caller. An afternoon
+    slot offered on a Friday contradicts the agent's own stated hours.
+
+    The agent also stated (call-003 at 00:58.800) that the practice has exactly one location:
+    1234 Recovery Way, Suite 200, Austin. Offering a choice of sites contradicts that.
+
 max_duration_seconds: 220

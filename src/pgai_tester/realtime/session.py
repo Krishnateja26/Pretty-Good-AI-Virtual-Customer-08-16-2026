@@ -22,7 +22,8 @@ END_CALL_TOOL: dict[str, Any] = {
     "type": "function",
     "name": "end_call",
     "description": (
-        "Hang up the phone. Call this only after you have said goodbye out loud. "
+        "Hang up the phone. This tool is silent, so call it only after your immediately "
+        "previous spoken sentence said a natural goodbye out loud, such as 'thanks, bye'. "
         "Use it when you have got what you called for, when it is clear you will not "
         "get it, or when the receptionist has ended the conversation."
     ),

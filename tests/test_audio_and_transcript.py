@@ -178,11 +178,162 @@ def test_merge_orders_turns_by_time() -> None:
     assert merged.turns[1].text == "Hi, I need an appointment."
 
 
+def test_inflated_segment_ends_are_clamped() -> None:
+    """Regression from call-003.
+
+    On the caller's channel - 68% silence - the recogniser stretched each
+    segment's end to meet the next one's start. A 17-word sentence was logged as
+    20.6 seconds, i.e. 1.21 s/word, against 0.31-0.38 for the agent's channel.
+    """
+    sentence = "Okay. Thanks. That helps. Where is the practice located and do you have more than one site?"
+    patient = make_channel("patient", [(57.14, 77.74, sentence)])
+
+    merged = merge_channels([patient])
+
+    assert merged.clamped_segments == 1
+    turn = merged.turns[0]
+    duration = turn.end - turn.start
+    words = len(sentence.split())
+    assert duration < 13.0, "a 17-word sentence cannot take 20 seconds"
+    assert duration / words < 0.7
+
+
+def test_realistic_segments_are_left_alone() -> None:
+    """The agent's channel was correctly timed and must not be touched."""
+    line = (
+        "We're open Monday through Friday. Our hours are 9 AM to 4 PM on Monday, Tuesday, "
+        "and Thursday, 12 PM to 7 PM on Wednesday, and 9 AM to 12 PM on Friday. "
+        "We're closed on weekends."
+    )
+    agent = make_channel("agent", [(43.28, 54.60, line)])
+
+    merged = merge_channels([agent])
+
+    assert merged.clamped_segments == 0
+    assert merged.turns[0].end == pytest.approx(54.60)
+
+
+def test_simultaneous_start_is_not_an_interruption() -> None:
+    """Recognisers anchor a channel's first segment at 0.0 regardless of speech.
+
+    On call-003 that produced 'patient cut across agent for 3.84s' as the very
+    first event, while the bridge observed zero interruptions.
+    """
+    agent = make_channel("agent", [(0.0, 3.84, "This call may be recorded for quality purposes.")])
+    patient = make_channel("patient", [(0.0, 6.0, "Hi, I'm not booking anything today.")])
+
+    merged = merge_channels([agent, patient])
+
+    assert merged.overlap_events == []
+
+
+def test_overlap_larger_than_the_interrupted_turn_is_rejected() -> None:
+    agent = make_channel("agent", [(10.0, 12.0, "Sure thing.")])
+    patient = make_channel("patient", [(11.0, 30.0, "A very long reply that starts mid-way.")])
+
+    merged = merge_channels([agent, patient])
+    # Overlap is 1.0s against a 2.0s turn -- allowed. Now make it impossible:
+    assert all(e["overlap_seconds"] <= 2.0 for e in merged.overlap_events)
+
+
+LONG_AGENT_TURN = (
+    "Let me walk you through how our insurance verification process works for new "
+    "patients, because there are a couple of steps involved before your first visit."
+)
+
+
+def test_overlap_event_reports_its_fraction() -> None:
+    agent = make_channel("agent", [(0.0, 8.0, LONG_AGENT_TURN)])
+    patient = make_channel("patient", [(5.0, 7.0, "Sorry, just quickly, what is the date?")])
+
+    merged = merge_channels([agent, patient])
+    assert merged.clamped_segments == 0
+    assert len(merged.overlap_events) == 1
+    assert merged.overlap_events[0]["overlap_fraction"] == pytest.approx(3.0 / 8.0, abs=0.01)
+
+
+def test_corroborated_overlaps_say_so_in_the_transcript() -> None:
+    from pgai_tester.transcription.merge import reconcile_overlaps
+
+    agent = make_channel("agent", [(0.0, 8.0, LONG_AGENT_TURN)])
+    patient = make_channel("patient", [(5.0, 7.0, "Sorry, just quickly, what is the date?")])
+    merged = merge_channels([agent, patient])
+    reconcile_overlaps(merged, observed_interruptions=1)
+
+    rendered = render_text(merged)
+    assert "possible overlapping speech" in rendered.lower()
+    assert "corroborated" in rendered.lower()
+
+
+def test_overlaps_are_suppressed_when_the_stream_saw_none() -> None:
+    """Regression from call-003: the bridge counted 0, the transcript claimed 6.
+
+    Clamping removed the worst, but four survived — enough to fabricate a
+    barge-in finding. The live stream is the authority.
+    """
+    from pgai_tester.transcription.merge import reconcile_overlaps
+
+    agent = make_channel("agent", [(0.0, 8.0, LONG_AGENT_TURN)])
+    patient = make_channel("patient", [(5.0, 7.0, "Sorry, just quickly, what is the date?")])
+    merged = merge_channels([agent, patient])
+    assert merged.overlap_events, "precondition: ASR timing suggests an overlap"
+
+    reconcile_overlaps(merged, observed_interruptions=0)
+
+    assert merged.overlap_events == []
+    assert len(merged.suppressed_overlaps) == 1
+    assert not any(t.overlaps_previous for t in merged.turns)
+    assert merged.overlap_source == "confirmed_by_audio_stream"
+
+
+def test_overlaps_survive_when_the_stream_corroborates() -> None:
+    from pgai_tester.transcription.merge import reconcile_overlaps
+
+    agent = make_channel("agent", [(0.0, 8.0, LONG_AGENT_TURN)])
+    patient = make_channel("patient", [(5.0, 7.0, "Sorry, just quickly, what is the date?")])
+    merged = merge_channels([agent, patient])
+
+    reconcile_overlaps(merged, observed_interruptions=2)
+
+    assert len(merged.overlap_events) == 1
+    assert merged.suppressed_overlaps == []
+
+
+def test_overlaps_stay_advisory_without_a_stream_record() -> None:
+    from pgai_tester.transcription.merge import reconcile_overlaps
+
+    agent = make_channel("agent", [(0.0, 8.0, LONG_AGENT_TURN)])
+    patient = make_channel("patient", [(5.0, 7.0, "Sorry, just quickly, what is the date?")])
+    merged = merge_channels([agent, patient])
+
+    reconcile_overlaps(merged, observed_interruptions=None)
+
+    assert len(merged.overlap_events) == 1
+    assert merged.overlap_source == "asr_timing_advisory"
+
+
+def test_suppressed_overlaps_are_shown_not_hidden() -> None:
+    from pgai_tester.transcription.merge import reconcile_overlaps
+
+    agent = make_channel("agent", [(0.0, 8.0, LONG_AGENT_TURN)])
+    patient = make_channel("patient", [(5.0, 7.0, "Sorry, just quickly, what is the date?")])
+    merged = merge_channels([agent, patient])
+    reconcile_overlaps(merged, observed_interruptions=0)
+
+    rendered = render_text(merged)
+    assert "discarded" in rendered
+    assert "timing artifacts" in rendered
+
+
 def test_merge_detects_genuine_overlap() -> None:
-    agent = make_channel("agent", [(0.0, 6.0, "Let me explain our insurance policy in detail")])
+    agent = make_channel(
+        "agent",
+        [(0.0, 6.0, "Let me explain our insurance policy for new patients in a bit of detail")],
+    )
     patient = make_channel("patient", [(3.0, 4.5, "Sorry, just quickly, what is the date?")])
 
     merged = merge_channels([agent, patient])
+    assert merged.clamped_segments == 0
     assert len(merged.overlap_events) == 1
     event = merged.overlap_events[0]
     assert event["interrupted_speaker"] == "agent"

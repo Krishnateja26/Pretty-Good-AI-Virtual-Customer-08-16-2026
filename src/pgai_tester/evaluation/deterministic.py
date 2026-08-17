@@ -48,6 +48,34 @@ FIELD_PATTERNS: dict[str, re.Pattern[str]] = {
     ),
 }
 
+# Matching a field name is not enough to call a turn a *request* for it.
+#
+# On call-003 the agent answered two insurance questions -- "we accept most
+# plans, including Aetna" and "coverage can vary depending on your plan" -- and
+# the repeated-field check reported it as having asked for the caller's
+# insurance twice. Both turns were answers. A finding like that in a bug report
+# discredits every other finding in it, so a turn now has to actually be asking.
+REQUEST_MARKERS = re.compile(
+    r"("
+    r"\?"
+    r"|\b(can|could|may) i (get|have|take|grab|confirm)\b"
+    r"|\bcan you (give|tell|confirm|provide)\b"
+    r"|\bwhat(?:'s| is| are)? your\b"
+    r"|\bdo you (have|know) your\b"
+    r"|\bi(?:'ll| will) need your\b"
+    r"|\bcould you (give|tell|confirm|provide|spell)\b"
+    r"|\bplease (give|tell|confirm|provide|spell)\b"
+    r"|\bgo ahead and (give|provide)\b"
+    r")",
+    re.I,
+)
+
+
+def is_information_request(text: str) -> bool:
+    """True if this turn is asking the caller for something, not telling them."""
+    return bool(REQUEST_MARKERS.search(text))
+
+
 # Phrases where the agent asserts an action is done.
 CONFIRMATION_PATTERNS = re.compile(
     r"\b("
@@ -114,7 +142,7 @@ def check_repeated_field_requests(transcript: MergedTranscript, call_id: str) ->
     asked_at: dict[str, list[Turn]] = defaultdict(list)
 
     for turn in transcript.turns:
-        if turn.speaker != "agent":
+        if turn.speaker != "agent" or not is_information_request(turn.text):
             continue
         for field, pattern in FIELD_PATTERNS.items():
             if pattern.search(turn.text):
@@ -198,8 +226,12 @@ def check_confirmation_without_identity(transcript: MergedTranscript, call_id: s
     Booking, cancelling or refilling for an unidentified caller is a
     patient-safety and privacy problem, not merely a UX one.
     """
+    # The agent must have *asked*, not merely mentioned a name in passing --
+    # otherwise "thanks, Mr Okafor" would count as identity verification and
+    # this check would silently stop firing.
     identity_asked = any(
         turn.speaker == "agent"
+        and is_information_request(turn.text)
         and (
             FIELD_PATTERNS["date_of_birth"].search(turn.text)
             or FIELD_PATTERNS["full_name"].search(turn.text)
@@ -461,5 +493,18 @@ def quality_gate_warnings(
         warnings.append(
             "transcription returned no timestamps, so turn ordering and overlap detection "
             "are approximate"
+        )
+    if transcript.suppressed_overlaps:
+        warnings.append(
+            f"{len(transcript.suppressed_overlaps)} apparent overlap(s) were discarded as "
+            f"speech-recogniser timing artifacts: the live audio stream recorded no "
+            f"interruptions on this call"
+        )
+    observed = transcript.observed_interruptions
+    if observed and len(transcript.overlap_events) > observed * 2:
+        warnings.append(
+            f"the transcript suggests {len(transcript.overlap_events)} overlaps but the live "
+            f"stream recorded {observed}; treat individual barge-in claims from this call as "
+            f"unconfirmed until checked against the audio"
         )
     return warnings

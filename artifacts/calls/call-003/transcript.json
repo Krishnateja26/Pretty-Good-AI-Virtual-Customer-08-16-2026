@@ -1,0 +1,198 @@
+{
+  "timestamps_available": true,
+  "models_used": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "turn_count": 14,
+  "overlap_count": 0,
+  "clamped_segments": 6,
+  "overlap_source": "confirmed_by_audio_stream",
+  "observed_interruptions": 0,
+  "suppressed_overlap_count": 4,
+  "suppressed_overlaps": [
+    {
+      "at": "00:03.840",
+      "start": 3.84,
+      "overlap_seconds": 6.56,
+      "overlap_fraction": 0.631,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Hi. I'm not booking anything today. I just had a couple of questions about the practice.",
+      "interrupting_text": "Para Español, oprima el 2. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?"
+    },
+    {
+      "at": "00:43.280",
+      "start": 43.28,
+      "overlap_seconds": 3.86,
+      "overlap_fraction": 0.302,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "I mostly just need the basics. What are your opening hours during the week and do those change on weekends?",
+      "interrupting_text": "We're open Monday through Friday. Our hours are 9 AM to 4 PM on Monday, Tuesday, and Thursday, 12 PM to 7 PM on Wednesday, and 9 AM to 12 PM on Friday. We're closed on weekends."
+    },
+    {
+      "at": "00:58.800",
+      "start": 58.8,
+      "overlap_seconds": 9.34,
+      "overlap_fraction": 0.849,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Okay. Thanks. That helps. Where is the practice located and do you have more than one site?",
+      "interrupting_text": "We have one location."
+    },
+    {
+      "at": "01:28.800",
+      "start": 88.8,
+      "overlap_seconds": 5.94,
+      "overlap_fraction": 0.349,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Got it. That's clear. One more thing. Do you accept Aetna insurance? It's through my employer and I'm just trying to confirm before I go any further.",
+      "interrupting_text": "Yes, Pivot Point Orthopedics accepts most insurance plans, including Aetna. If you decide to schedule, we can confirm your coverage and update your insurance details when you book."
+    }
+  ],
+  "overlap_events": [],
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.0,
+      "end": 3.84,
+      "timestamp": "00:00.000",
+      "text": "This call may be recorded for quality and training purposes.",
+      "confidence": 0.701,
+      "overlaps_previous": false
+    },
+    {
+      "index": 1,
+      "speaker": "patient",
+      "start": 0.0,
+      "end": 10.4,
+      "timestamp": "00:00.000",
+      "text": "Hi. I'm not booking anything today. I just had a couple of questions about the practice.",
+      "confidence": 0.693,
+      "overlaps_previous": false
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 3.84,
+      "end": 11.96,
+      "timestamp": "00:03.840",
+      "text": "Para Español, oprima el 2. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?",
+      "confidence": 0.701,
+      "overlaps_previous": false
+    },
+    {
+      "index": 3,
+      "speaker": "patient",
+      "start": 20.84,
+      "end": 26.44,
+      "timestamp": "00:20.840",
+      "text": "I'm gathering some basic info before I decide.",
+      "confidence": 0.736,
+      "overlaps_previous": false
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 26.28,
+      "end": 31.28,
+      "timestamp": "00:26.280",
+      "text": "I'm happy to answer any questions about Pivot Point Orthopedics. What would you like to know?",
+      "confidence": 0.701,
+      "overlaps_previous": false
+    },
+    {
+      "index": 5,
+      "speaker": "patient",
+      "start": 34.34,
+      "end": 47.14,
+      "timestamp": "00:34.340",
+      "text": "I mostly just need the basics. What are your opening hours during the week and do those change on weekends?",
+      "confidence": 0.703,
+      "overlaps_previous": false
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 43.28,
+      "end": 54.6,
+      "timestamp": "00:43.280",
+      "text": "We're open Monday through Friday. Our hours are 9 AM to 4 PM on Monday, Tuesday, and Thursday, 12 PM to 7 PM on Wednesday, and 9 AM to 12 PM on Friday. We're closed on weekends.",
+      "confidence": 0.791,
+      "overlaps_previous": false
+    },
+    {
+      "index": 7,
+      "speaker": "patient",
+      "start": 57.14,
+      "end": 68.14,
+      "timestamp": "00:57.140",
+      "text": "Okay. Thanks. That helps. Where is the practice located and do you have more than one site?",
+      "confidence": 0.677,
+      "overlaps_previous": false
+    },
+    {
+      "index": 8,
+      "speaker": "agent",
+      "start": 58.8,
+      "end": 62.0,
+      "timestamp": "00:58.800",
+      "text": "We have one location.",
+      "confidence": 0.688,
+      "overlaps_previous": false
+    },
+    {
+      "index": 9,
+      "speaker": "agent",
+      "start": 66.64,
+      "end": 74.2,
+      "timestamp": "01:06.640",
+      "text": "The clinic is at 1234 Recovery Way, Suite 200, Austin. If you need directions or more details, just let me know.",
+      "confidence": 0.688,
+      "overlaps_previous": false
+    },
+    {
+      "index": 10,
+      "speaker": "patient",
+      "start": 77.74,
+      "end": 94.74,
+      "timestamp": "01:17.740",
+      "text": "Got it. That's clear. One more thing. Do you accept Aetna insurance? It's through my employer and I'm just trying to confirm before I go any further.",
+      "confidence": 0.772,
+      "overlaps_previous": false
+    },
+    {
+      "index": 11,
+      "speaker": "agent",
+      "start": 88.8,
+      "end": 98.56,
+      "timestamp": "01:28.800",
+      "text": "Yes, Pivot Point Orthopedics accepts most insurance plans, including Aetna. If you decide to schedule, we can confirm your coverage and update your insurance details when you book.",
+      "confidence": 0.836,
+      "overlaps_previous": false
+    },
+    {
+      "index": 12,
+      "speaker": "patient",
+      "start": 102.24,
+      "end": 112.74,
+      "timestamp": "01:42.240",
+      "text": "That's helpful. Thanks. Quick follow-up. When you say you accept Aetna, does that include all Aetna plans or would you need my specific plan details to confirm?",
+      "confidence": 0.788,
+      "overlaps_previous": false
+    },
+    {
+      "index": 13,
+      "speaker": "agent",
+      "start": 114.76,
+      "end": 127.48,
+      "timestamp": "01:54.760",
+      "text": "We accept most Aetna plans, but coverage can vary depending on your specific plan. If you want to be sure, you can share your plan details when you're ready, and we'll confirm your coverage for you.",
+      "confidence": 0.804,
+      "overlaps_previous": false
+    }
+  ]
+}

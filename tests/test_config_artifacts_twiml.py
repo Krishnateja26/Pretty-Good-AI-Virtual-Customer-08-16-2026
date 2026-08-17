@@ -177,6 +177,18 @@ def test_event_log_writes_jsonl_with_correlation_ids(tmp_path: Path) -> None:
     assert events[0]["t"] <= events[1]["t"]
 
 
+def test_event_log_ignores_late_shutdown_events(tmp_path: Path) -> None:
+    path = tmp_path / "events.jsonl"
+    log = EventLog(path, call_id="call-001", run_id="run-1", scenario_id="s1")
+    log.emit("before.close")
+    log.close()
+
+    log.emit("after.close")
+
+    events = read_events(path)
+    assert [e["event"] for e in events] == ["before.close"]
+
+
 def test_event_log_survives_a_truncated_line(tmp_path: Path) -> None:
     path = tmp_path / "events.jsonl"
     path.write_text(json.dumps({"event": "ok"}) + "\n{\"event\": \"trunc", encoding="utf-8")
