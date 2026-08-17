@@ -18,11 +18,44 @@ caught by it before they cost you a call.
 
 The tunnel is not running, points at the wrong port, or its URL changed.
 
-- Is `ngrok http 8080` (or `cloudflared tunnel --url localhost:8080`) still running?
+- Is `cloudflared tunnel --url http://localhost:8080` still running in another terminal?
 - Does the port match `SERVER_PORT` in `.env`?
-- Did the tunnel restart? **A free ngrok URL is re-issued every restart.** Copy the new one.
+- Did the tunnel restart? **A free Cloudflare quick tunnel URL is re-issued every restart.**
+  Copy the new one.
 - Is there a trailing slash? Remove it.
 - `curl https://<your-tunnel>/health` — you should get JSON back.
+
+Why the tunnel exists: Twilio needs a public HTTPS/WebSocket URL for media streaming and
+status callbacks. Your FastAPI server is local on `127.0.0.1:8080`, so Twilio cannot reach it
+without a tunnel.
+
+Reconnect Cloudflare Tunnel:
+
+```powershell
+cloudflared tunnel --url http://localhost:8080
+```
+
+If PowerShell says `cloudflared` is not recognized, run it by full path:
+
+```powershell
+& "C:\Program Files (x86)\cloudflared\cloudflared.exe" tunnel --url http://localhost:8080
+```
+
+Then copy the new `https://...trycloudflare.com` URL into `.env`:
+
+```text
+PUBLIC_BASE_URL=https://your-new-url.trycloudflare.com
+```
+
+Do not include a trailing slash. Then run:
+
+```powershell
+.\.venv\Scripts\pgai-tester.exe doctor
+```
+
+If the exact error is `[Errno 11001] getaddrinfo failed`, the domain name in
+`PUBLIC_BASE_URL` could not be resolved. In practice, that means the tunnel URL is stale,
+mistyped, or the quick tunnel has stopped.
 
 ### `doctor` says "Twilio will reject this caller ID"
 

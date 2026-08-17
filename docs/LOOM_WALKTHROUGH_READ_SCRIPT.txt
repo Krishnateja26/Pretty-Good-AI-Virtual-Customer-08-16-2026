@@ -4,9 +4,11 @@ I built an automated phone tester that behaves like a patient speaking with the 
 
 It places real Twilio calls to the assessment line, uses OpenAI Realtime to speak as the patient, records both sides of the call, transcribes the conversation, and writes bug candidates that are tied back to the transcript.
 
-The main tools I used are Twilio, FastAPI, OpenAI Realtime, Whisper transcription, and an LLM judge.
+The main tools I used are Twilio, Cloudflare Tunnel, FastAPI, OpenAI Realtime, Whisper transcription, and an LLM judge.
 
 Twilio is used to place the outbound phone call, connect to the Pretty Good AI assessment line, stream the live audio, and save a dual-channel recording. The dual-channel recording is important because the agent and the patient are stored separately.
+
+Cloudflare Tunnel is used because Twilio cannot call a WebSocket on my laptop directly. The FastAPI app runs locally on port 8080, and Cloudflare gives it a temporary public HTTPS URL. Twilio uses that public URL to reach the local media stream and status callback endpoints.
 
 FastAPI is the local server. It receives Twilio's media stream, handles the WebSocket connection, and bridges the phone audio between Twilio and OpenAI Realtime.
 
@@ -16,7 +18,7 @@ Whisper transcription is used after the call. The app downloads the recording, s
 
 The LLM judge is used after the transcript is created. I used the configured judge model to look for higher-level conversation problems that simple rules might miss. It checks the transcript against the scenario expectations, but I do not trust it blindly. Any quote from the judge is checked back against the transcript, and the final bug report is human-reviewed after listening to the recordings.
 
-The flow is simple. Twilio handles the outbound phone call and dual-channel recording. FastAPI receives the Twilio media stream locally. OpenAI Realtime is the simulated patient voice. After the call, the app downloads the recording, separates the two speakers, transcribes each channel, and runs the evaluation.
+The flow is simple. Twilio handles the outbound phone call and dual-channel recording. Cloudflare Tunnel exposes my local FastAPI server to Twilio. FastAPI receives the Twilio media stream locally. OpenAI Realtime is the simulated patient voice. After the call, the app downloads the recording, separates the two speakers, transcribes each channel, and runs the evaluation.
 
 The scenarios are YAML files. They define who the patient is, what they know, what they should only reveal when asked, and what a correct agent should do.
 
@@ -28,9 +30,15 @@ I can run one call from the terminal. Before dialing, I run the doctor check.
 
 The doctor command checks whether the environment is ready before spending money on a call. It verifies the local server, the public tunnel, Twilio credentials, caller ID ownership, the allowed assessment number, and scenario validity. If something is wrong, it fails before placing a paid phone call.
 
+One common tunnel error is "Tunnel reachability failed" or "getaddrinfo failed." That usually means the Cloudflare URL in `.env` is old, typed wrong, or the tunnel terminal was closed. To fix it, I restart Cloudflare Tunnel, copy the new trycloudflare URL, paste it into `PUBLIC_BASE_URL` without a trailing slash, and run doctor again.
+
 For this demo, I can run:
 
 .\.venv\Scripts\pgai-tester.exe doctor
+
+If Cloudflare is not running, I reconnect it with:
+
+cloudflared tunnel --url http://localhost:8080
 
 Then I can run the fresh Daniel demo call:
 

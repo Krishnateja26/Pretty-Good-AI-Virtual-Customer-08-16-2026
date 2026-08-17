@@ -57,11 +57,13 @@ On screen: `README.md`, then the command section.
 
 Say:
 
-> The main tools are Twilio, FastAPI, OpenAI Realtime, Whisper transcription, and an LLM judge.
-> Twilio handles the outbound phone call and dual-channel recording. FastAPI receives the
-> Twilio media stream locally. OpenAI Realtime is the simulated patient voice. After the call,
-> the app downloads the recording, separates the two speakers, transcribes each channel, and
-> runs the evaluation.
+> The main tools are Twilio, Cloudflare Tunnel, FastAPI, OpenAI Realtime, Whisper
+> transcription, and an LLM judge. Twilio handles the outbound phone call and dual-channel
+> recording. Cloudflare Tunnel gives my local FastAPI server a public HTTPS URL, because
+> Twilio cannot reach a WebSocket on my laptop directly. FastAPI receives the Twilio media
+> stream locally. OpenAI Realtime is the simulated patient voice. After the call, the app
+> downloads the recording, separates the two speakers, transcribes each channel, and runs the
+> evaluation.
 
 On screen: the plain flow in `README.md`.
 
@@ -85,6 +87,21 @@ Say:
 > I can run one call from the terminal. Before dialing, the tool checks the local server,
 > tunnel, Twilio credentials, caller ID, and scenario validity. That keeps mistakes from
 > becoming paid calls.
+
+Show `doctor` first:
+
+```powershell
+.\.venv\Scripts\pgai-tester.exe doctor
+```
+
+If `doctor` says `Tunnel reachability FAIL` or `getaddrinfo failed`, reconnect Cloudflare:
+
+```powershell
+cloudflared tunnel --url http://localhost:8080
+```
+
+Copy the new `https://...trycloudflare.com` URL into `PUBLIC_BASE_URL` in `.env`, with no
+trailing slash, then run `doctor` again.
 
 Run:
 

@@ -5,7 +5,7 @@ Operating procedure for a call run. Follow it in order; each stage is a gate on 
 ## Before you start
 
 You need: a Twilio account with a purchased phone number, an OpenAI API key with Realtime
-access, and a tunnel. Budget roughly **$0.55–0.85 per two-minute call**
+access, and a public tunnel. Budget roughly **$0.55–0.85 per two-minute call**
 ([COSTS.md](COSTS.md)).
 
 ```bash
@@ -13,15 +13,27 @@ pip install -e ".[dev]"
 cp .env.example .env        # fill in the five required values
 ```
 
-Start the tunnel in a second terminal and leave it running:
+Start the tunnel in a second terminal and leave it running. Cloudflare Tunnel is needed
+because Twilio has to reach the FastAPI server running on your laptop. The local app listens
+on port 8080; Cloudflare gives that local port a temporary public HTTPS URL.
 
 ```bash
-ngrok http 8080
+cloudflared tunnel --url http://localhost:8080
 ```
 
-Copy the https URL into `PUBLIC_BASE_URL` — no trailing slash. **A free ngrok URL changes
-every restart**, so re-copy it whenever you restart the tunnel. This is the single most
-common cause of a failed run.
+Copy the `https://...trycloudflare.com` URL into `PUBLIC_BASE_URL` — no trailing slash.
+**A free Cloudflare quick tunnel URL changes every restart**, so re-copy it whenever you
+restart the tunnel. This is the single most common cause of a failed run.
+
+If PowerShell cannot find `cloudflared`, use the installed executable path:
+
+```powershell
+& "C:\Program Files (x86)\cloudflared\cloudflared.exe" tunnel --url http://localhost:8080
+```
+
+If `doctor` later shows `Tunnel reachability FAIL` or `[Errno 11001] getaddrinfo failed`,
+the URL in `.env` is probably stale or misspelled. Restart the tunnel, copy the new URL,
+update `PUBLIC_BASE_URL`, and run `pgai-tester doctor` again.
 
 ---
 
