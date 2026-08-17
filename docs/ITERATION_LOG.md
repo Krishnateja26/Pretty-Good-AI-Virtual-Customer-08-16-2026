@@ -402,12 +402,12 @@ address, same single-location claim, same "most plans, including Aetna".
    this agent. Saying so is part of an honest report — the bug report should not imply we
    looked for something and found nothing.
 
-**Also noted, deliberately not reported.** call-004's transcript appears to show the agent
-answering the insurance question at 01:00.000, a fraction of a second *before* the caller
-asked it at 01:00.240. That timestamp sits inside the suppressed-overlap list, so it is
-almost certainly the same recogniser artifact documented in C1. Claiming precognition on the
-strength of unreliable timing is exactly the mistake C1 was fixed to prevent. It needs a
-listen before it is anything at all.
+**Also noted, deliberately not reported.** call-004's timestamped transcript appears to show
+the agent answering the insurance question at 01:00.000, a fraction of a second *before* the
+caller asked it at 01:00.240. The recording and realtime transcript confirm the real order:
+the caller asked about Aetna first, then the agent answered. This is a transcript-alignment
+false positive, not an agent defect. Claiming precognition on unreliable timestamps is
+exactly the mistake C1 was fixed to prevent.
 
 ---
 
