@@ -6,19 +6,21 @@ It places real Twilio calls to the assessment line, uses OpenAI Realtime to spea
 
 The main tools I used are Twilio, Cloudflare Tunnel, FastAPI, OpenAI Realtime, Whisper transcription, and an LLM judge.
 
+The main realtime model for the evidence calls was `gpt-realtime-2.1`, using the `marin` voice. I chose that because it sounded more natural on the phone. I also tested `gpt-realtime-2.1-mini` because it is cheaper, but the regular model felt more natural, especially for call endings and conversational pacing.
+
 Twilio is used to place the outbound phone call, connect to the Pretty Good AI assessment line, stream the live audio, and save a dual-channel recording. The dual-channel recording is important because the agent and the patient are stored separately.
 
 Cloudflare Tunnel is used because Twilio cannot call a WebSocket on my laptop directly. The FastAPI app runs locally on port 8080, and Cloudflare gives it a temporary public HTTPS URL. Twilio uses that public URL to reach the local media stream and status callback endpoints.
 
 FastAPI is the local server. It receives Twilio's media stream, handles the WebSocket connection, and bridges the phone audio between Twilio and OpenAI Realtime.
 
-OpenAI Realtime is used as the simulated patient voice. It listens to the agent and responds naturally in real time based on the selected scenario.
+OpenAI Realtime is used as the simulated patient voice. It listens to the agent and responds naturally in real time based on the selected scenario. The voice setting is `marin`, with the speaking speed slightly slowed down to sound less rushed.
 
-Whisper transcription is used after the call. The app downloads the recording, separates the two speaker channels, and transcribes each channel separately so the transcript clearly shows what the patient said and what the agent said.
+Whisper transcription is used after the call. The post-call transcription model is `whisper-1`. The app downloads the recording, separates the two speaker channels, and transcribes each channel separately so the transcript clearly shows what the patient said and what the agent said. I also configured `gpt-4o-mini-transcribe` only as a live transcript cross-check during the call, not as the final evidence transcript.
 
-The LLM judge is used after the transcript is created. I used the configured judge model to look for higher-level conversation problems that simple rules might miss. It checks the transcript against the scenario expectations, but I do not trust it blindly. Any quote from the judge is checked back against the transcript, and the final bug report is human-reviewed after listening to the recordings.
+The LLM judge is used after the transcript is created. The judge model is configured as `gpt-5.6-sol`. I used it to look for higher-level conversation problems that simple rules might miss. It checks the transcript against the scenario expectations, but I do not trust it blindly. Any quote from the judge is checked back against the transcript, and the final bug report is human-reviewed after listening to the recordings.
 
-The flow is simple. Twilio handles the outbound phone call and dual-channel recording. Cloudflare Tunnel exposes my local FastAPI server to Twilio. FastAPI receives the Twilio media stream locally. OpenAI Realtime is the simulated patient voice. After the call, the app downloads the recording, separates the two speakers, transcribes each channel, and runs the evaluation.
+The flow is simple. Twilio handles the outbound phone call and dual-channel recording. Cloudflare Tunnel exposes my local FastAPI server to Twilio. FastAPI receives the Twilio media stream locally. OpenAI Realtime, with `gpt-realtime-2.1` and the `marin` voice, is the simulated patient voice. After the call, the app downloads the recording, separates the two speakers, transcribes each channel with `whisper-1`, and runs the evaluation with deterministic checks, scenario checks, and the LLM judge.
 
 The scenarios are YAML files. They define who the patient is, what they know, what they should only reveal when asked, and what a correct agent should do.
 

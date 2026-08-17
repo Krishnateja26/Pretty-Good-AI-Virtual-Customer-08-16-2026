@@ -61,9 +61,17 @@ Say:
 > transcription, and an LLM judge. Twilio handles the outbound phone call and dual-channel
 > recording. Cloudflare Tunnel gives my local FastAPI server a public HTTPS URL, because
 > Twilio cannot reach a WebSocket on my laptop directly. FastAPI receives the Twilio media
-> stream locally. OpenAI Realtime is the simulated patient voice. After the call, the app
-> downloads the recording, separates the two speakers, transcribes each channel, and runs the
-> evaluation.
+> stream locally.
+>
+> For the voice, I used `gpt-realtime-2.1` with the `marin` voice. I tested
+> `gpt-realtime-2.1-mini` because it is cheaper, but the regular model sounded more natural
+> on the phone, especially around call endings. For final transcripts I used `whisper-1`.
+> I also configured `gpt-4o-mini-transcribe` as a live transcript cross-check during the
+> call. For the LLM judge, I used the configured `gpt-5.6-sol` model to look for higher-level
+> conversation problems after the transcript was created.
+>
+> After the call, the app downloads the recording, separates the two speakers, transcribes
+> each channel, and runs the evaluation.
 
 On screen: the plain flow in `README.md`.
 
