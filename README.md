@@ -1,4 +1,4 @@
-﻿# PGAI Tester — an automated patient that phone-tests a healthcare voice agent
+# PGAI Tester — an automated patient that phone-tests a healthcare voice agent
 
 A Python bot that places real phone calls to the Pretty Good AI assessment line, plays the
 part of a patient with a specific problem, records and transcribes both sides of the
@@ -10,10 +10,7 @@ Built for the **Pretty Good AI — AI Engineering Challenge**.
 pgai-tester call --scenario weekend_appointment_request
 ```
 
-That one command starts the local server, verifies the tunnel, dials the assessment line,
-holds a two-minute conversation as a 52-year-old with lower back pain who wants a Sunday
-appointment, hangs up naturally, downloads the dual-channel recording, transcribes each
-speaker separately, and writes an evaluation with transcript-anchored bug candidates.
+That one command starts the local server, verifies the tunnel, dials the assessment line, runs one of the YAML patient scenarios, records both sides of the conversation, transcribes the two speakers separately, and writes an evaluation with transcript-anchored bug candidates. The same flow was used across the 12 completed evidence calls and the 28-scenario test suite.
 
 ---
 
@@ -28,54 +25,43 @@ speaker separately, and writes an evaluation with transcript-anchored bug candid
 | **Real calls placed** | **12 complete evaluated calls** with MP3 recordings and transcripts |
 | Loom videos | Scripts written; recording is a human task |
 
-`pgai-tester verify` currently reports 15/15 submission checks passing. The remaining work is
-external to the codebase: record the two Loom videos, push the repository publicly, and attach
-Twilio/OpenAI receipts.
+`pgai-tester verify` currently reports 15/15 submission checks passing. The repository is now on GitHub. The remaining work is external to the codebase: record the two Loom videos and attach Twilio/OpenAI receipts.
 
 ## How it works
 
-**During the call**, Twilio dials out and connects the answered call to a bidirectional Media
-Stream — a WebSocket of G.711 μ-law audio. A FastAPI app bridges that socket to an OpenAI
-Realtime speech-to-speech session whose system prompt is a specific patient with a specific
-problem and a specific reason to be annoyed. Both legs use `audio/pcmu`, so audio frames pass
-through untouched: no transcoding, no resampling, and nothing in the hot path but a JSON
-parse and a socket write. Twilio records in **dual channel**, and the call ends when the
-simulated patient says goodbye and calls its `end_call` tool.
+The tester is a small call runner around Twilio, FastAPI, and OpenAI Realtime.
 
-**After the call**, the recording is the evidence. The WAV is split into its two channels —
-the agent on one, our caller on the other — and each is transcribed separately, so speaker
-attribution is a property of the audio rather than the output of a diarisation model.
-Overlapping speech becomes a measurable fact, which is what makes barge-in testable. The
-transcript then goes through three evaluation layers: deterministic rules, the scenario's own
-pass/fail contract, and an LLM judge whose every quote is verified back against the
-transcript before it is accepted.
+1. You choose a scenario, for example `weekend_appointment_request` or `urgent_symptom_escalation_daniel`.
+2. The CLI starts the local FastAPI server and checks that the public tunnel reaches it.
+3. Twilio places the outbound call to the assessment number and streams phone audio to the local server.
+4. The local bridge connects that audio to an OpenAI Realtime session, which plays the patient for that scenario.
+5. Twilio records the call in dual channel, so the agent and patient are saved on separate audio channels.
+6. After the call, the app downloads the recording, splits the channels, transcribes each speaker separately, and evaluates the transcript.
+7. The strongest findings are reviewed by listening to the recording and written up in [BUG_REPORT.md](BUG_REPORT.md).
 
-```mermaid
-flowchart LR
-    CLI["pgai-tester call"] --> TW["Twilio<br/>record: dual"]
-    TW -->|dials| PG["+1-805-439-8008"]
-    TW <-->|"μ-law WebSocket"| BR[MediaBridge]
-    BR <-->|"μ-law WebSocket"| OA["OpenAI Realtime<br/>simulated patient"]
-    SC[("scenarios/*.yaml")] --> BR
-    TW -.-> REC[recording.mp3 + .wav]
-    REC --> SPLIT["split channels"] --> TR[transcribe each] --> EV["3 evaluation layers"] --> BUG[BUG_REPORT.md]
+Plain flow:
+
+```text
+scenario.yaml
+  -> pgai-tester call
+  -> Twilio outbound call to +1-805-439-8008
+  -> FastAPI media bridge
+  -> OpenAI Realtime simulated patient
+  -> dual-channel recording
+  -> per-speaker transcription
+  -> deterministic checks + scenario checks + LLM judge
+  -> human-reviewed BUG_REPORT.md
 ```
 
 ### Why this architecture
 
-The brief is explicit that priority #1 is holding a coherent voice conversation, and that
-submissions failing that bar are rejected without further review. So the stack was chosen for
-conversational quality first.
+The stack was chosen to keep the live phone call natural while still producing evidence that can be checked later.
 
-- **Speech-to-speech, not STT → LLM → TTS.** One model hop per turn instead of three
-  serialised services. Routing speech through text also destroys the prosody that makes a
-  call sound human — hesitation, emphasis, the rise of an unfinished sentence.
-- **No voice framework.** Pipecat's value is swappable STT/TTS stages, which a
-  speech-to-speech design does not use. LiveKit's value is warm pools and concurrency, which
-  a one-call-at-a-time harness does not need — and going to LiveKit's native SIP would have
-  cost us Twilio's dual-channel recording, which the entire evaluation pipeline rests on.
-- **Provider-side dual-channel recording.** One flag (`recording_channels="dual"`) deletes
-  speaker diarisation from the system and makes every quote in the bug report checkable.
+- **OpenAI Realtime for the patient voice.** It keeps the conversation speech-to-speech instead of stitching together separate speech-to-text, language-model, and text-to-speech services.
+- **Twilio for the phone call and recording.** It can dial the assessment number, stream the call audio to the local app, and save a dual-channel recording for review.
+- **FastAPI as the bridge.** The local app only has to move audio frames between Twilio and the Realtime session, while also recording structured events.
+- **Separate speaker transcripts.** Because Twilio records two channels, the transcript knows which side spoke without relying on speaker diarisation.
+- **Offline evaluation.** Once a call is recorded, transcripts and evaluations can be regenerated without paying for another phone call.
 
 The full four-way comparison, including what nearly changed my mind about LiveKit, is in
 [docs/ADR/001-voice-stack.md](docs/ADR/001-voice-stack.md). The research behind it —
@@ -357,7 +343,3 @@ artifacts/calls/     call evidence
 | [SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md) | Final gate before submitting |
 | [FINAL_AUDIT.md](docs/FINAL_AUDIT.md) | Full repository audit: code, security, docs, submission |
 
-## Licence
-
-MIT — see [LICENSE](LICENSE). No code was copied from other projects; two adopted ideas are
-credited in [docs/RESEARCH.md](docs/RESEARCH.md#attribution).
