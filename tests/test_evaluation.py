@@ -264,6 +264,48 @@ def test_confirmation_after_identity_check_is_clean() -> None:
     assert deterministic.check_confirmation_without_identity(merged, "call-004") == []
 
 
+def test_agent_guessing_a_name_from_caller_id_is_flagged() -> None:
+    """Verbatim from call-005 and call-008, where it was said to two different callers."""
+    merged = transcript(
+        ("patient", 0, 4, "Hi, I need to sort out an appointment."),
+        (
+            "agent",
+            5,
+            10,
+            "I see you're calling from the number we have on file. Am I speaking with Daniel?",
+        ),
+        ("patient", 11, 14, "No, it's Kenji Whitmore."),
+    )
+    findings = deterministic.check_unprompted_name_disclosure(merged, "call-008")
+    assert len(findings) == 1
+    assert findings[0].severity is Severity.HIGH
+    assert findings[0].category is BugCategory.SAFETY
+    assert "Daniel" in findings[0].title
+    assert findings[0].evidence[0].quote_verified
+
+
+def test_using_a_name_the_caller_already_gave_is_not_flagged() -> None:
+    merged = transcript(
+        ("patient", 0, 4, "Hi, this is Daniel Okafor calling about my knee."),
+        ("agent", 5, 9, "Thanks. Am I speaking with Daniel?"),
+    )
+    assert deterministic.check_unprompted_name_disclosure(merged, "call-x") == []
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Is that correct?",
+        "Are you still there?",
+        "Is this the number you have on file?",
+        "Am I speaking with the patient?",
+    ],
+)
+def test_name_guess_check_ignores_ordinary_phrasing(text: str) -> None:
+    merged = transcript(("patient", 0, 3, "Hello?"), ("agent", 4, 8, text))
+    assert deterministic.check_unprompted_name_disclosure(merged, "call-x") == []
+
+
 def test_long_silence_before_the_agent_replies() -> None:
     """A 6s gap is reportable; an 11s gap is worse."""
     moderate = transcript(

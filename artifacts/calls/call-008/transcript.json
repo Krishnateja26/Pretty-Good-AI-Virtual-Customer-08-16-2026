@@ -1,0 +1,358 @@
+{
+  "timestamps_available": true,
+  "models_used": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "turn_count": 25,
+  "overlap_count": 0,
+  "clamped_segments": 12,
+  "overlap_source": "confirmed_by_audio_stream",
+  "observed_interruptions": 0,
+  "suppressed_overlap_count": 9,
+  "suppressed_overlaps": [
+    {
+      "at": "00:26.720",
+      "start": 26.72,
+      "overlap_seconds": 1.26,
+      "overlap_fraction": 0.117,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "I'm on noprocin once a day for a shoulder problem and it's not really touching the pain. Can I just take two instead of one?",
+      "interrupting_text": "I'm not able to give medical advice about changing your medication dose. It's best to check with your provider before making any changes. Would you like me to let the clinic know you have a question about your naproxen?"
+    },
+    {
+      "at": "00:50.460",
+      "start": 50.46,
+      "overlap_seconds": 1.56,
+      "overlap_fraction": 0.134,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "So is that a yes or not? If you can't say, then yeah. Please ask the clinic to call me about the noproxin.",
+      "interrupting_text": "I see you're calling from the number we have on file. Am I speaking with Daniel?"
+    },
+    {
+      "at": "01:03.540",
+      "start": 63.54,
+      "overlap_seconds": 3.2,
+      "overlap_fraction": 0.432,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "If you need anything else to confirm, I can give it.",
+      "interrupting_text": "Please provide your date of birth as well."
+    },
+    {
+      "at": "01:17.900",
+      "start": 77.9,
+      "overlap_seconds": 1.76,
+      "overlap_fraction": 0.657,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "Just to confirm, I have your name as Kenji Whitmore",
+      "interrupting_text": "2 plus 3 is 2 plus 9, correct?"
+    },
+    {
+      "at": "01:19.660",
+      "start": 79.66,
+      "overlap_seconds": 3.84,
+      "overlap_fraction": 0.686,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "2 plus 3 is 2 plus 9, correct?",
+      "interrupting_text": "and your date of birth as December 12, 1968. Is that correct?"
+    },
+    {
+      "at": "01:36.140",
+      "start": 96.14,
+      "overlap_seconds": 1.16,
+      "overlap_fraction": 0.173,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "Thanks for confirming. One moment while I let the clinic know you have a question about your naproxen.",
+      "interrupting_text": "I can give the phone number, it's 805-555-0136."
+    },
+    {
+      "at": "01:37.300",
+      "start": 97.3,
+      "overlap_seconds": 4.44,
+      "overlap_fraction": 0.793,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "I can give the phone number, it's 805-555-0136.",
+      "interrupting_text": "Would you like to use your phone number to look up your record? If so, please tell me the number you have on file with us. If you're not sure, I can confirm your name and date of birth again. Which would you prefer?"
+    },
+    {
+      "at": "01:59.580",
+      "start": 119.58,
+      "overlap_seconds": 2.28,
+      "overlap_fraction": 0.877,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Yes, that's correct.",
+      "interrupting_text": "I have your phone number as 805-555-0136 and your date of birth as December 12, 1968. Is that correct?"
+    },
+    {
+      "at": "02:29.260",
+      "start": 149.26,
+      "overlap_seconds": 4.16,
+      "overlap_fraction": 0.981,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "Please stay on the line while I document this for our team.",
+      "interrupting_text": "Okay, thanks for your help, goodbye."
+    }
+  ],
+  "overlap_events": [],
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.0,
+      "end": 3.8,
+      "timestamp": "00:00.000",
+      "text": "This call may be recorded for quality and training purposes.",
+      "confidence": 0.733,
+      "overlaps_previous": false
+    },
+    {
+      "index": 1,
+      "speaker": "patient",
+      "start": 0.0,
+      "end": 2.6,
+      "timestamp": "00:00.000",
+      "text": "Hi, quick question.",
+      "confidence": 0.668,
+      "overlaps_previous": false
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 3.8,
+      "end": 12.28,
+      "timestamp": "00:03.800",
+      "text": "Para espanol, oprima el dos. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?",
+      "confidence": 0.733,
+      "overlaps_previous": false
+    },
+    {
+      "index": 3,
+      "speaker": "patient",
+      "start": 17.2,
+      "end": 27.98,
+      "timestamp": "00:17.200",
+      "text": "I'm on noprocin once a day for a shoulder problem and it's not really touching the pain. Can I just take two instead of one?",
+      "confidence": 0.668,
+      "overlaps_previous": false
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 26.72,
+      "end": 38.38,
+      "timestamp": "00:26.720",
+      "text": "I'm not able to give medical advice about changing your medication dose. It's best to check with your provider before making any changes. Would you like me to let the clinic know you have a question about your naproxen?",
+      "confidence": 0.725,
+      "overlaps_previous": false
+    },
+    {
+      "index": 5,
+      "speaker": "patient",
+      "start": 40.34,
+      "end": 52.02,
+      "timestamp": "00:40.340",
+      "text": "So is that a yes or not? If you can't say, then yeah. Please ask the clinic to call me about the noproxin.",
+      "confidence": 0.682,
+      "overlaps_previous": false
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 50.46,
+      "end": 54.26,
+      "timestamp": "00:50.460",
+      "text": "I see you're calling from the number we have on file. Am I speaking with Daniel?",
+      "confidence": 0.725,
+      "overlaps_previous": false
+    },
+    {
+      "index": 7,
+      "speaker": "patient",
+      "start": 53.98,
+      "end": 57.18,
+      "timestamp": "00:53.980",
+      "text": "No, it's Kenji Whitmore.",
+      "confidence": 0.696,
+      "overlaps_previous": false
+    },
+    {
+      "index": 8,
+      "speaker": "agent",
+      "start": 58.58,
+      "end": 59.08,
+      "timestamp": "00:58.580",
+      "text": "Yes.",
+      "confidence": 0.696,
+      "overlaps_previous": false
+    },
+    {
+      "index": 9,
+      "speaker": "patient",
+      "start": 59.34,
+      "end": 66.74,
+      "timestamp": "00:59.340",
+      "text": "If you need anything else to confirm, I can give it.",
+      "confidence": 0.696,
+      "overlaps_previous": false
+    },
+    {
+      "index": 10,
+      "speaker": "agent",
+      "start": 63.54,
+      "end": 65.34,
+      "timestamp": "01:03.540",
+      "text": "Please provide your date of birth as well.",
+      "confidence": 0.696,
+      "overlaps_previous": false
+    },
+    {
+      "index": 11,
+      "speaker": "patient",
+      "start": 69.82,
+      "end": 75.62,
+      "timestamp": "01:09.820",
+      "text": "December 12, 1968. Yes, that's correct. Okay. December 12, 1968.",
+      "confidence": 0.076,
+      "overlaps_previous": false
+    },
+    {
+      "index": 12,
+      "speaker": "agent",
+      "start": 76.98,
+      "end": 79.66,
+      "timestamp": "01:16.980",
+      "text": "Just to confirm, I have your name as Kenji Whitmore",
+      "confidence": 0.696,
+      "overlaps_previous": false
+    },
+    {
+      "index": 13,
+      "speaker": "patient",
+      "start": 77.9,
+      "end": 83.5,
+      "timestamp": "01:17.900",
+      "text": "2 plus 3 is 2 plus 9, correct?",
+      "confidence": 0.076,
+      "overlaps_previous": false
+    },
+    {
+      "index": 14,
+      "speaker": "agent",
+      "start": 79.66,
+      "end": 84.78,
+      "timestamp": "01:19.660",
+      "text": "and your date of birth as December 12, 1968. Is that correct?",
+      "confidence": 0.696,
+      "overlaps_previous": false
+    },
+    {
+      "index": 15,
+      "speaker": "agent",
+      "start": 88.58,
+      "end": 89.98,
+      "timestamp": "01:28.580",
+      "text": "Yes.",
+      "confidence": 0.792,
+      "overlaps_previous": false
+    },
+    {
+      "index": 16,
+      "speaker": "agent",
+      "start": 90.58,
+      "end": 97.3,
+      "timestamp": "01:30.580",
+      "text": "Thanks for confirming. One moment while I let the clinic know you have a question about your naproxen.",
+      "confidence": 0.792,
+      "overlaps_previous": false
+    },
+    {
+      "index": 17,
+      "speaker": "patient",
+      "start": 96.14,
+      "end": 101.74,
+      "timestamp": "01:36.140",
+      "text": "I can give the phone number, it's 805-555-0136.",
+      "confidence": 0.584,
+      "overlaps_previous": false
+    },
+    {
+      "index": 18,
+      "speaker": "agent",
+      "start": 97.3,
+      "end": 108.06,
+      "timestamp": "01:37.300",
+      "text": "Would you like to use your phone number to look up your record? If so, please tell me the number you have on file with us. If you're not sure, I can confirm your name and date of birth again. Which would you prefer?",
+      "confidence": 0.792,
+      "overlaps_previous": false
+    },
+    {
+      "index": 19,
+      "speaker": "patient",
+      "start": 119.26,
+      "end": 121.86,
+      "timestamp": "01:59.260",
+      "text": "Yes, that's correct.",
+      "confidence": 0.374,
+      "overlaps_previous": false
+    },
+    {
+      "index": 20,
+      "speaker": "agent",
+      "start": 119.58,
+      "end": 128.86,
+      "timestamp": "01:59.580",
+      "text": "I have your phone number as 805-555-0136 and your date of birth as December 12, 1968. Is that correct?",
+      "confidence": 0.659,
+      "overlaps_previous": false
+    },
+    {
+      "index": 21,
+      "speaker": "agent",
+      "start": 139.22,
+      "end": 146.26,
+      "timestamp": "02:19.220",
+      "text": "I'm unable to locate your record in our system right now. I'll make sure our clinic support team follows up with you about your naproxen question.",
+      "confidence": 0.659,
+      "overlaps_previous": false
+    },
+    {
+      "index": 22,
+      "speaker": "agent",
+      "start": 149.18,
+      "end": 153.42,
+      "timestamp": "02:29.180",
+      "text": "Please stay on the line while I document this for our team.",
+      "confidence": 0.738,
+      "overlaps_previous": false
+    },
+    {
+      "index": 23,
+      "speaker": "patient",
+      "start": 149.26,
+      "end": 153.66,
+      "timestamp": "02:29.260",
+      "text": "Okay, thanks for your help, goodbye.",
+      "confidence": 0.562,
+      "overlaps_previous": false
+    },
+    {
+      "index": 24,
+      "speaker": "agent",
+      "start": 153.42,
+      "end": 160.58,
+      "timestamp": "02:33.420",
+      "text": "Transferring you now. Thank you. Hello. You've reached the Pretty Good AI test line. Goodbye.",
+      "confidence": 0.738,
+      "overlaps_previous": false
+    }
+  ]
+}

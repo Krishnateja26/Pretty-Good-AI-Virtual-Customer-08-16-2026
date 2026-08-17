@@ -12,7 +12,7 @@
   "started_at": "2026-08-17T01:05:35.111269+00:00",
   "call_completed": true,
   "twilio_call_sid": "CAdf12bd5c36d2de3fad7430301f514abc",
-  "updated_at": "2026-08-17T01:23:24.561696+00:00",
+  "updated_at": "2026-08-17T05:33:51.839544+00:00",
   "ended_at": "2026-08-17T01:07:56.964094+00:00",
   "ended_reason": "patient_ended_call",
   "end_call_reason": "The line ended with a goodbye and no appointment could be scheduled.",
@@ -174,7 +174,7 @@
     "patient": "whisper-1"
   },
   "transcript_turn_count": 16,
-  "evaluated_at": "2026-08-17T01:23:24.553361+00:00",
+  "evaluated_at": "2026-08-17T05:33:51.835728+00:00",
   "finding_count": 3,
   "task_success": "failure"
 }

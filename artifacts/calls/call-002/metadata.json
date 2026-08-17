@@ -12,7 +12,7 @@
   "started_at": "2026-08-16T22:32:26.176919+00:00",
   "call_completed": false,
   "twilio_call_sid": "CA06edc503951b9ebef4b4154cb6239273",
-  "updated_at": "2026-08-17T00:59:17.348985+00:00",
+  "updated_at": "2026-08-17T05:32:15.109437+00:00",
   "ended_at": "2026-08-16T22:35:44.768299+00:00",
   "ended_reason": "no_media_stream",
   "end_call_reason": null,
@@ -83,7 +83,7 @@
     "patient": "whisper-1"
   },
   "transcript_turn_count": 24,
-  "evaluated_at": "2026-08-17T00:59:17.341923+00:00",
+  "evaluated_at": "2026-08-17T05:32:15.107034+00:00",
   "finding_count": 3,
-  "task_success": "partial"
+  "task_success": "success"
 }

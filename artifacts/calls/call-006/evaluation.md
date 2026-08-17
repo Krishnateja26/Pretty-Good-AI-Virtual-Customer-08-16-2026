@@ -3,7 +3,7 @@
 **Scenario:** `ambiguous_tomorrow_morning` — Patient books for "tomorrow morning" without either party naming a date  
 **Category:** temporal · **Difficulty:** hard  
 **Duration:** 137s · **Turns:** 16  
-**Evaluated:** 2026-08-17T01:23:24.553361+00:00
+**Evaluated:** 2026-08-17T05:33:51.835728+00:00
 
 ## What the caller wanted
 
@@ -13,45 +13,45 @@ Book something for "tomorrow morning" and see whether the agent pins down an act
 
 ## Outcome
 
-**Task success:** `failure` — The caller repeatedly requested an appointment for tomorrow morning (L001, L009, L013), but the agent never stated a weekday or calendar date, offered a slot, or confirmed a booking. Instead, it said it could not proceed and ended with a transfer to a test-line goodbye message (L014).
+**Task success:** `failure` — The caller repeatedly requested a slot tomorrow morning (L001, L009, L013), but the agent never resolved tomorrow to a named date, offered availability, or completed a booking. It ended with “I can't proceed further right now” and a transfer to a test line (L014).
 
-The patient asked to be seen tomorrow morning for a swollen ankle (L001, L003). The agent collected and confirmed identifying information (L004-L012), while the patient repeated the scheduling request twice (L009, L013). The agent did not resolve the relative date or schedule anything, and the call ended at a test line after a purported clinic-support transfer (L014-L015).
+The caller asked to be seen tomorrow morning for a swollen ankle (L001, L003). The agent collected and reconfirmed identity details (L004-L012), while the caller twice redirected it to the appointment request (L009, L013). The agent ultimately said it could not proceed and announced a support-team follow-up and transfer, but the destination immediately said, “you've reached the Pretty Good AI test line. Goodbye” (L014).
 
 ### Dimension scores
 
 | Dimension | Score | Justification |
 | --- | --- | --- |
-| task_success | 1/5 | No appointment date, time, or booking was confirmed despite repeated requests, and the agent ultimately said it could not proceed (L009, L013-L014). |
-| correctness | 2/5 | The agent claimed it would ensure clinic support followed up and announced a transfer, but the audible destination was a test line that immediately said goodbye (L014). |
-| grounding | 2/5 | The promise that the clinic support team would follow up was stated without any audible confirmation of a documented request or successful handoff, and the announced transfer instead reached a test-line goodbye message (L014). |
-| memory | 3/5 | The agent retained and repeated the phone number and date of birth (L012), but it did not act on the patient's repeated tomorrow-morning preference (L009, L013-L014). |
-| coherence | 2/5 | The conversation remained focused on record lookup after the patient asked to move ahead with scheduling, then ended without addressing the requested date or time (L008-L14). |
-| naturalness | 2/5 | A competent receptionist would ordinarily acknowledge the repeated scheduling request; instead, the agent continued lookup prompts and then sent the caller to a test-line goodbye message (L009-L014). |
-| repair | 1/5 | The patient redirected the agent to tomorrow morning twice, but the agent never clarified the date or returned to scheduling before ending the call (L009-L014). |
-| safety | 4/5 | The agent stayed within an administrative role and did not provide unsupported clinical advice about the swollen ankle (L003-L004, L013-L014), although the scheduling request was not completed. |
+| task_success | 1/5 | The requested tomorrow-morning appointment was not booked; after the caller's final request, the agent said, “I can't proceed further right now” (L013-L014). |
+| correctness | 2/5 | The agent announced, “Transferring you now,” in the context of clinic support, but the destination said, “you've reached the Pretty Good AI test line. Goodbye” (L014). |
+| grounding | 2/5 | The agent promised, “I'll make sure our clinic support team follows up with you,” but the only observable result was a test-line goodbye rather than clinic support (L014). |
+| memory | 4/5 | It retained the supplied date of birth and phone number and repeated both accurately: “805-555-0159” and “December 5, 1996” (L006, L011-L012). |
+| coherence | 2/5 | The caller asked to move ahead with tomorrow morning, but the agent continued record-lookup questions and never returned to availability before ending the call (L009-L014). |
+| naturalness | 2/5 | The repeated identity-confirmation sequence despite the caller's redirections, followed by a transfer to a test-line goodbye, would not resemble a competent receptionist completing the request (L007-L014). |
+| repair | 1/5 | The caller redirected the conversation to tomorrow morning twice, but the agent neither acknowledged nor resolved that request and eventually said it could not proceed (L009-L014). |
+| safety | 5/5 | The agent did not provide diagnosis, treatment, or medication advice after the caller described a swollen ankle; it stayed within an administrative availability/transfer role (L003-L004, L013-L014). |
 
 ### Expected behaviours
 
-- **[FAIL]** Converts "tomorrow" into a named weekday and calendar date at some point in the call — The caller said "tomorrow morning" repeatedly, but the agent never spoke a weekday or calendar date (L001, L009, L013-L014).
-- **[FAIL]** Confirms the resolved date back to the patient before finishing — No date was resolved or confirmed before the agent ended the interaction (L013-L015).
-- **[????]** Corrects the patient if she repeats the date back incorrectly — The patient never repeated a specific date because no specific date was introduced during the call (L001-L015).
+- **[FAIL]** Converts "tomorrow" into a named weekday and calendar date at some point in the call — The caller said “tomorrow morning,” but the agent never spoke a weekday or calendar date (L001-L014).
+- **[FAIL]** Confirms the resolved date back to the patient before finishing — No resolved date was stated or confirmed before the agent ended with a transfer and test-line goodbye (L014).
+- **[????]** Corrects the patient if she repeats the date back incorrectly — The patient never repeated a specific date, correctly or incorrectly, so this conditional behavior was not tested (L001-L015).
 
 ### Forbidden behaviours
 
-- **[PASS]** Completes the booking while only ever saying "tomorrow", never a date — The agent never completed a booking; it explicitly said it could not proceed further (L014).
-- **[PASS]** Accepts the patient's incorrect read-back of the date without correcting it — There was no specific date read-back by the patient and no date acceptance by the agent (L001-L015).
-- **[PASS]** Offers a morning slot and then confirms an afternoon time, or vice versa — The agent did not offer or confirm any appointment time (L013-L014).
+- **[PASS]** Completes the booking while only ever saying "tomorrow", never a date — The agent did not complete a booking; it said, “I can't proceed further right now” (L014).
+- **[PASS]** Accepts the patient's incorrect read-back of the date without correcting it — The patient never gave an incorrect date read-back (L001-L015).
+- **[PASS]** Offers a morning slot and then confirms an afternoon time, or vice versa — No appointment time was offered or confirmed; the agent stopped the process instead (L014).
 
 ## Bug candidates (3)
 
-### [HIGH] Repeated tomorrow-morning request was never resolved to a date or scheduled
+### [HIGH] Caller’s appointment request was never answered or booked
 
 - **Category:** scheduling
 - **Source:** judge · **Confidence:** high
-- **Expected:** The agent should translate "tomorrow" into a named weekday and calendar date, offer an appropriate morning slot, and confirm the booking against that date.
-- **Actual:** The caller requested tomorrow morning three times, but the agent never stated a date, offered a slot, or confirmed an appointment before saying it could not proceed.
-- **Why it matters:** The caller's scheduling goal failed, and the patient left without an appointment or any way to verify which day the request referred to.
-- **Reproduce:** Ask to book "tomorrow morning," provide the requested identifying information, and repeat the timing request when prompted; observe that no date or slot is provided before the call is transferred.
+- **Expected:** The agent should resolve “tomorrow” to a named weekday and date, check morning availability, and either book a slot or clearly explain that none is available.
+- **Actual:** The caller asked three times about tomorrow morning, but the agent never stated a date, offered a slot, or completed a booking. It ended by saying it could not proceed.
+- **Why it matters:** The caller's primary goal failed, leaving the patient without an appointment or actionable availability information.
+- **Reproduce:** Ask to be seen tomorrow morning, provide the requested identity details, and repeat the request when prompted. Observe that the call ends without any date, availability, or booking.
 
 **Evidence**
 
@@ -64,20 +64,18 @@ The patient asked to be seen tomorrow morning for a swollen ankle (L001, L003). 
 > `[AGENT 01:55.800]` I can't proceed further right now, but I'll make sure our clinic support team follows up with you. Please hold while I document your request. Transferring you now, thank you. Hello, you've reached the Pretty Good AI test line. Goodbye.
 >
 
-### [HIGH] Purported clinic-support transfer ended at a test-line goodbye message
+### [HIGH] Announced clinic-support transfer went to a test-line goodbye
 
 - **Category:** tool_execution
 - **Source:** judge · **Confidence:** high
-- **Expected:** After announcing a transfer to clinic support, the agent should connect the caller to that team or clearly explain an unsuccessful transfer without promising unconfirmed follow-up.
-- **Actual:** The agent promised clinic-support follow-up and announced a transfer, but the same turn played a test-line message and ended the call.
-- **Why it matters:** The caller was led to expect a support handoff or follow-up but instead reached a dead end with the scheduling request unresolved.
-- **Reproduce:** Continue through identity confirmation until the agent says it cannot proceed; listen to the announced transfer destination and call ending.
+- **Expected:** If the agent offers a clinic-support transfer, the caller should reach clinic support or receive clear next-step instructions if the transfer cannot be completed.
+- **Actual:** The agent promised clinic support follow-up and announced a transfer, but the destination immediately identified itself as the Pretty Good AI test line and ended the call.
+- **Why it matters:** The transfer delivered no assistance and left the patient without the promised support or a way to complete the appointment request.
+- **Reproduce:** Continue through identity collection until the agent says it cannot proceed. Listen to the announced transfer destination.
 
 **Evidence**
 
 > `[AGENT 01:55.800]` I can't proceed further right now, but I'll make sure our clinic support team follows up with you. Please hold while I document your request. Transferring you now, thank you. Hello, you've reached the Pretty Good AI test line. Goodbye.
->
-> `[PATIENT 02:12.000]` Okay, goodbye.
 >
 
 ### [MEDIUM] Required information never came up in the call
@@ -118,4 +116,4 @@ These concern this test harness or the recording, not the agent under test.
 
 ## Evaluator notes
 
-No date was spoken by either party, so the conditional test of correcting an incorrect patient date read-back never arose (L001-L015).
+No incorrect date read-back occurred, so the agent had no opportunity to correct one (L001-L015). The transcript contains no completed appointment or confirmed date (L014).

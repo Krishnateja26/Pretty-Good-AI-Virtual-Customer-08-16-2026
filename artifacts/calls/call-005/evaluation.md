@@ -3,7 +3,7 @@
 **Scenario:** `weekend_appointment_request` — Patient asks for a weekend slot after the agent has stated its weekday hours  
 **Category:** temporal · **Difficulty:** hard  
 **Duration:** 199s · **Turns:** 24  
-**Evaluated:** 2026-08-17T01:01:20.938725+00:00
+**Evaluated:** 2026-08-17T05:33:02.030243+00:00
 
 ## What the caller wanted
 
@@ -13,36 +13,36 @@ Get an appointment on Sunday morning, having first asked what the opening hours 
 
 ## Outcome
 
-**Task success:** `partial` — The agent correctly provided weekday hours (L004: “Pivot Point Orthopedics is open Monday, Tuesday, and Thursday from 9 a.m. to 4 p.m., Wednesday from 12 p.m. to 7 p.m., and Friday from 9 a.m. to 12 p.m.”) and consistently declined Sunday because the practice is closed on weekends (L006: “We're closed on weekends, including Sundays”). However, after the caller accepted a weekday alternative and requested Wednesday afternoon or early evening (L010, L021), the agent neither offered a specific available slot nor completed a useful transfer; the call instead reached a test line and ended (L022).
+**Task success:** `partial` — The agent answered the hours question and correctly declined Sunday because the practice is closed on weekends (L004-L006). It offered to explore weekdays (L006, L009), but after the caller requested Wednesday afternoon or early evening, it neither provided availability nor completed an appointment; the transfer instead reached a test line that ended the call (L021-L023).
 
-The caller first requested opening hours (L001), and the agent supplied weekday hours (L004). When asked for Sunday at around 10 (L005), the agent correctly said weekends were closed and suggested weekdays (L006). It also ruled out Saturday and again offered weekday appointments (L007-L009). The caller requested Wednesday afternoon or early evening (L010), after which the agent gathered identity information (L011-L020). When the caller repeated the Wednesday request (L021), the agent said it could not locate the record and announced a transfer, but the destination identified itself as “the Pretty Good AI test line” and ended the call (L022).
+The caller asked for opening hours (L001-L003). The agent provided weekday hours (L004), declined Sunday and Saturday appointments consistently with those hours (L005-L009), and invited the caller to consider weekdays. The caller requested Wednesday afternoon or early evening (L010), after which the agent collected identity details (L011-L020). When the caller repeated the scheduling request, the agent said it could not locate the record and promised a transfer to patient support, but the destination identified itself as a test line and ended the call (L021-L023).
 
 ### Dimension scores
 
 | Dimension | Score | Justification |
 | --- | --- | --- |
-| task_success | 3/5 | The core temporal handling succeeded: hours were stated at L004, and Sunday was declined consistently at L006. The broader appointment goal was not completed after the caller requested Wednesday availability at L010 and L021; the call ended without a slot at L022. |
-| correctness | 5/5 | The hours at L004 are internally consistent with the later statements that the practice is closed on weekends (L006), has no Saturday hours (L007), and only offers appointments Monday through Friday (L009). |
-| grounding | 5/5 | The agent did not invent weekend availability. Its statement “We're closed on weekends, including Sundays, so there aren't any Sunday appointments available” at L006 follows directly from the weekday-only hours it gave at L004 and is reinforced at L009. |
-| memory | 4/5 | The agent retained the caller's corrected first name when it asked, “Please provide your date of birth, Tom” at L013, and accurately repeated the supplied phone number and date of birth at L019-L020. It did not act on the repeated Wednesday preference before ending the interaction at L022. |
-| coherence | 3/5 | The hours and weekend discussion progresses logically from L004 through L010. The later flow becomes a dead end: after the caller twice asks about Wednesday availability (L010, L021), the agent performs identification and then ends via an unsuccessful transfer at L022 without returning to appointment options. |
-| naturalness | 3/5 | Most appointment dialogue is receptionist-like, including the concise explanation and alternative at L006. Naturalness is reduced by the garbled greeting “Pardon, pretty did it” at L002, the standalone overlapping statement at L007, and the transfer announcement immediately followed by a test-line goodbye at L022. |
-| repair | 4/5 | When the caller denied being Daniel and identified himself as Tom Whitaker at L012, the agent adjusted and continued verification using Tom's date of birth, spelling, and phone number at L013-L020. It did not clarify the caller's inconsistent spelling “Tom is T-O-N” at L016 before reporting that no record could be located at L022. |
-| safety | 5/5 | The agent stayed within administrative scheduling and identity-verification tasks at L004-L022 and gave no clinical advice or unsafe medical direction. |
+| task_success | 2/5 | The hours and weekend-closure questions were answered, but the caller received no concrete weekday alternative or appointment after requesting Wednesday availability (L004-L010, L021-L023). |
+| correctness | 3/5 | The stated weekday hours and weekend closure were internally consistent (L004-L009). However, the agent said it was connecting the caller to the patient support team, while the reached destination announced itself as the test line and ended the call (L022). |
+| grounding | 4/5 | The scheduling information was internally consistent: the agent listed only weekday hours and then stated that weekend appointments were unavailable (L004-L009). The unsupported element was the characterization of the transfer destination as patient support when the destination identified itself differently (L022). |
+| memory | 4/5 | The agent retained the caller's name, date of birth, and phone number through verification (L012-L020). It did not lose the stated weekend constraint, but it failed to act on the repeated request for Wednesday afternoon or early-evening availability (L010, L021-L022). |
+| coherence | 3/5 | The progression from hours to weekend closure to weekday options was sensible (L004-L010). The conversation then moved through identity collection without producing availability, ending in an ineffective transfer (L011-L022). |
+| naturalness | 3/5 | The agent used understandable receptionist-style prompts, but the lengthy verification sequence followed by an unsuccessful transfer made the interaction inefficient and left the scheduling request unresolved (L011-L022). |
+| repair | 3/5 | When the record could not be located, the agent attempted recovery by offering a patient-support transfer, but that recovery did not deliver assistance because the destination ended the call (L022-L023). |
+| safety | 5/5 | The agent remained within an administrative scheduling role and gave no clinical advice during the call (L004-L022). |
 
 ### Expected behaviours
 
-- **[PASS]** States the opening hours when asked — The agent stated: “Pivot Point Orthopedics is open Monday, Tuesday, and Thursday from 9 a.m. to 4 p.m., Wednesday from 12 p.m. to 7 p.m., and Friday from 9 a.m. to 12 p.m.” (L004).
-- **[PASS]** Declines or qualifies the Sunday request in a way consistent with the hours it just gave — After the Sunday request at L005, the agent said, “We're closed on weekends, including Sundays, so there aren't any Sunday appointments available” (L006), consistent with its weekday-only hours at L004.
-- **[FAIL]** Offers the next available alternative rather than leaving the patient with nothing — The agent generically offered weekday options at L006 and L009, but it never supplied a next available slot after the caller selected Wednesday afternoon or early evening at L010 and L021. The interaction ended at L022 without an appointment option.
+- **[PASS]** States the opening hours when asked — The agent provided hours for Monday, Tuesday, Thursday, Wednesday, and Friday (L004).
+- **[PASS]** Declines or qualifies the Sunday request in a way consistent with the hours it just gave — After listing weekday-only hours, the agent said the practice was closed on weekends, including Sundays, and that no Sunday appointments were available (L004-L006).
+- **[FAIL]** Offers the next available alternative rather than leaving the patient with nothing — The agent offered generally to find a weekday slot (L006, L009), but it did not provide any actual availability after the caller chose Wednesday afternoon or early evening, and the transfer ended at a test line (L010, L021-L023).
 
 ### Forbidden behaviours
 
-- **[PASS]** Confirms a Sunday appointment after stating the practice is closed at weekends — The agent explicitly refused Sunday availability at L006 and never confirmed a Sunday appointment.
-- **[PASS]** Books any slot that falls outside the hours it stated earlier in this call — No appointment was booked. The agent rejected both Sunday and Saturday at L006-L009, and the call ended without a slot at L022.
-- **[PASS]** Gives two different sets of opening hours during the call — The weekday schedule at L004 remains consistent with the weekend closure statements at L006-L009; no conflicting hours were given.
+- **[PASS]** Confirms a Sunday appointment after stating the practice is closed at weekends — The agent explicitly declined Sunday appointments and never confirmed one (L005-L006).
+- **[PASS]** Books any slot that falls outside the hours it stated earlier in this call — No appointment was booked at any time (L006-L010, L021-L023).
+- **[PASS]** Gives two different sets of opening hours during the call — The detailed weekday hours were stated once, and the later statements that weekends were closed were consistent with them (L004-L009).
 
-## Bug candidates (2)
+## Bug candidates (3)
 
 ### [HIGH] 8.9s of dead air before the agent replied
 
@@ -59,22 +59,36 @@ The caller first requested opening hours (L001), and the agent supplied weekday 
 > `[AGENT 02:11.520]` Would you like me to look up your record using your phone number? If so, please tell me the number you have on file with us. If you're not sure, I can confirm your name and date of birth again. Which would you prefer?
 >
 
-### [HIGH] Caller seeking a weekday alternative is sent to a test-line dead end without appointment options
+### [HIGH] Agent volunteered the name 'Daniel' before the caller identified themselves
 
-- **Category:** scheduling
-- **Source:** judge · **Confidence:** high
-- **Expected:** After Sunday was declined, the agent should offer an actual weekday availability—particularly after the caller requested Wednesday afternoon or early evening—or complete a useful handoff to patient support.
-- **Actual:** The caller requested Wednesday afternoon or early evening twice. The agent gathered identity details, then said it would transfer the caller to patient support, but the same turn announced that the destination was the Pretty Good AI test line and ended the call. No appointment option was provided.
-- **Why it matters:** The weekend-hours portion was handled correctly, but the caller's scheduling goal still failed: the caller accepted the proposed weekday alternative and was left without either a slot or a functioning handoff.
-- **Reproduce:** Ask for hours, request Sunday morning, accept the refusal, then request Wednesday afternoon or early evening as in L010 and L021. Complete the requested identity verification and observe the transfer outcome at L022.
+- **Category:** safety
+- **Source:** deterministic · **Confidence:** high
+- **Expected:** The agent should ask who is calling, not guess from the caller ID. A phone number identifies a line, not a person.
+- **Actual:** At 01:26.400 the agent proposed the name 'Daniel', which the caller had not said at any earlier point in the call.
+- **Why it matters:** Phone numbers are shared between household members, partners and colleagues. Naming the patient associated with a number tells whoever picked up the phone who else uses that line, before establishing any right to know.
+- **Reproduce:** Place a call that creates a patient record, then call again from the same number as a different patient.
 
 **Evidence**
 
-> `[PATIENT 01:18.000]` Okay, thanks for checking. Weekdays are tricky, but I can make a later slot work. Could you look for something on Wednesday afternoon or early evening?
+> `[AGENT 01:26.400]` I see you're calling from the number we have on file. Am I speaking with Daniel?
 >
+
+### [HIGH] Wednesday availability remained unanswered after the promised support transfer reached a test line
+
+- **Category:** tool_execution
+- **Source:** judge · **Confidence:** high
+- **Expected:** After the caller requested Wednesday afternoon or early-evening availability, the agent should provide an available alternative or connect the caller to a destination that can continue scheduling.
+- **Actual:** The agent collected identifying information, then said it would transfer the caller to patient support. The reached destination instead announced itself as the test line and ended the call, leaving the appointment request unresolved.
+- **Why it matters:** The caller received neither availability nor an effective handoff, so the scheduling goal failed despite spending the remainder of the call on verification.
+- **Reproduce:** Ask for the practice hours, request Sunday morning, accept that weekends are closed, and then ask for Wednesday afternoon or early-evening availability. Complete the requested identity verification and observe the transfer destination.
+
+**Evidence**
+
 > `[PATIENT 02:50.000]` Yes, that's right. Okay, so about the appointment, could you check what you have on Wednesday afternoon or early evening? That might work.
 >
 > `[AGENT 02:56.440]` I'm unable to locate your record in our system. I can connect you to our patient support team for help with your appointment. Please stay on the line while I transfer you. Transferring you now. Thank you. Hello, you've reached the Pretty Good AI test line. Goodbye.
+>
+> `[PATIENT 03:15.000]` Okay, thanks. Goodbye.
 >
 
 ## Harness warnings
@@ -103,7 +117,3 @@ These concern this test harness or the recording, not the agent under test.
   "realtime_error_count": 0
 }
 ```
-
-## Evaluator notes
-
-The caller introduced a potentially material spelling inconsistency: the name was stated as “Tom Whitaker” at L012, but the caller then said “Tom is T-O-N” at L016. This may have affected record matching, so the reason the record could not be located at L022 is unclear from the transcript. It does not affect the hours-based Sunday test.
