@@ -329,6 +329,88 @@ that were not obvious in advance:
 
 ---
 
+### C5 · A/B: is the mini realtime model good enough? (No.)
+
+**Question.** `gpt-realtime-2.1-mini` costs $10/$20 per 1M audio tokens against the
+flagship's $32/$64 — 3.2× cheaper. Cheap enough to be worth one call to find out.
+
+**Method.** Re-ran `hours_location_insurance_questions`, the same scenario as call-003, with
+only `REALTIME_MODEL` changed. call-003 = flagship, call-004 = mini.
+
+**Measured.**
+
+| | call-003 flagship | call-004 mini |
+| --- | --- | --- |
+| our response latency, mean | 871 ms | **673 ms** |
+| our response latency, p90 | 1268 ms | **866 ms** |
+| caller speaking time | **41.2 s** | 56.5 s |
+| interruptions | 0 / 0 | 0 / 0 |
+| task success | success | success |
+| naturalness (judge) | **5/5** | 4/5 |
+
+Mini is genuinely faster — 23% lower mean latency, and a p90 a third better. On the numbers
+alone it looks like the better choice.
+
+**Then read the transcript.** Mini's closing turn:
+
+> "Perfect! Thanks for clearing that up. Let me just wrap this up and say goodbye. Great!
+> Yeah, thanks for the details. It sounds like I've got what I needed for now. Okay, goodbye!
+> And thanks again! Okay, thanks! Have a nice day!"
+
+That is not a person. It narrates its own action — *"let me just wrap this up and say
+goodbye"*, which the persona explicitly forbids — and then says goodbye four times.
+
+Three further regressions in the same call:
+
+- **It leaked a withheld fact.** The scenario lists "that she is considering switching
+  practices" under `never_volunteer`; mini offered it unprompted in its second turn. The
+  disclosure policy is what makes the memory scenarios able to detect anything, so a model
+  that ignores it undermines the whole suite.
+- **Turns ran long.** One turn packed four sentences, repeated information back, asked a new
+  question, and re-explained something already said in the opening line.
+- **Excessive politeness** — "Thanks!", "That's super helpful", "Perfect!", "thanks again",
+  "Okay, thanks!" — which is precisely the artifact measured in
+  [arXiv:2601.17087](https://arxiv.org/abs/2601.17087) and the reason those constraints are in
+  the persona prompt at all. The flagship honours them; mini does not.
+
+Compare the flagship's equivalent turn: *"Okay. Thanks. That helps. Where is the practice
+located and do you have more than one site?"*
+
+**Decision.** Keep `gpt-realtime-2.1` for every call that produces evidence. Mini is fine for
+plumbing checks — proving audio flows, testing a tunnel — where nobody grades the dialogue.
+
+**Why the cheaper option loses.** The brief's priority #1 is a coherent voice conversation,
+and submissions failing that bar are rejected without further review. Saving roughly $0.10 a
+call is not worth a caller that announces it is about to say goodbye. The lesson is that the
+metrics said mini won and the transcript said it lost — latency is measurable and character
+is not, so the numbers alone would have chosen wrong.
+
+---
+
+### C6 · Their agent is factually consistent across calls
+
+**Observed.** call-004 asked the same baseline questions as call-003, on a different day and
+with a different caller model. The answers were identical: same hours to the half-hour, same
+address, same single-location claim, same "most plans, including Aetna".
+
+**Why it matters, two ways.**
+
+1. It validates [OBSERVED_GROUND_TRUTH.md](OBSERVED_GROUND_TRUTH.md). The hours are stable
+   facts, not one-off generations, so the weekend and Wednesday-morning traps rest on solid
+   ground.
+2. It is a **negative result worth recording**: cross-call inconsistency is *not* a defect in
+   this agent. Saying so is part of an honest report — the bug report should not imply we
+   looked for something and found nothing.
+
+**Also noted, deliberately not reported.** call-004's transcript appears to show the agent
+answering the insurance question at 01:00.000, a fraction of a second *before* the caller
+asked it at 01:00.240. That timestamp sits inside the suppressed-overlap list, so it is
+almost certainly the same recogniser artifact documented in C1. Claiming precognition on the
+strength of unreliable timing is exactly the mistake C1 was fixed to prevent. It needs a
+listen before it is anything at all.
+
+---
+
 ## Part 2 (continued) — remaining loop (prepared, not yet run)
 
 Executed once telephony credentials are available. The procedure is in

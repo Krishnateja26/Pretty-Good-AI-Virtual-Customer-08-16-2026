@@ -1,0 +1,59 @@
+Call: call-004
+Scenario: hours_location_insurance_questions — Caller asks about opening hours, location and accepted insurance
+Placed: 2026-08-17T00:18:43.708276+00:00
+Duration: 133.7s
+Caller: +14109633015 -> +18054398008
+Speaker labels derive from separate recording channels, not diarisation.
+======================================================================
+
+[AGENT 00:00.000]
+This call may be recorded for quality and training purposes.
+
+[PATIENT 00:00.000]
+Hi there, I'm not booking anything yet, I just had a couple of questions about the practice.
+
+[AGENT 00:03.800]
+Para espanol, oprima el dos. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?
+
+[PATIENT 00:20.760]
+Could you share what your opening hours are and where you're located? I might be considering switching my care here and it's just easier to gather the basics
+
+[AGENT 00:31.000]
+Pivot Point Orthopedics is open Monday through Friday. Our hours are 9 a.m. to 4 p.m. on Monday, Tuesday, and Thursday, 12 p.m. to 7 p.m. on Wednesday, and 9 a.m. to 12 p.m. on Friday. We're located at 1234 Recovery Way, Suite 200, Austin. If you need more details about our services or providers, just let me know.
+
+[PATIENT 00:59.240]
+Thanks!
+
+[AGENT 01:00.000]
+Yes, Pivot Point Orthopedics accepts most insurance plans, including Aetna.
+
+[PATIENT 01:00.240]
+That's super helpful. So you're open those hours and the address is 1234 Recovery Way, Suite 200 in Austin, right? Before I go, could I ask if your practice accepts Aetna? That's the insurance I have and I'm just gathering info for now. I'm not booking anything today.
+
+[AGENT 01:25.000]
+If you have more questions or need details about coverage, just let me know.
+
+[PATIENT 01:30.240]
+Okay, that's good to hear. Thanks! You said most plans, including Aetna, are accepted. One quick thing, do you happen to have more than one location or is it just the Austin site?
+
+[AGENT 01:44.000]
+We have just one location, which is the Austin site at 1234 Recovery Way, Suite 200. If you need anything else, feel free to ask.
+
+[PATIENT 01:53.400]
+Perfect! Thanks for clearing that up. Let me just wrap this up and say goodbye. Great! Yeah, thanks for the details. It sounds like I've got what I needed for now. Okay, goodbye! And thanks again! Okay, thanks! Have a nice day!
+
+[AGENT 02:07.000]
+You're welcome. Have a great day.
+
+------------------------------------------------------------
+5 apparent overlap(s) were discarded.
+  The live audio stream recorded no interruptions on this call, so these are
+  speech-recogniser timing artifacts rather than real simultaneous speech.
+  Listed here only so the judgement can be checked:
+    00:03.800  apparent agent over patient, 7.2s
+    01:00.240  apparent patient over agent, 6.56s
+    01:30.240  apparent patient over agent, 3.96s
+    01:53.400  apparent patient over agent, 2.8s
+    02:07.000  apparent agent over patient, 2.96s
+
+Note: 6 segment end time(s) were trimmed to a plausible speaking rate.

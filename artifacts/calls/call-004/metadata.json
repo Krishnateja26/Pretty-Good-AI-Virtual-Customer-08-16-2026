@@ -1,0 +1,180 @@
+{
+  "call_id": "call-004",
+  "run_id": "6f72c058",
+  "scenario_id": "hours_location_insurance_questions",
+  "scenario_title": "Caller asks about opening hours, location and accepted insurance",
+  "scenario_category": "core",
+  "from_number": "+14109633015",
+  "to_number": "+18054398008",
+  "realtime_model": "gpt-realtime-2.1-mini",
+  "realtime_voice": "marin",
+  "turn_detection_mode": "semantic_vad",
+  "started_at": "2026-08-17T00:18:43.708276+00:00",
+  "call_completed": true,
+  "twilio_call_sid": "CAa25c0deef6465f47a631b99d90fd9d8b",
+  "updated_at": "2026-08-17T00:22:02.314373+00:00",
+  "ended_at": "2026-08-17T00:21:09.548303+00:00",
+  "ended_reason": "patient_ended_call",
+  "end_call_reason": "Wrapping up after gathering practice info and confirming insurance acceptance.",
+  "patient_reported_success": true,
+  "metrics": {
+    "duration_seconds": 141.64,
+    "agent_turns": 9,
+    "patient_turns": 6,
+    "total_turns": 15,
+    "interruptions_by_agent": 0,
+    "interruptions_by_patient": 0,
+    "agent_speech_seconds": 61.8,
+    "patient_speech_seconds": 56.5,
+    "patient_response_latency_ms_mean": 672.9,
+    "patient_response_latency_ms_p90": 865.6,
+    "agent_response_latency_ms_mean": 2354.2,
+    "agent_response_latency_ms_p90": 3048.1,
+    "longest_silence_seconds": 19.1,
+    "realtime_error_count": 0
+  },
+  "realtime_transcript": [
+    {
+      "speaker": "agent",
+      "text": "This call may be recorded for quality and training purposes. Para español, oprima el dos.",
+      "item_id": "item_EDfLsGB5BOs761Ny4uG34"
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?",
+      "item_id": "item_EDfLygPXeIvEpXWii9Aqo"
+    },
+    {
+      "speaker": "patient",
+      "text": "Hi there, I'm not booking anything yet, I just had a couple of questions about the practice. Could you share what your opening hours are, and where you're located? I might be considering switching my care here, and it’s just easier to gather the basics first.",
+      "item_id": "item_EDfM7ytI590yfBAPl2oTW"
+    },
+    {
+      "speaker": "agent",
+      "text": "To the Point Orthopedics is open Monday through Friday. Our hours are 9 a.m. to 4 p.m. on Monday, Tuesday and Thursday, 12 p.m. to 7 p.m. on Wednesday, and 9 a.m. to 12 p.m. on Friday.",
+      "item_id": "item_EDfMPxKF4nZ6PHIQMfagR"
+    },
+    {
+      "speaker": "agent",
+      "text": "We're located at 1234 Recovery Way, Suite 200, Austin. If you need more details about our services or providers, just let me know.",
+      "item_id": "item_EDfMcKMaFilzjW98Da2oD"
+    },
+    {
+      "speaker": "patient",
+      "text": "Thanks, that’s super helpful. So you’re open those hours and the address is 1234 Recovery Way, Suite 200 in Austin, right? Before I go, could I ask if your practice accepts Aetna? That’s the insurance I have, and I’m just gathering info for now. I’m not booking anything today.",
+      "item_id": "item_EDfMnO6eeGpdvSDX9OY4f"
+    },
+    {
+      "speaker": "agent",
+      "text": "Yes.",
+      "item_id": "item_EDfNAjUJA96iMHbkpvNzk"
+    },
+    {
+      "speaker": "agent",
+      "text": "Pivot Point Orthopedics accepts most insurance plans, including Aetna. If you have more questions or need details about coverage, just let me know.",
+      "item_id": "item_EDfNAobkuxycLeDeHSnW0"
+    },
+    {
+      "speaker": "patient",
+      "text": "Okay, that’s good to hear, thanks. You said most plans, including Aetna, are accepted. One quick thing: do you happen to have more than one location, or is it just the Austin site?",
+      "item_id": "item_EDfNK9J8X88EpwRzQqSNU"
+    },
+    {
+      "speaker": "agent",
+      "text": "We have just one location, which is the Austin site at 1234 Recovery Way, Suite 200. If you need anything else, feel free to ask.",
+      "item_id": "item_EDfNY86WvLVP2PMHnyAJB"
+    },
+    {
+      "speaker": "patient",
+      "text": "Perfect, thanks for clearing that up—let me just wrap this up and say goodbye.",
+      "item_id": "item_EDfNgkAM5re85RudgEeRo"
+    },
+    {
+      "speaker": "patient",
+      "text": "Great, yeah, thanks for the details. It sounds like I’ve got what I needed for now. Okay, goodbye, and thanks again.",
+      "item_id": "item_EDfNhjJUJeqHyiK9S84EO"
+    },
+    {
+      "speaker": "agent",
+      "text": "You're welcome.",
+      "item_id": "item_EDfNvbvy56x6KD3oSgdEc"
+    },
+    {
+      "speaker": "agent",
+      "text": "Have a great day.",
+      "item_id": "item_EDfNw9pESZvDcAB6vShOs"
+    },
+    {
+      "speaker": "patient",
+      "text": "Okay, thanks—have a nice day yourself. Goodbye!",
+      "item_id": "item_EDfNz1PRB7I0l17EuTe24"
+    }
+  ],
+  "status_callbacks": [
+    {
+      "call_sid": "CAa25c0deef6465f47a631b99d90fd9d8b",
+      "status": "initiated",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAa25c0deef6465f47a631b99d90fd9d8b",
+      "status": "ringing",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAa25c0deef6465f47a631b99d90fd9d8b",
+      "status": "in-progress",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAa25c0deef6465f47a631b99d90fd9d8b",
+      "status": "completed",
+      "duration": "135",
+      "answered_by": null,
+      "sip_code": "200"
+    }
+  ],
+  "twilio_call_status": {
+    "status": "completed",
+    "duration": 135,
+    "start_time": "2026-08-17T00:18:47+00:00",
+    "end_time": "2026-08-17T00:21:02+00:00",
+    "price": null,
+    "price_unit": "USD",
+    "answered_by": null
+  },
+  "recording_sid": "RE91410a0e328a05ddff3a205663ccef41",
+  "recording_channels": 2,
+  "recording_duration_seconds": 134,
+  "audio_duration_seconds": 133.72,
+  "channel_stats": {
+    "agent": {
+      "rms": 2048.1,
+      "peak": 32767.0,
+      "silence_ratio": 0.256,
+      "duration_seconds": 133.72
+    },
+    "patient": {
+      "rms": 1653.8,
+      "peak": 24070.0,
+      "silence_ratio": 0.591,
+      "duration_seconds": 133.72
+    }
+  },
+  "recording_warnings": [],
+  "transcribed_at": "2026-08-17T00:21:28.710796+00:00",
+  "transcription_models": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "transcript_turn_count": 13,
+  "evaluated_at": "2026-08-17T00:22:02.308483+00:00",
+  "finding_count": 1,
+  "task_success": "success"
+}
