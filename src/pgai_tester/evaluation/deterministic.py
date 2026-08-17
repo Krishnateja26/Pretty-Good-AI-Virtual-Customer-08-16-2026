@@ -87,6 +87,10 @@ OFFER_MARKERS = re.compile(
     r"i can\b|i could\b|i'?m able to\b"
     r"|would you like\b|would you prefer\b|do you want me to\b"
     r"|if you'?re not sure\b|if you'?d prefer\b|if you'?d like\b|if so\b"
+    # "Is that correct? If so, we can move forward. If not, could you please
+    # spell your name for me?" -- call-006. A re-request contingent on the
+    # read-back being wrong is not the agent forgetting what it was told.
+    r"|if not\b|if that'?s (?:not )?(?:correct|right)\b|if anything.{0,20}wrong\b"
     r")",
     re.I,
 )

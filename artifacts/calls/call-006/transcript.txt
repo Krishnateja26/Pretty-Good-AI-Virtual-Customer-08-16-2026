@@ -1,0 +1,65 @@
+Call: call-006
+Scenario: ambiguous_tomorrow_morning — Patient books for "tomorrow morning" without either party naming a date
+Placed: 2026-08-17T01:05:35.111269+00:00
+Duration: 133.6s
+Caller: +14109633015 -> +18054398008
+Speaker labels derive from separate recording channels, not diarisation.
+======================================================================
+
+[AGENT 00:00.000]
+This call may be recorded for quality and training purposes.
+
+[PATIENT 00:00.000]
+Hi, um, can I get in tomorrow morning?
+
+[AGENT 00:03.720]
+Para Español, oprima el 2. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?
+
+[PATIENT 00:19.000]
+I rolled my ankle last night, it's swollen and I want it looked at.
+
+[AGENT 00:24.120]
+I can help check for availability. May I have your full name and date of birth?
+
+[AGENT 00:30.000]
+Just to confirm, I have your name as Nadia Sorenson
+
+[PATIENT 00:31.000]
+Nadia Sorenson, date of birth is December 5th, 1996. Yeah, that's correct. Nadia Sorenson, December 5th, 1996.
+
+[AGENT 00:43.080]
+and your date of birth as December 5, 1996. Is that correct? If so, we can move forward. If not, could you please spell your name for me?
+
+[AGENT 01:00.000]
+Would you like to use your phone number to look up your record?
+
+[PATIENT 01:00.000]
+Can we move ahead with tomorrow morning?
+
+[AGENT 01:07.800]
+If so, please tell me the number you have on file with us. If you're not sure, I can confirm your name and date of birth again. Which would you prefer?
+
+[PATIENT 01:20.000]
+What is the phone number? It should be 805-555-0159.
+
+[AGENT 01:30.720]
+I have your phone number as 805-555-0159 and your date of birth as December 5, 1996. Is that correct?
+
+[PATIENT 01:43.000]
+Yes, that's correct. Okay, but can we just get to the soonest slot tomorrow morning? My right ankle is swollen and I'd like it checked.
+
+[AGENT 01:55.800]
+I can't proceed further right now, but I'll make sure our clinic support team follows up with you. Please hold while I document your request. Transferring you now, thank you. Hello, you've reached the Pretty Good AI test line. Goodbye.
+
+[PATIENT 02:12.000]
+Okay, goodbye.
+
+------------------------------------------------------------
+2 apparent overlap(s) were discarded.
+  The live audio stream recorded no interruptions on this call, so these are
+  speech-recogniser timing artifacts rather than real simultaneous speech.
+  Listed here only so the judgement can be checked:
+    00:03.720  apparent agent over patient, 1.88s
+    00:31.000  apparent patient over agent, 5.8s
+
+Note: 7 segment end time(s) were trimmed to a plausible speaking rate.

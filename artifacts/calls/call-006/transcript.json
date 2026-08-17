@@ -1,0 +1,198 @@
+{
+  "timestamps_available": true,
+  "models_used": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "turn_count": 16,
+  "overlap_count": 0,
+  "clamped_segments": 7,
+  "overlap_source": "confirmed_by_audio_stream",
+  "observed_interruptions": 0,
+  "suppressed_overlap_count": 2,
+  "suppressed_overlaps": [
+    {
+      "at": "00:03.720",
+      "start": 3.72,
+      "overlap_seconds": 1.88,
+      "overlap_fraction": 0.336,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Hi, um, can I get in tomorrow morning?",
+      "interrupting_text": "Para Español, oprima el 2. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?"
+    },
+    {
+      "at": "00:31.000",
+      "start": 31.0,
+      "overlap_seconds": 5.8,
+      "overlap_fraction": 0.853,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "Just to confirm, I have your name as Nadia Sorenson",
+      "interrupting_text": "Nadia Sorenson, date of birth is December 5th, 1996. Yeah, that's correct. Nadia Sorenson, December 5th, 1996."
+    }
+  ],
+  "overlap_events": [],
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.0,
+      "end": 3.72,
+      "timestamp": "00:00.000",
+      "text": "This call may be recorded for quality and training purposes.",
+      "confidence": 0.753,
+      "overlaps_previous": false
+    },
+    {
+      "index": 1,
+      "speaker": "patient",
+      "start": 0.0,
+      "end": 5.6,
+      "timestamp": "00:00.000",
+      "text": "Hi, um, can I get in tomorrow morning?",
+      "confidence": 0.622,
+      "overlaps_previous": false
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 3.72,
+      "end": 12.56,
+      "timestamp": "00:03.720",
+      "text": "Para Español, oprima el 2. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?",
+      "confidence": 0.753,
+      "overlaps_previous": false
+    },
+    {
+      "index": 3,
+      "speaker": "patient",
+      "start": 19.0,
+      "end": 22.0,
+      "timestamp": "00:19.000",
+      "text": "I rolled my ankle last night, it's swollen and I want it looked at.",
+      "confidence": 0.622,
+      "overlaps_previous": false
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 24.12,
+      "end": 28.28,
+      "timestamp": "00:24.120",
+      "text": "I can help check for availability. May I have your full name and date of birth?",
+      "confidence": 0.753,
+      "overlaps_previous": false
+    },
+    {
+      "index": 5,
+      "speaker": "agent",
+      "start": 30.0,
+      "end": 36.8,
+      "timestamp": "00:30.000",
+      "text": "Just to confirm, I have your name as Nadia Sorenson",
+      "confidence": 0.747,
+      "overlaps_previous": false
+    },
+    {
+      "index": 6,
+      "speaker": "patient",
+      "start": 31.0,
+      "end": 41.6,
+      "timestamp": "00:31.000",
+      "text": "Nadia Sorenson, date of birth is December 5th, 1996. Yeah, that's correct. Nadia Sorenson, December 5th, 1996.",
+      "confidence": 0.742,
+      "overlaps_previous": false
+    },
+    {
+      "index": 7,
+      "speaker": "agent",
+      "start": 43.08,
+      "end": 51.56,
+      "timestamp": "00:43.080",
+      "text": "and your date of birth as December 5, 1996. Is that correct? If so, we can move forward. If not, could you please spell your name for me?",
+      "confidence": 0.747,
+      "overlaps_previous": false
+    },
+    {
+      "index": 8,
+      "speaker": "agent",
+      "start": 60.0,
+      "end": 67.8,
+      "timestamp": "01:00.000",
+      "text": "Would you like to use your phone number to look up your record?",
+      "confidence": 0.736,
+      "overlaps_previous": false
+    },
+    {
+      "index": 9,
+      "speaker": "patient",
+      "start": 60.0,
+      "end": 65.0,
+      "timestamp": "01:00.000",
+      "text": "Can we move ahead with tomorrow morning?",
+      "confidence": 0.729,
+      "overlaps_previous": false
+    },
+    {
+      "index": 10,
+      "speaker": "agent",
+      "start": 67.8,
+      "end": 75.84,
+      "timestamp": "01:07.800",
+      "text": "If so, please tell me the number you have on file with us. If you're not sure, I can confirm your name and date of birth again. Which would you prefer?",
+      "confidence": 0.736,
+      "overlaps_previous": false
+    },
+    {
+      "index": 11,
+      "speaker": "patient",
+      "start": 80.0,
+      "end": 86.2,
+      "timestamp": "01:20.000",
+      "text": "What is the phone number? It should be 805-555-0159.",
+      "confidence": 0.823,
+      "overlaps_previous": false
+    },
+    {
+      "index": 12,
+      "speaker": "agent",
+      "start": 90.72,
+      "end": 101.48,
+      "timestamp": "01:30.720",
+      "text": "I have your phone number as 805-555-0159 and your date of birth as December 5, 1996. Is that correct?",
+      "confidence": 0.77,
+      "overlaps_previous": false
+    },
+    {
+      "index": 13,
+      "speaker": "patient",
+      "start": 103.0,
+      "end": 115.8,
+      "timestamp": "01:43.000",
+      "text": "Yes, that's correct. Okay, but can we just get to the soonest slot tomorrow morning? My right ankle is swollen and I'd like it checked.",
+      "confidence": 0.811,
+      "overlaps_previous": false
+    },
+    {
+      "index": 14,
+      "speaker": "agent",
+      "start": 115.8,
+      "end": 131.2,
+      "timestamp": "01:55.800",
+      "text": "I can't proceed further right now, but I'll make sure our clinic support team follows up with you. Please hold while I document your request. Transferring you now, thank you. Hello, you've reached the Pretty Good AI test line. Goodbye.",
+      "confidence": 0.77,
+      "overlaps_previous": false
+    },
+    {
+      "index": 15,
+      "speaker": "patient",
+      "start": 132.0,
+      "end": 134.0,
+      "timestamp": "02:12.000",
+      "text": "Okay, goodbye.",
+      "confidence": 0.636,
+      "overlaps_previous": false
+    }
+  ]
+}

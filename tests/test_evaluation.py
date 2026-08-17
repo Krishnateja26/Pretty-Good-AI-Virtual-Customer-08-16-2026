@@ -123,6 +123,7 @@ def test_offering_to_reconfirm_is_not_a_second_request() -> None:
         "If you're not sure, I can confirm your name and date of birth again.",
         "I can take your date of birth again if that helps.",
         "Would you like me to confirm your date of birth?",
+        "If not, could you please spell your date of birth for me?",
     ],
 )
 def test_offers_are_not_treated_as_requests(text: str) -> None:

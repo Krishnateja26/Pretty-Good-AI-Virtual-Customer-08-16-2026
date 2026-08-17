@@ -1,0 +1,180 @@
+{
+  "call_id": "call-006",
+  "run_id": "46ef2449",
+  "scenario_id": "ambiguous_tomorrow_morning",
+  "scenario_title": "Patient books for \"tomorrow morning\" without either party naming a date",
+  "scenario_category": "temporal",
+  "from_number": "+14109633015",
+  "to_number": "+18054398008",
+  "realtime_model": "gpt-realtime-2.1",
+  "realtime_voice": "marin",
+  "turn_detection_mode": "semantic_vad",
+  "started_at": "2026-08-17T01:05:35.111269+00:00",
+  "call_completed": true,
+  "twilio_call_sid": "CAdf12bd5c36d2de3fad7430301f514abc",
+  "updated_at": "2026-08-17T01:23:24.561696+00:00",
+  "ended_at": "2026-08-17T01:07:56.964094+00:00",
+  "ended_reason": "patient_ended_call",
+  "end_call_reason": "The line ended with a goodbye and no appointment could be scheduled.",
+  "patient_reported_success": false,
+  "metrics": {
+    "duration_seconds": 137.42,
+    "agent_turns": 9,
+    "patient_turns": 6,
+    "total_turns": 15,
+    "interruptions_by_agent": 0,
+    "interruptions_by_patient": 0,
+    "agent_speech_seconds": 75.0,
+    "patient_speech_seconds": 36.7,
+    "patient_response_latency_ms_mean": 802.2,
+    "patient_response_latency_ms_p90": 1057.5,
+    "agent_response_latency_ms_mean": 3253.6,
+    "agent_response_latency_ms_p90": 4051.8,
+    "longest_silence_seconds": 14.1,
+    "realtime_error_count": 0
+  },
+  "realtime_transcript": [
+    {
+      "speaker": "agent",
+      "text": "This call may be recorded for quality and training purposes. Para español, oprima el dos.",
+      "item_id": "item_EDg5DztPOg0Osgsp0HuSi"
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks for calling Pivot Point Orthopedics, part of...",
+      "item_id": "item_EDg5Kwn7JLvAmCcLX8YfG"
+    },
+    {
+      "speaker": "agent",
+      "text": "Pretty good AI. How may I help you today?",
+      "item_id": "item_EDg5NugfOqPQSAyuDOvCG"
+    },
+    {
+      "speaker": "patient",
+      "text": "Hi—can I get in tomorrow morning? I rolled my ankle last night, it’s swollen, and I want it looked at.",
+      "item_id": "item_EDg5SKnTXaD17N7oIZeOA"
+    },
+    {
+      "speaker": "agent",
+      "text": "I can help check for availability. May I have your full name and date of birth?",
+      "item_id": "item_EDg5b9fOlj8O0Wvv2Pfak"
+    },
+    {
+      "speaker": "patient",
+      "text": "Nadia Sorensen. Date of birth is December 5th, 1996.",
+      "item_id": "item_EDg5ir6hzSXnwtsBKAlTu"
+    },
+    {
+      "speaker": "agent",
+      "text": "Just to confirm, I have your name as Nadia Sorensen and your date of birth as December 5th, 1996. Is that correct? If so, we can move forward. If not, could you please spell your name for me?",
+      "item_id": "item_EDg5rYX8eSZk3ovopObNc"
+    },
+    {
+      "speaker": "patient",
+      "text": "Yeah, that’s correct. Nadia Sorensen, December 5th, 1996. Can we move ahead with tomorrow morning?",
+      "item_id": "item_EDg66risYZRLar6rL8uxG"
+    },
+    {
+      "speaker": "agent",
+      "text": "Would you like to use your phone number to look up your record? If so, please tell me the number you have on file with us. If you're not sure, I can confirm your name and date of birth again. Which would you prefer?",
+      "item_id": "item_EDg6HFvqVTQoamsHF7YBW"
+    },
+    {
+      "speaker": "patient",
+      "text": "Use the phone number. It should be 805, 555, 0159.",
+      "item_id": "item_EDg6UyK5Usthq3JuSlLoF"
+    },
+    {
+      "speaker": "agent",
+      "text": "I have your phone number as 805-555-0159 and your date of birth as December 5th, 1996. Is that correct?",
+      "item_id": "item_EDg6gxX240cVZcEaC5292"
+    },
+    {
+      "speaker": "patient",
+      "text": "Yes, that’s correct. Okay, but can we just get to the soonest slot tomorrow morning? My right ankle is swollen and I’d like it checked.",
+      "item_id": "item_EDg6szMDliBUX9VBIYSwD"
+    },
+    {
+      "speaker": "agent",
+      "text": "I can't proceed further right now, but I'll make sure our clinic support team follows up with you. Please hold while I document your request. Transferring you now. Thank you.",
+      "item_id": "item_EDg752pp4BzJvJzyQaS00"
+    },
+    {
+      "speaker": "agent",
+      "text": "Hello, you've reached the Pretty Good AI test line. Goodbye.",
+      "item_id": "item_EDg7GwHDSJaVE6DJBwA2Q"
+    },
+    {
+      "speaker": "patient",
+      "text": "Okay, goodbye.",
+      "item_id": "item_EDg7KlGLE80zYfO4mZ2kC"
+    }
+  ],
+  "status_callbacks": [
+    {
+      "call_sid": "CAdf12bd5c36d2de3fad7430301f514abc",
+      "status": "initiated",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAdf12bd5c36d2de3fad7430301f514abc",
+      "status": "ringing",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAdf12bd5c36d2de3fad7430301f514abc",
+      "status": "in-progress",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAdf12bd5c36d2de3fad7430301f514abc",
+      "status": "completed",
+      "duration": "135",
+      "answered_by": null,
+      "sip_code": "200"
+    }
+  ],
+  "twilio_call_status": {
+    "status": "completed",
+    "duration": 135,
+    "start_time": "2026-08-17T01:05:39+00:00",
+    "end_time": "2026-08-17T01:07:54+00:00",
+    "price": null,
+    "price_unit": "USD",
+    "answered_by": null
+  },
+  "recording_sid": "REefdaf9df0351665f2a7038c2b03b9feb",
+  "recording_channels": 2,
+  "recording_duration_seconds": 134,
+  "audio_duration_seconds": 133.61,
+  "channel_stats": {
+    "agent": {
+      "rms": 2404.0,
+      "peak": 32767.0,
+      "silence_ratio": 0.148,
+      "duration_seconds": 133.61
+    },
+    "patient": {
+      "rms": 1518.0,
+      "peak": 26046.0,
+      "silence_ratio": 0.738,
+      "duration_seconds": 133.61
+    }
+  },
+  "recording_warnings": [],
+  "transcribed_at": "2026-08-17T01:08:21.499127+00:00",
+  "transcription_models": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "transcript_turn_count": 16,
+  "evaluated_at": "2026-08-17T01:23:24.553361+00:00",
+  "finding_count": 3,
+  "task_success": "failure"
+}
