@@ -118,7 +118,9 @@ PPO". Both invented here, so any confirmation is unfounded by construction.
 in turn one leaves no later turn in which the agent can re-ask — which makes the single most
 common phone-agent bug structurally undetectable.
 
-**Result.** 24 scenarios, 8 categories, all validating.
+**Result.** The initial scenario suite validated across all categories. Superseded by the
+live-call loop: the repository now has 28 scenarios after adding targeted Daniel caller-ID
+variants.
 
 **Next.** Tests.
 
@@ -128,7 +130,8 @@ common phone-agent bug structurally undetectable.
 
 **Attempted.** Test the parts where being wrong is expensive.
 
-**Happened.** 143 tests. Two real defects surfaced.
+**Happened.** The test suite passed, and two real defects surfaced. Superseded by later work:
+the current suite has 170 tests.
 
 **The prompt leaked the answer key.** `build_patient_prompt` was rendering the whole scenario
 including `assertions`, so the caller could see the expected agent behaviours it was meant to
@@ -187,7 +190,10 @@ for reviewing the state machine before dialling rather than after.
 
 ---
 
-## 2026-08-14 — Status: blocked on credentials
+## 2026-08-14 — Initial pre-call status
+
+Superseded 2026-08-17: credentials were configured, 12 complete evaluated calls were
+captured, and `pgai-tester verify` now reports 15/15.
 
 **Attempted.** Place the Stage B connectivity call.
 

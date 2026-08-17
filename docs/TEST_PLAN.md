@@ -13,7 +13,7 @@ Confusing the two produces bug reports full of our own defects. Every finding in
 
 ## Part 1 — testing the harness
 
-`pytest` · **143 tests** · all passing.
+`pytest` · **170 tests** · all passing.
 
 Coverage is concentrated where being wrong is expensive, rather than spread evenly for a
 percentage.
@@ -123,7 +123,7 @@ evidence.
 - [x] Application starts (`pgai-tester --help`, `doctor`, `dry-run` all run)
 - [x] Config validates and reports what is missing, by name
 - [x] Destination allowlist works, including near misses
-- [x] 143 tests pass
+- [x] 170 tests pass
 - [x] `ruff check .` passes
 - [x] Errors name the fix, not just the failure
 

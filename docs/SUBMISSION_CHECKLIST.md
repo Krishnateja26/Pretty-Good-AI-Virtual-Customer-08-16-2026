@@ -15,7 +15,7 @@ pgai-tester verify
 - [x] Code is Python
 - [x] Clean structure, one responsibility per module
 - [x] `ruff check .` passes
-- [x] `pytest` passes (143 tests)
+- [x] `pytest` passes (170 tests)
 - [x] `README.md` — setup, run, architecture, limitations
 - [x] `docs/ARCHITECTURE.md` with a short reviewer-facing summary at the top
 - [x] `.env.example` documents every variable
@@ -48,12 +48,12 @@ pgai-tester verify
 - [x] Each entry has: what happened, why it is a problem, and where to find it
 - [x] Each entry cites a call id and a timestamp
 - [x] Each entry quotes the transcript
-- [ ] **Every reported finding was verified against the audio by a person**
+- [x] **Every reported finding was verified against the audio by a person**
       (`human_verified: true`)
-- [ ] No unverified judge quotes made it in — regenerate with `--verified-only` if unsure
-- [ ] Findings are real product problems, not punctuation or phrasing nitpicks
-- [ ] Severity ratings are defensible
-- [ ] Any finding that could be our harness's fault is either excluded or labelled as such
+- [x] No unverified judge quotes made it in — regenerate with `--verified-only` if unsure
+- [x] Findings are real product problems, not punctuation or phrasing nitpicks
+- [x] Severity ratings are defensible
+- [x] Any finding that could be our harness's fault is either excluded or labelled as such
 
 The brief is explicit that useful, well-described issues beat a long list of nitpicks. **Ten
 excellent findings beat forty questionable ones.** If a finding would not survive a Pretty
@@ -90,18 +90,18 @@ Run before pushing, and again after any rebase:
 git ls-files | xargs grep -lE "sk-[A-Za-z0-9]{20,}|AC[a-f0-9]{32}"
 ```
 
-- [ ] No matches in tracked files
-- [ ] No matches in history (`git log --all -p | grep -cE "sk-[A-Za-z0-9]{20,}|AC[a-f0-9]{32}"` returns 0)
-- [ ] `.env` is not tracked
-- [ ] No API keys in `artifacts/` — event logs and metadata never record them, but check
-- [ ] Patient data in scenarios and transcripts is entirely fictional
+- [x] No matches in tracked files
+- [x] No matches in history (`git log --all -p | grep -cE "sk-[A-Za-z0-9]{20,}|AC[a-f0-9]{32}"` returns 0)
+- [x] `.env` is not tracked
+- [x] No API keys in `artifacts/` — event logs and metadata never record them, but check
+- [x] Patient data in scenarios and transcripts is entirely fictional
 
 ## 6 · Compliance with the brief
 
 - [ ] **Only +1-805-439-8008 was ever dialled** — confirm in the Twilio console call log, not
       just in our metadata
-- [ ] **A single caller number was used for every test call** — `pgai-tester verify` checks it
-- [ ] That number is written down correctly for the form, in **E.164** format (`+1XXXXXXXXXX`)
+- [x] **A single caller number was used for every test call** — `pgai-tester verify` checks it
+- [x] That number is written down correctly for the form, in **E.164** format (`+1XXXXXXXXXX`)
 - [ ] Nobody from Pretty Good AI was contacted about the assessment
 - [ ] No account was created via the number on the pgai.us/athena confirmation screen
 - [ ] Receipts saved for reimbursement (Twilio + OpenAI) — see [COSTS.md](COSTS.md)
@@ -112,7 +112,7 @@ git ls-files | xargs grep -lE "sk-[A-Za-z0-9]{20,}|AC[a-f0-9]{32}"
 - [ ] Public GitHub repository link
 - [ ] Loom video 1 link (public)
 - [ ] Loom video 2 link (public)
-- [ ] **The one phone number used, in E.164** — the brief says in capitals that they cannot
+- [x] **The one phone number used, in E.164** — the brief says in capitals that they cannot
       grade the submission if this is wrong. Copy it from `.env`, do not type it from memory,
       and cross-check it against `from_number` in the call metadata:
 
