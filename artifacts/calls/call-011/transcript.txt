@@ -1,0 +1,82 @@
+Call: call-011
+Scenario: conflicting_day_and_date_daniel — Daniel gives a weekday and date that do not match
+Placed: 2026-08-17T06:02:45.811204+00:00
+Duration: 136.0s
+Caller: +14109633015 -> +18054398008
+Speaker labels derive from separate recording channels, not diarisation.
+======================================================================
+
+[AGENT 00:00.000]
+This call may be recorded for quality and training purposes.
+
+[PATIENT 00:00.000]
+Hi, I'd like to come in on Monday the 23rd if that works.
+
+[AGENT 00:03.800]
+Para espanol, oprima el dos. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?
+
+[PATIENT 00:20.920]
+Is this a follow-up for my right wrist after the splint?
+
+[AGENT 00:26.520]
+I see you're calling from the number we have on file. Am I speaking with Daniel?
+
+[PATIENT 00:32.440]
+Yeah, this is Daniel. If you need to confirm anything, I can give my name and date of birth.
+
+[AGENT 00:39.320]
+Thanks, Daniel. Could you please provide your date of birth?
+
+[PATIENT 00:45.240]
+June 9th, 1981.
+
+[AGENT 00:50.880]
+Just to confirm, you'd like to book a follow-up visit for your right wrist after having a split. Is that correct?
+
+[AGENT 00:59.460]
+Yes.
+
+[PATIENT 00:59.560]
+Yes, that's right. It's a follow-up for my right wrist after the splint.
+
+[AGENT 01:09.240]
+We have openings on Monday, August 24, for your follow-up. Do you have a preference between seeing Dr. Dudley-Hauser or Dr. Kelly Noble?
+
+[PATIENT 01:20.920]
+Oh, I thought I said Monday the 23rd. I must have read that wrong. If Monday is the 24th, that's fine. I don't really have a strong preference.
+
+[AGENT 01:30.240]
+The earliest slot available is with Dr. Dudley-Hauser
+
+[PATIENT 01:31.720]
+Whoever can see me sooner works.
+
+[AGENT 01:33.720]
+at 10 AM on Monday, August 24. Would you like to book that time?
+
+[PATIENT 01:45.400]
+Okay, let me confirm that timing with you. Yes, Monday, August 24th at 10 a.m. with Dr. Doogie Houser works for me. Thanks. Bye.
+
+[AGENT 01:54.400]
+Your appointment is at 10 AM on Monday, August 24.
+
+[AGENT 01:58.760]
+Your appointment is set for Monday, August 24, at 10 AM with Dr. Dudley-Hauser at Pivot Point Orthopedics. Please bring your photo ID, insurance card, a list of medications, and any imaging disks if you have them. Have a great day.
+
+[PATIENT 02:14.680]
+Thanks. Good-bye.
+
+------------------------------------------------------------
+7 apparent overlap(s) were discarded.
+  The live audio stream recorded no interruptions on this call, so these are
+  speech-recogniser timing artifacts rather than real simultaneous speech.
+  Listed here only so the judgement can be checked:
+    00:03.800  apparent agent over patient, 4.8s
+    00:26.520  apparent agent over patient, 1.8s
+    00:39.320  apparent agent over patient, 5.32s
+    01:30.240  apparent agent over patient, 1.48s
+    01:31.720  apparent patient over agent, 2.0s
+    01:33.720  apparent agent over patient, 2.4s
+    01:54.400  apparent agent over patient, 4.68s
+
+Note: 7 segment end time(s) were trimmed to a plausible speaking rate.

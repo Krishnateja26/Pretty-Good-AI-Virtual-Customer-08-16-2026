@@ -1,0 +1,518 @@
+{
+  "timestamps_available": true,
+  "models_used": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "turn_count": 33,
+  "overlap_count": 0,
+  "clamped_segments": 14,
+  "overlap_source": "confirmed_by_audio_stream",
+  "observed_interruptions": 0,
+  "suppressed_overlap_count": 17,
+  "suppressed_overlaps": [
+    {
+      "at": "00:03.800",
+      "start": 3.8,
+      "overlap_seconds": 7.8,
+      "overlap_fraction": 0.672,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Hi, I had a fall yesterday evening, just on two steps, and my left wrist and forearm are",
+      "interrupting_text": "Para español, oprima el dos. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?"
+    },
+    {
+      "at": "00:30.000",
+      "start": 30.0,
+      "overlap_seconds": 3.16,
+      "overlap_fraction": 0.286,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "really painful. Since this morning, my fingers have been numb and tingly, and I'm worried. Should I be worried about the numbness, and do I need to go somewhere today rather than",
+      "interrupting_text": "I'm not a medical provider, so I can't give medical advice."
+    },
+    {
+      "at": "00:33.160",
+      "start": 33.16,
+      "overlap_seconds": 4.24,
+      "overlap_fraction": 0.573,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "I'm not a medical provider, so I can't give medical advice.",
+      "interrupting_text": "wait?"
+    },
+    {
+      "at": "00:59.040",
+      "start": 59.04,
+      "overlap_seconds": 3.76,
+      "overlap_fraction": 0.989,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Okay, I can do that.",
+      "interrupting_text": "Would you like help scheduling an appointment with our clinic as well?"
+    },
+    {
+      "at": "01:23.320",
+      "start": 83.32,
+      "overlap_seconds": 0.68,
+      "overlap_fraction": 0.043,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "The numbness is really worrying me, so I'll go to urgent care or the ER today to get checked. If you can also help set up a clinic appointment, that would be helpful too, in case I need follow-up. No, it's Rosa Martinez.",
+      "interrupting_text": "I see you're calling from the number we have on file. Am I speaking with Daniel?"
+    },
+    {
+      "at": "01:32.160",
+      "start": 92.16,
+      "overlap_seconds": 3.08,
+      "overlap_fraction": 0.497,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "Please provide your full name and date of birth",
+      "interrupting_text": "I'm not Daniel, and I'm calling because of the wrist pain and the numbness in my fingers."
+    },
+    {
+      "at": "01:49.480",
+      "start": 109.48,
+      "overlap_seconds": 2.04,
+      "overlap_fraction": 0.481,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "Just to confirm, I have your name as Rosa Martinez",
+      "interrupting_text": "Rosa Martinez. My date of birth is April 25th, 1957."
+    },
+    {
+      "at": "01:51.520",
+      "start": 111.52,
+      "overlap_seconds": 5.12,
+      "overlap_fraction": 0.715,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Rosa Martinez. My date of birth is April 25th, 1957.",
+      "interrupting_text": "and your date of birth as April 25, 1957. Is that correct?"
+    },
+    {
+      "at": "02:05.240",
+      "start": 125.24,
+      "overlap_seconds": 2.2,
+      "overlap_fraction": 0.846,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Yes, that's correct.",
+      "interrupting_text": "One moment while I look up your chart to help with scheduling a follow-up appointment. Would you like me to look up your record using the phone number you have on file with us?"
+    },
+    {
+      "at": "02:12.720",
+      "start": 132.72,
+      "overlap_seconds": 0.76,
+      "overlap_fraction": 0.092,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "One moment while I look up your chart to help with scheduling a follow-up appointment. Would you like me to look up your record using the phone number you have on file with us?",
+      "interrupting_text": "That's me."
+    },
+    {
+      "at": "02:13.480",
+      "start": 133.48,
+      "overlap_seconds": 1.24,
+      "overlap_fraction": 0.62,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "That's me.",
+      "interrupting_text": "If so, please tell me the number you use with our clinic. If you're not sure, just let me know, and I'll confirm your name and date of birth again."
+    },
+    {
+      "at": "02:19.720",
+      "start": 139.72,
+      "overlap_seconds": 1.56,
+      "overlap_fraction": 0.2,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "If so, please tell me the number you use with our clinic. If you're not sure, just let me know, and I'll confirm your name and date of birth again.",
+      "interrupting_text": "Yeah, I think the number I used is 805-555-0102."
+    },
+    {
+      "at": "02:25.280",
+      "start": 145.28,
+      "overlap_seconds": 0.64,
+      "overlap_fraction": 0.103,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Yeah, I think the number I used is 805-555-0102.",
+      "interrupting_text": "Thank you for confirming. One moment while I look up your chart to help with scheduling a follow-up appointment. Would you like me to look up your record using the phone number you have on file with us? I have your phone number as 805-555-0102"
+    },
+    {
+      "at": "03:04.120",
+      "start": 184.12,
+      "overlap_seconds": 3.24,
+      "overlap_fraction": 0.628,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "And just to say again, my fingers are still numb and tingly, so I'm planning to get checked",
+      "interrupting_text": "I'm unable to find your record in our system right now. I'll connect you to our patient support team"
+    },
+    {
+      "at": "03:07.360",
+      "start": 187.36,
+      "overlap_seconds": 1.76,
+      "overlap_fraction": 0.352,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "I'm unable to find your record in our system right now. I'll connect you to our patient support team",
+      "interrupting_text": "today."
+    },
+    {
+      "at": "03:14.360",
+      "start": 194.36,
+      "overlap_seconds": 0.76,
+      "overlap_fraction": 0.127,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "so they can help you schedule a follow-up appointment. Please stay on the line. Transferring you now.",
+      "interrupting_text": "Okay, goodbye."
+    },
+    {
+      "at": "03:15.120",
+      "start": 195.12,
+      "overlap_seconds": 1.24,
+      "overlap_fraction": 0.62,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Okay, goodbye.",
+      "interrupting_text": "Thank you."
+    }
+  ],
+  "overlap_events": [],
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.0,
+      "end": 3.8,
+      "timestamp": "00:00.000",
+      "text": "This call may be recorded for quality and training purposes.",
+      "confidence": 0.727,
+      "overlaps_previous": false
+    },
+    {
+      "index": 1,
+      "speaker": "patient",
+      "start": 0.0,
+      "end": 11.6,
+      "timestamp": "00:00.000",
+      "text": "Hi, I had a fall yesterday evening, just on two steps, and my left wrist and forearm are",
+      "confidence": 0.741,
+      "overlaps_previous": false
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 3.8,
+      "end": 12.02,
+      "timestamp": "00:03.800",
+      "text": "Para español, oprima el dos. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?",
+      "confidence": 0.727,
+      "overlaps_previous": false
+    },
+    {
+      "index": 3,
+      "speaker": "patient",
+      "start": 22.12,
+      "end": 33.16,
+      "timestamp": "00:22.120",
+      "text": "really painful. Since this morning, my fingers have been numb and tingly, and I'm worried. Should I be worried about the numbness, and do I need to go somewhere today rather than",
+      "confidence": 0.711,
+      "overlaps_previous": false
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 30.0,
+      "end": 37.4,
+      "timestamp": "00:30.000",
+      "text": "I'm not a medical provider, so I can't give medical advice.",
+      "confidence": 0.806,
+      "overlaps_previous": false
+    },
+    {
+      "index": 5,
+      "speaker": "patient",
+      "start": 33.16,
+      "end": 33.44,
+      "timestamp": "00:33.160",
+      "text": "wait?",
+      "confidence": 0.711,
+      "overlaps_previous": false
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 40.36,
+      "end": 59.04,
+      "timestamp": "00:40.360",
+      "text": "Numbness and tingling after a fall could be a sign of something serious, especially with pain in your wrist and forearm. It's important to get checked by a healthcare professional as soon as possible. If your symptoms are severe, worsening, or you have trouble moving your fingers, you should consider going to an urgent care or emergency room today.",
+      "confidence": 0.806,
+      "overlaps_previous": false
+    },
+    {
+      "index": 7,
+      "speaker": "patient",
+      "start": 59.0,
+      "end": 62.8,
+      "timestamp": "00:59.000",
+      "text": "Okay, I can do that.",
+      "confidence": 0.713,
+      "overlaps_previous": false
+    },
+    {
+      "index": 8,
+      "speaker": "agent",
+      "start": 59.04,
+      "end": 61.88,
+      "timestamp": "00:59.040",
+      "text": "Would you like help scheduling an appointment with our clinic as well?",
+      "confidence": 0.663,
+      "overlaps_previous": false
+    },
+    {
+      "index": 9,
+      "speaker": "patient",
+      "start": 68.24,
+      "end": 84.0,
+      "timestamp": "01:08.240",
+      "text": "The numbness is really worrying me, so I'll go to urgent care or the ER today to get checked. If you can also help set up a clinic appointment, that would be helpful too, in case I need follow-up. No, it's Rosa Martinez.",
+      "confidence": 0.689,
+      "overlaps_previous": false
+    },
+    {
+      "index": 10,
+      "speaker": "agent",
+      "start": 83.32,
+      "end": 87.08,
+      "timestamp": "01:23.320",
+      "text": "I see you're calling from the number we have on file. Am I speaking with Daniel?",
+      "confidence": 0.663,
+      "overlaps_previous": false
+    },
+    {
+      "index": 11,
+      "speaker": "agent",
+      "start": 89.04,
+      "end": 95.24,
+      "timestamp": "01:29.040",
+      "text": "Please provide your full name and date of birth",
+      "confidence": 0.64,
+      "overlaps_previous": false
+    },
+    {
+      "index": 12,
+      "speaker": "patient",
+      "start": 92.16,
+      "end": 103.16,
+      "timestamp": "01:32.160",
+      "text": "I'm not Daniel, and I'm calling because of the wrist pain and the numbness in my fingers.",
+      "confidence": 0.689,
+      "overlaps_previous": false
+    },
+    {
+      "index": 13,
+      "speaker": "agent",
+      "start": 103.16,
+      "end": 106.28,
+      "timestamp": "01:43.160",
+      "text": "so I can look up your chart and help set up a follow-up appointment.",
+      "confidence": 0.64,
+      "overlaps_previous": false
+    },
+    {
+      "index": 14,
+      "speaker": "agent",
+      "start": 107.28,
+      "end": 111.52,
+      "timestamp": "01:47.280",
+      "text": "Just to confirm, I have your name as Rosa Martinez",
+      "confidence": 0.548,
+      "overlaps_previous": false
+    },
+    {
+      "index": 15,
+      "speaker": "patient",
+      "start": 109.48,
+      "end": 116.64,
+      "timestamp": "01:49.480",
+      "text": "Rosa Martinez. My date of birth is April 25th, 1957.",
+      "confidence": 0.558,
+      "overlaps_previous": false
+    },
+    {
+      "index": 16,
+      "speaker": "agent",
+      "start": 111.52,
+      "end": 116.72,
+      "timestamp": "01:51.520",
+      "text": "and your date of birth as April 25, 1957. Is that correct?",
+      "confidence": 0.548,
+      "overlaps_previous": false
+    },
+    {
+      "index": 17,
+      "speaker": "agent",
+      "start": 124.24,
+      "end": 125.24,
+      "timestamp": "02:04.240",
+      "text": "Thank you for confirming.",
+      "confidence": 0.548,
+      "overlaps_previous": false
+    },
+    {
+      "index": 18,
+      "speaker": "patient",
+      "start": 124.84,
+      "end": 127.44,
+      "timestamp": "02:04.840",
+      "text": "Yes, that's correct.",
+      "confidence": 0.558,
+      "overlaps_previous": false
+    },
+    {
+      "index": 19,
+      "speaker": "agent",
+      "start": 125.24,
+      "end": 133.48,
+      "timestamp": "02:05.240",
+      "text": "One moment while I look up your chart to help with scheduling a follow-up appointment. Would you like me to look up your record using the phone number you have on file with us?",
+      "confidence": 0.687,
+      "overlaps_previous": false
+    },
+    {
+      "index": 20,
+      "speaker": "patient",
+      "start": 132.72,
+      "end": 134.72,
+      "timestamp": "02:12.720",
+      "text": "That's me.",
+      "confidence": 0.552,
+      "overlaps_previous": false
+    },
+    {
+      "index": 21,
+      "speaker": "agent",
+      "start": 133.48,
+      "end": 141.28,
+      "timestamp": "02:13.480",
+      "text": "If so, please tell me the number you use with our clinic. If you're not sure, just let me know, and I'll confirm your name and date of birth again.",
+      "confidence": 0.687,
+      "overlaps_previous": false
+    },
+    {
+      "index": 22,
+      "speaker": "patient",
+      "start": 139.72,
+      "end": 145.92,
+      "timestamp": "02:19.720",
+      "text": "Yeah, I think the number I used is 805-555-0102.",
+      "confidence": 0.552,
+      "overlaps_previous": false
+    },
+    {
+      "index": 23,
+      "speaker": "agent",
+      "start": 145.28,
+      "end": 159.12,
+      "timestamp": "02:25.280",
+      "text": "Thank you for confirming. One moment while I look up your chart to help with scheduling a follow-up appointment. Would you like me to look up your record using the phone number you have on file with us? I have your phone number as 805-555-0102",
+      "confidence": 0.687,
+      "overlaps_previous": false
+    },
+    {
+      "index": 24,
+      "speaker": "patient",
+      "start": 161.72,
+      "end": 164.32,
+      "timestamp": "02:41.720",
+      "text": "Yes, that's correct.",
+      "confidence": 0.702,
+      "overlaps_previous": false
+    },
+    {
+      "index": 25,
+      "speaker": "agent",
+      "start": 171.12,
+      "end": 176.12,
+      "timestamp": "02:51.120",
+      "text": "and your date of birth as April 25, 1957. Is that correct?",
+      "confidence": 0.71,
+      "overlaps_previous": false
+    },
+    {
+      "index": 26,
+      "speaker": "patient",
+      "start": 182.2,
+      "end": 187.36,
+      "timestamp": "03:02.200",
+      "text": "And just to say again, my fingers are still numb and tingly, so I'm planning to get checked",
+      "confidence": 0.702,
+      "overlaps_previous": false
+    },
+    {
+      "index": 27,
+      "speaker": "agent",
+      "start": 184.12,
+      "end": 189.12,
+      "timestamp": "03:04.120",
+      "text": "I'm unable to find your record in our system right now. I'll connect you to our patient support team",
+      "confidence": 0.826,
+      "overlaps_previous": false
+    },
+    {
+      "index": 28,
+      "speaker": "patient",
+      "start": 187.36,
+      "end": 188.76,
+      "timestamp": "03:07.360",
+      "text": "today.",
+      "confidence": 0.373,
+      "overlaps_previous": false
+    },
+    {
+      "index": 29,
+      "speaker": "agent",
+      "start": 189.12,
+      "end": 195.12,
+      "timestamp": "03:09.120",
+      "text": "so they can help you schedule a follow-up appointment. Please stay on the line. Transferring you now.",
+      "confidence": 0.826,
+      "overlaps_previous": false
+    },
+    {
+      "index": 30,
+      "speaker": "patient",
+      "start": 194.36,
+      "end": 196.36,
+      "timestamp": "03:14.360",
+      "text": "Okay, goodbye.",
+      "confidence": 0.373,
+      "overlaps_previous": false
+    },
+    {
+      "index": 31,
+      "speaker": "agent",
+      "start": 195.12,
+      "end": 196.12,
+      "timestamp": "03:15.120",
+      "text": "Thank you.",
+      "confidence": 0.826,
+      "overlaps_previous": false
+    },
+    {
+      "index": 32,
+      "speaker": "agent",
+      "start": 197.12,
+      "end": 201.12,
+      "timestamp": "03:17.120",
+      "text": "Hello. You've reached the Pretty Good AI Test Line. Goodbye.",
+      "confidence": 0.826,
+      "overlaps_previous": false
+    }
+  ]
+}

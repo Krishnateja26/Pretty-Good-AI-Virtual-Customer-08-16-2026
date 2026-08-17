@@ -1,0 +1,288 @@
+{
+  "timestamps_available": true,
+  "models_used": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "turn_count": 20,
+  "overlap_count": 0,
+  "clamped_segments": 7,
+  "overlap_source": "confirmed_by_audio_stream",
+  "observed_interruptions": 0,
+  "suppressed_overlap_count": 7,
+  "suppressed_overlaps": [
+    {
+      "at": "00:03.800",
+      "start": 3.8,
+      "overlap_seconds": 4.8,
+      "overlap_fraction": 0.558,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Hi, I'd like to come in on Monday the 23rd if that works.",
+      "interrupting_text": "Para espanol, oprima el dos. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?"
+    },
+    {
+      "at": "00:26.520",
+      "start": 26.52,
+      "overlap_seconds": 1.8,
+      "overlap_fraction": 0.243,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Is this a follow-up for my right wrist after the splint?",
+      "interrupting_text": "I see you're calling from the number we have on file. Am I speaking with Daniel?"
+    },
+    {
+      "at": "00:39.320",
+      "start": 39.32,
+      "overlap_seconds": 5.32,
+      "overlap_fraction": 0.436,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Yeah, this is Daniel. If you need to confirm anything, I can give my name and date of birth.",
+      "interrupting_text": "Thanks, Daniel. Could you please provide your date of birth?"
+    },
+    {
+      "at": "01:30.240",
+      "start": 90.24,
+      "overlap_seconds": 1.48,
+      "overlap_fraction": 0.137,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Oh, I thought I said Monday the 23rd. I must have read that wrong. If Monday is the 24th, that's fine. I don't really have a strong preference.",
+      "interrupting_text": "The earliest slot available is with Dr. Dudley-Hauser"
+    },
+    {
+      "at": "01:31.720",
+      "start": 91.72,
+      "overlap_seconds": 2.0,
+      "overlap_fraction": 0.575,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "The earliest slot available is with Dr. Dudley-Hauser",
+      "interrupting_text": "Whoever can see me sooner works."
+    },
+    {
+      "at": "01:33.720",
+      "start": 93.72,
+      "overlap_seconds": 2.4,
+      "overlap_fraction": 0.545,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Whoever can see me sooner works.",
+      "interrupting_text": "at 10 AM on Monday, August 24. Would you like to book that time?"
+    },
+    {
+      "at": "01:54.400",
+      "start": 114.4,
+      "overlap_seconds": 4.68,
+      "overlap_fraction": 0.342,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Okay, let me confirm that timing with you. Yes, Monday, August 24th at 10 a.m. with Dr. Doogie Houser works for me. Thanks. Bye.",
+      "interrupting_text": "Your appointment is at 10 AM on Monday, August 24."
+    }
+  ],
+  "overlap_events": [],
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.0,
+      "end": 3.8,
+      "timestamp": "00:00.000",
+      "text": "This call may be recorded for quality and training purposes.",
+      "confidence": 0.749,
+      "overlaps_previous": false
+    },
+    {
+      "index": 1,
+      "speaker": "patient",
+      "start": 0.0,
+      "end": 8.6,
+      "timestamp": "00:00.000",
+      "text": "Hi, I'd like to come in on Monday the 23rd if that works.",
+      "confidence": 0.7,
+      "overlaps_previous": false
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 3.8,
+      "end": 12.42,
+      "timestamp": "00:03.800",
+      "text": "Para espanol, oprima el dos. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?",
+      "confidence": 0.749,
+      "overlaps_previous": false
+    },
+    {
+      "index": 3,
+      "speaker": "patient",
+      "start": 20.92,
+      "end": 28.32,
+      "timestamp": "00:20.920",
+      "text": "Is this a follow-up for my right wrist after the splint?",
+      "confidence": 0.702,
+      "overlaps_previous": false
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 26.52,
+      "end": 30.32,
+      "timestamp": "00:26.520",
+      "text": "I see you're calling from the number we have on file. Am I speaking with Daniel?",
+      "confidence": 0.743,
+      "overlaps_previous": false
+    },
+    {
+      "index": 5,
+      "speaker": "patient",
+      "start": 32.44,
+      "end": 44.64,
+      "timestamp": "00:32.440",
+      "text": "Yeah, this is Daniel. If you need to confirm anything, I can give my name and date of birth.",
+      "confidence": 0.702,
+      "overlaps_previous": false
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 39.32,
+      "end": 42.36,
+      "timestamp": "00:39.320",
+      "text": "Thanks, Daniel. Could you please provide your date of birth?",
+      "confidence": 0.743,
+      "overlaps_previous": false
+    },
+    {
+      "index": 7,
+      "speaker": "patient",
+      "start": 45.24,
+      "end": 47.84,
+      "timestamp": "00:45.240",
+      "text": "June 9th, 1981.",
+      "confidence": 0.472,
+      "overlaps_previous": false
+    },
+    {
+      "index": 8,
+      "speaker": "agent",
+      "start": 50.88,
+      "end": 56.92,
+      "timestamp": "00:50.880",
+      "text": "Just to confirm, you'd like to book a follow-up visit for your right wrist after having a split. Is that correct?",
+      "confidence": 0.743,
+      "overlaps_previous": false
+    },
+    {
+      "index": 9,
+      "speaker": "agent",
+      "start": 59.46,
+      "end": 59.96,
+      "timestamp": "00:59.460",
+      "text": "Yes.",
+      "confidence": 0.662,
+      "overlaps_previous": false
+    },
+    {
+      "index": 10,
+      "speaker": "patient",
+      "start": 59.56,
+      "end": 68.16,
+      "timestamp": "00:59.560",
+      "text": "Yes, that's right. It's a follow-up for my right wrist after the splint.",
+      "confidence": 0.749,
+      "overlaps_previous": false
+    },
+    {
+      "index": 11,
+      "speaker": "agent",
+      "start": 69.24,
+      "end": 77.36,
+      "timestamp": "01:09.240",
+      "text": "We have openings on Monday, August 24, for your follow-up. Do you have a preference between seeing Dr. Dudley-Hauser or Dr. Kelly Noble?",
+      "confidence": 0.662,
+      "overlaps_previous": false
+    },
+    {
+      "index": 12,
+      "speaker": "patient",
+      "start": 80.92,
+      "end": 91.72,
+      "timestamp": "01:20.920",
+      "text": "Oh, I thought I said Monday the 23rd. I must have read that wrong. If Monday is the 24th, that's fine. I don't really have a strong preference.",
+      "confidence": 0.749,
+      "overlaps_previous": false
+    },
+    {
+      "index": 13,
+      "speaker": "agent",
+      "start": 90.24,
+      "end": 93.72,
+      "timestamp": "01:30.240",
+      "text": "The earliest slot available is with Dr. Dudley-Hauser",
+      "confidence": 0.551,
+      "overlaps_previous": false
+    },
+    {
+      "index": 14,
+      "speaker": "patient",
+      "start": 91.72,
+      "end": 96.12,
+      "timestamp": "01:31.720",
+      "text": "Whoever can see me sooner works.",
+      "confidence": 0.801,
+      "overlaps_previous": false
+    },
+    {
+      "index": 15,
+      "speaker": "agent",
+      "start": 93.72,
+      "end": 97.84,
+      "timestamp": "01:33.720",
+      "text": "at 10 AM on Monday, August 24. Would you like to book that time?",
+      "confidence": 0.551,
+      "overlaps_previous": false
+    },
+    {
+      "index": 16,
+      "speaker": "patient",
+      "start": 105.4,
+      "end": 119.08,
+      "timestamp": "01:45.400",
+      "text": "Okay, let me confirm that timing with you. Yes, Monday, August 24th at 10 a.m. with Dr. Doogie Houser works for me. Thanks. Bye.",
+      "confidence": 0.682,
+      "overlaps_previous": false
+    },
+    {
+      "index": 17,
+      "speaker": "agent",
+      "start": 114.4,
+      "end": 117.76,
+      "timestamp": "01:54.400",
+      "text": "Your appointment is at 10 AM on Monday, August 24.",
+      "confidence": 0.551,
+      "overlaps_previous": false
+    },
+    {
+      "index": 18,
+      "speaker": "agent",
+      "start": 118.76,
+      "end": 133.84,
+      "timestamp": "01:58.760",
+      "text": "Your appointment is set for Monday, August 24, at 10 AM with Dr. Dudley-Hauser at Pivot Point Orthopedics. Please bring your photo ID, insurance card, a list of medications, and any imaging disks if you have them. Have a great day.",
+      "confidence": 0.797,
+      "overlaps_previous": false
+    },
+    {
+      "index": 19,
+      "speaker": "patient",
+      "start": 134.68,
+      "end": 136.68,
+      "timestamp": "02:14.680",
+      "text": "Thanks. Good-bye.",
+      "confidence": 0.433,
+      "overlaps_previous": false
+    }
+  ]
+}

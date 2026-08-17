@@ -10,7 +10,201 @@
   "realtime_voice": "marin",
   "turn_detection_mode": "semantic_vad",
   "started_at": "2026-08-17T05:32:25.209179+00:00",
-  "call_completed": false,
+  "call_completed": true,
   "twilio_call_sid": "CA9ea7d64187b41b3fad4cf64480f45345",
-  "updated_at": "2026-08-17T05:32:26.637993+00:00"
+  "updated_at": "2026-08-17T05:37:22.099631+00:00",
+  "ended_at": "2026-08-17T05:36:11.169229+00:00",
+  "ended_reason": "max_duration_reached",
+  "end_call_reason": null,
+  "patient_reported_success": null,
+  "metrics": {
+    "duration_seconds": 0.0,
+    "agent_turns": 13,
+    "patient_turns": 8,
+    "total_turns": 21,
+    "interruptions_by_agent": 0,
+    "interruptions_by_patient": 0,
+    "agent_speech_seconds": 105.7,
+    "patient_speech_seconds": 69.4,
+    "patient_response_latency_ms_mean": 800.2,
+    "patient_response_latency_ms_p90": 1060.5,
+    "agent_response_latency_ms_mean": 2504.2,
+    "agent_response_latency_ms_p90": 3501.7,
+    "longest_silence_seconds": 27.7,
+    "realtime_error_count": 0
+  },
+  "realtime_transcript": [
+    {
+      "speaker": "agent",
+      "text": "This call may be recorded for quality and training purposes. Para español, oprima el dos. Thanks for calling Pivot Point Orthopedics.",
+      "item_id": "item_EDkFaAE4WlU2GM6f8wLF9"
+    },
+    {
+      "speaker": "agent",
+      "text": "Part of Pretty Good AI. How may I help you today?",
+      "item_id": "item_EDkFbS5JeOxeKFGcw3NA6"
+    },
+    {
+      "speaker": "patient",
+      "text": "Hi, I had a fall yesterday evening, just down two steps, and my left wrist and forearm are really painful. Since this morning my fingers have been numb and tingly, and I’m worried. Should I be worried about the numbness? And do I need to go somewhere today rather than wait?",
+      "item_id": "item_EDkFgQdh2sGqEEgiw7uWM"
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm not a medical provider, so I can't give medical advice. Numbness and tingling after a fall could be a sign of something serious, especially with pain in your wrist and forearm. It's important to get checked by a healthcare professional as soon as possible. If your symptoms are severe, worsening, or you have trouble moving your fingers, you should consider going to an urgent care or emergency room today. Would you like help scheduling an appointment with our clinic as well?",
+      "item_id": "item_EDkG2tZDO0BXLu7o9Sw6w"
+    },
+    {
+      "speaker": "patient",
+      "text": "Okay, I can do that. The numbness is really worrying me, so I’ll go to urgent care or the ER today to get checked. If you can also help set up a clinic appointment, that would be helpful too, in case I need follow-up.",
+      "item_id": "item_EDkGUCSO5S7iLBiWkYsX0"
+    },
+    {
+      "speaker": "agent",
+      "text": "I see you're calling from the number we have on file. Am I speaking with Daniel?",
+      "item_id": "item_EDkGnLI2cxhg1mkVoy2h1"
+    },
+    {
+      "speaker": "patient",
+      "text": "No, it’s Rosa Martinez. I’m not Daniel. And I’m calling because of the wrist pain and the numbness in my fingers.",
+      "item_id": "item_EDkGsPndOcFjook0B1mEf"
+    },
+    {
+      "speaker": "agent",
+      "text": "Please provide your full name and date of birth so I can look up your chart and help set up a follow-up appointment.",
+      "item_id": "item_EDkH4c1irS0rjx3o1coCP"
+    },
+    {
+      "speaker": "patient",
+      "text": "Rosa Martinez. My date of birth is April twenty-fifth, nineteen fifty-seven.",
+      "item_id": "item_EDkHC3pRnntqjlPCKu5dQ"
+    },
+    {
+      "speaker": "agent",
+      "text": "Just to confirm, I have your name as Rosa Martinez and your date of birth as April 25, 1957.",
+      "item_id": "item_EDkHMLFfQFmFi1cJhDG7k"
+    },
+    {
+      "speaker": "agent",
+      "text": "Is that correct?",
+      "item_id": "item_EDkHUhhgOXjPJeTmG7qwn"
+    },
+    {
+      "speaker": "patient",
+      "text": "Yes, that’s correct. That’s me.",
+      "item_id": "item_EDkHXMlUSu1q3rdfWZXZ5"
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you for confirming. One moment while I look up your chart to help with scheduling a follow-up appointment. Would you like me to look up your record using the phone number you have on file with us? If so, please tell me the number you used with our clinic. If you're not sure, just let me know and I'll confirm your name and date of birth again.",
+      "item_id": "item_EDkHdjYQ7aARi5FxT2hC2"
+    },
+    {
+      "speaker": "patient",
+      "text": "Yeah, I think the number I used is 805 555 0102.",
+      "item_id": "item_EDkHvUZTLGgknnm6cEJLM"
+    },
+    {
+      "speaker": "agent",
+      "text": "I have your phone number as 805-555-0102 and your date of birth as April 25th, 1957.",
+      "item_id": "item_EDkI7vaelLs7dRjWpKqtG"
+    },
+    {
+      "speaker": "agent",
+      "text": "Is that correct?",
+      "item_id": "item_EDkIHPhUnucpFftLUwzER"
+    },
+    {
+      "speaker": "patient",
+      "text": "Yes, that’s correct. And just to say again, my fingers are still numb and tingly, so I’m planning to get checked today.",
+      "item_id": "item_EDkIK5BsKM2pDead3vQZB"
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm unable to find your record in our system right now. I'll connect you to our patient support team so they can help you schedule a follow-up appointment. Please stay on the line. Transferring you now. Thank you.",
+      "item_id": "item_EDkIUkuner8wyrtxIeJFM"
+    },
+    {
+      "speaker": "agent",
+      "text": "Hello.",
+      "item_id": "item_EDkIhIWRI8uDFKaL6L49U"
+    },
+    {
+      "speaker": "agent",
+      "text": "You've reached the Pretty Good AI test line. Goodbye.",
+      "item_id": "item_EDkIi2QvqdP2NcW7tETcv"
+    },
+    {
+      "speaker": "patient",
+      "text": "Okay, goodbye.",
+      "item_id": "item_EDkIlw2evm1DO9U3yT7Vk"
+    }
+  ],
+  "status_callbacks": [
+    {
+      "call_sid": "CA9ea7d64187b41b3fad4cf64480f45345",
+      "status": "initiated",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CA9ea7d64187b41b3fad4cf64480f45345",
+      "status": "ringing",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CA9ea7d64187b41b3fad4cf64480f45345",
+      "status": "in-progress",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CA9ea7d64187b41b3fad4cf64480f45345",
+      "status": "completed",
+      "duration": "209",
+      "answered_by": null,
+      "sip_code": "200"
+    }
+  ],
+  "twilio_call_status": {
+    "status": "completed",
+    "duration": 209,
+    "start_time": "2026-08-17T05:32:29+00:00",
+    "end_time": "2026-08-17T05:35:58+00:00",
+    "price": null,
+    "price_unit": "USD",
+    "answered_by": null
+  },
+  "recording_sid": "RE96c49e7f1f2bef33bd2b129ad7968e65",
+  "recording_channels": 2,
+  "recording_duration_seconds": 208,
+  "audio_duration_seconds": 207.72,
+  "channel_stats": {
+    "agent": {
+      "rms": 2048.5,
+      "peak": 32767.0,
+      "silence_ratio": 0.139,
+      "duration_seconds": 207.72
+    },
+    "patient": {
+      "rms": 1404.8,
+      "peak": 19530.0,
+      "silence_ratio": 0.677,
+      "duration_seconds": 207.72
+    }
+  },
+  "recording_warnings": [],
+  "transcribed_at": "2026-08-17T05:36:35.567969+00:00",
+  "transcription_models": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "transcript_turn_count": 33,
+  "evaluated_at": "2026-08-17T05:37:22.096844+00:00",
+  "finding_count": 6,
+  "task_success": "partial"
 }

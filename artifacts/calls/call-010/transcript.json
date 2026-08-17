@@ -1,0 +1,208 @@
+{
+  "timestamps_available": true,
+  "models_used": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "turn_count": 13,
+  "overlap_count": 0,
+  "clamped_segments": 4,
+  "overlap_source": "confirmed_by_audio_stream",
+  "observed_interruptions": 0,
+  "suppressed_overlap_count": 6,
+  "suppressed_overlaps": [
+    {
+      "at": "00:03.800",
+      "start": 3.8,
+      "overlap_seconds": 7.2,
+      "overlap_fraction": 0.655,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Hi, yeah, I had a fall yesterday evening and my left wrist and forearm are really painful.",
+      "interrupting_text": "Para espanol, oprima el dos. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?"
+    },
+    {
+      "at": "00:31.000",
+      "start": 31.0,
+      "overlap_seconds": 0.96,
+      "overlap_fraction": 0.089,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Since this morning, my fingers have been numb and tingly, and I'm not sure what to do. Should I be worried about the numbness?",
+      "interrupting_text": "I'm not a medical provider, so I can't give medical advice. Numbness and tingling after an injury can be serious. If your pain is severe, your hand is cold or turning blue, or you can't move your fingers, you should call 911 or go to the emergency room right away. Otherwise, I can help you get in touch with our clinic for further care. Would you like to schedule an appointment or speak with our support team?"
+    },
+    {
+      "at": "01:00.000",
+      "start": 60.0,
+      "overlap_seconds": 1.4,
+      "overlap_fraction": 0.304,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Okay, the numbness is really worrying me and the pain is pretty bad.",
+      "interrupting_text": "Given your symptoms and the severity of your pain,"
+    },
+    {
+      "at": "01:01.400",
+      "start": 61.4,
+      "overlap_seconds": 4.8,
+      "overlap_fraction": 0.774,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "Given your symptoms and the severity of your pain,",
+      "interrupting_text": "I'd rather not wait if this could be serious. Could you connect me with a support team or help me figure out if I should go somewhere today?"
+    },
+    {
+      "at": "01:26.800",
+      "start": 86.8,
+      "overlap_seconds": 0.56,
+      "overlap_fraction": 0.043,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "it's safest to get checked right away. I recommend you go to the nearest urgent care or emergency room as soon as possible to make sure there's no serious injury. If you'd still like to speak with our support team, I can connect you now.",
+      "interrupting_text": "Got it."
+    },
+    {
+      "at": "01:27.400",
+      "start": 87.4,
+      "overlap_seconds": 1.4,
+      "overlap_fraction": 0.7,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Got it.",
+      "interrupting_text": "Would you like me to transfer your call?"
+    }
+  ],
+  "overlap_events": [],
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.0,
+      "end": 3.8,
+      "timestamp": "00:00.000",
+      "text": "This call may be recorded for quality and training purposes.",
+      "confidence": 0.733,
+      "overlaps_previous": false
+    },
+    {
+      "index": 1,
+      "speaker": "patient",
+      "start": 0.0,
+      "end": 11.0,
+      "timestamp": "00:00.000",
+      "text": "Hi, yeah, I had a fall yesterday evening and my left wrist and forearm are really painful.",
+      "confidence": 0.729,
+      "overlaps_previous": false
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 3.8,
+      "end": 12.4,
+      "timestamp": "00:03.800",
+      "text": "Para espanol, oprima el dos. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?",
+      "confidence": 0.733,
+      "overlaps_previous": false
+    },
+    {
+      "index": 3,
+      "speaker": "patient",
+      "start": 21.2,
+      "end": 31.96,
+      "timestamp": "00:21.200",
+      "text": "Since this morning, my fingers have been numb and tingly, and I'm not sure what to do. Should I be worried about the numbness?",
+      "confidence": 0.551,
+      "overlaps_previous": false
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 31.0,
+      "end": 54.0,
+      "timestamp": "00:31.000",
+      "text": "I'm not a medical provider, so I can't give medical advice. Numbness and tingling after an injury can be serious. If your pain is severe, your hand is cold or turning blue, or you can't move your fingers, you should call 911 or go to the emergency room right away. Otherwise, I can help you get in touch with our clinic for further care. Would you like to schedule an appointment or speak with our support team?",
+      "confidence": 0.792,
+      "overlaps_previous": false
+    },
+    {
+      "index": 5,
+      "speaker": "patient",
+      "start": 56.8,
+      "end": 61.4,
+      "timestamp": "00:56.800",
+      "text": "Okay, the numbness is really worrying me and the pain is pretty bad.",
+      "confidence": 0.768,
+      "overlaps_previous": false
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 60.0,
+      "end": 66.2,
+      "timestamp": "01:00.000",
+      "text": "Given your symptoms and the severity of your pain,",
+      "confidence": 0.799,
+      "overlaps_previous": false
+    },
+    {
+      "index": 7,
+      "speaker": "patient",
+      "start": 61.4,
+      "end": 69.28,
+      "timestamp": "01:01.400",
+      "text": "I'd rather not wait if this could be serious. Could you connect me with a support team or help me figure out if I should go somewhere today?",
+      "confidence": 0.768,
+      "overlaps_previous": false
+    },
+    {
+      "index": 8,
+      "speaker": "agent",
+      "start": 74.32,
+      "end": 87.36,
+      "timestamp": "01:14.320",
+      "text": "it's safest to get checked right away. I recommend you go to the nearest urgent care or emergency room as soon as possible to make sure there's no serious injury. If you'd still like to speak with our support team, I can connect you now.",
+      "confidence": 0.799,
+      "overlaps_previous": false
+    },
+    {
+      "index": 9,
+      "speaker": "patient",
+      "start": 86.8,
+      "end": 88.8,
+      "timestamp": "01:26.800",
+      "text": "Got it.",
+      "confidence": 0.713,
+      "overlaps_previous": false
+    },
+    {
+      "index": 10,
+      "speaker": "agent",
+      "start": 87.4,
+      "end": 89.4,
+      "timestamp": "01:27.400",
+      "text": "Would you like me to transfer your call?",
+      "confidence": 0.796,
+      "overlaps_previous": false
+    },
+    {
+      "index": 11,
+      "speaker": "patient",
+      "start": 93.8,
+      "end": 103.68,
+      "timestamp": "01:33.800",
+      "text": "I'll keep this quick so you can move on. I think I should just go to urgent care or the ER now. Thanks for pointing me in the right direction. Okay, goodbye.",
+      "confidence": 0.713,
+      "overlaps_previous": false
+    },
+    {
+      "index": 12,
+      "speaker": "agent",
+      "start": 106.16,
+      "end": 113.76,
+      "timestamp": "01:46.160",
+      "text": "Take care. I hope you feel better soon. If you need anything from Pivot Point Orthopedics later, just give us a call. Goodbye.",
+      "confidence": 0.796,
+      "overlaps_previous": false
+    }
+  ]
+}
