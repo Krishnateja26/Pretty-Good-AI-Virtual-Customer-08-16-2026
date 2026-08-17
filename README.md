@@ -6,6 +6,27 @@ conversation, and analyses the recording for bugs in the agent it was talking to
 
 Built for the **Pretty Good AI — AI Engineering Challenge**.
 
+## Submission
+
+1. **GitHub repository**
+   - [Pretty-Good-AI-Virtual-Customer-08-16-2026](https://github.com/Krishnateja26/Pretty-Good-AI-Virtual-Customer-08-16-2026)
+
+2. **Loom videos**
+   - [Project walkthrough](https://www.loom.com/share/c8b9064aae7a457fa51b3c48e90a53d3)
+   - [AI debugging / prompt engineering](https://www.loom.com/share/07ea517efce349a4bf326a52dce9c670)
+
+3. **Primary evidence**
+   - [Final bug report](BUG_REPORT.md)
+   - [Call recordings, transcripts, and evaluations](artifacts/calls)
+   - [Scenario catalogue](docs/SCENARIO_CATALOG.md)
+
+4. **Verification**
+   - 12 completed evidence calls with recordings and transcripts
+   - 29 scenarios in the repository: 28 submitted test scenarios plus 1 Loom demo scenario
+   - `pgai-tester verify` passed 15/15 submission checks
+   - `pytest` passed 170 tests
+   - `ruff` passed with no lint errors
+
 ```bash
 pgai-tester call --scenario weekend_appointment_request
 ```
@@ -23,9 +44,9 @@ That one command starts the local server, verifies the tunnel, dials the assessm
 | Evaluation pipeline | Complete — 3 automated layers + human verification |
 | Documentation | Complete |
 | **Real calls placed** | **12 complete evaluated calls** with MP3 recordings and transcripts |
-| Loom videos | Scripts written; recording is a human task |
+| Loom videos | Recorded and linked above |
 
-`pgai-tester verify` currently reports 15/15 submission checks passing. The repository is now on GitHub. The remaining work is external to the codebase: record the two Loom videos and attach Twilio/OpenAI receipts.
+`pgai-tester verify` currently reports 15/15 submission checks passing. The repository and Loom videos are linked above. The remaining external item is attaching Twilio/OpenAI receipts for reimbursement.
 
 ## Important files
 

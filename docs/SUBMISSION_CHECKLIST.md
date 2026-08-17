@@ -65,22 +65,26 @@ Both **public**, both **max 3 minutes**, both with **webcam on** and your own vo
 
 **Video 1 — walkthrough** · script: [LOOM_WALKTHROUGH_SCRIPT.md](LOOM_WALKTHROUGH_SCRIPT.md)
 
-- [ ] Recorded, webcam visible
-- [ ] Plays real call audio (verify system audio was captured — check the export)
-- [ ] Explains *why* the architecture was chosen, including alternatives rejected
-- [ ] Shows a real bug with its evidence
-- [ ] Under 3:00
-- [ ] Link set to public — open it in a private window to confirm
+Public link: https://www.loom.com/share/c8b9064aae7a457fa51b3c48e90a53d3
+
+- [x] Recorded, webcam visible
+- [x] Plays real call audio (verify system audio was captured — check the export)
+- [x] Explains *why* the architecture was chosen, including alternatives rejected
+- [x] Shows a real bug with its evidence
+- [x] Under 3:00
+- [x] Link set to public — open it in a private window to confirm
 
 **Video 2 — AI debugging** · plan: [AI_DEBUGGING_VIDEO_GUIDE.md](AI_DEBUGGING_VIDEO_GUIDE.md)
 
-- [ ] Recorded, webcam visible
-- [ ] Uses a genuine bug, not a staged one
-- [ ] Shows the actual prompts, typed
-- [ ] Shows at least one prompt that needed a follow-up
-- [ ] Shows verification, not just the fix
-- [ ] Under 3:00
-- [ ] Link set to public
+Public link: https://www.loom.com/share/07ea517efce349a4bf326a52dce9c670
+
+- [x] Recorded, webcam visible
+- [x] Uses a genuine bug, not a staged one
+- [x] Shows the actual prompts, typed
+- [x] Shows at least one prompt that needed a follow-up
+- [x] Shows verification, not just the fix
+- [x] Under 3:00
+- [x] Link set to public
 
 ## 5 · Secret sweep
 
@@ -109,9 +113,9 @@ git ls-files | xargs grep -lE "sk-[A-Za-z0-9]{20,}|AC[a-f0-9]{32}"
 
 ## 7 · Submission form
 
-- [ ] Public GitHub repository link
-- [ ] Loom video 1 link (public)
-- [ ] Loom video 2 link (public)
+- [x] Public GitHub repository link
+- [x] Loom video 1 link (public)
+- [x] Loom video 2 link (public)
 - [x] **The one phone number used, in E.164** — the brief says in capitals that they cannot
       grade the submission if this is wrong. Copy it from `.env`, do not type it from memory,
       and cross-check it against `from_number` in the call metadata:
@@ -135,7 +139,7 @@ Fill in when submitting, so the repository documents its own submission.
 | Caller number used (E.164) | `+14109633015` |
 | Number of calls submitted | `12` |
 | Total spend | _(fill in from COSTS.md)_ |
-| GitHub repository | _(fill in)_ |
-| Loom — walkthrough | _(fill in)_ |
-| Loom — AI debugging | _(fill in)_ |
+| GitHub repository | `https://github.com/Krishnateja26/Pretty-Good-AI-Virtual-Customer-08-16-2026` |
+| Loom — walkthrough | `https://www.loom.com/share/c8b9064aae7a457fa51b3c48e90a53d3` |
+| Loom — AI debugging | `https://www.loom.com/share/07ea517efce349a4bf326a52dce9c670` |
 | Submitted on | _(fill in)_ |
