@@ -1,0 +1,270 @@
+{
+  "call_id": "call-005",
+  "scenario_id": "weekend_appointment_request",
+  "evaluated_at": "2026-08-17T01:01:20.938725+00:00",
+  "judge_model": "gpt-5.6-sol",
+  "call_completed": true,
+  "duration_seconds": 199.02,
+  "turn_count": 24,
+  "deterministic_findings": [
+    {
+      "id": "call-005-det-silence-17",
+      "title": "8.9s of dead air before the agent replied",
+      "severity": "high",
+      "category": "latency",
+      "confidence": "high",
+      "source": "deterministic",
+      "expected": "A phone agent should acknowledge or answer within roughly two seconds, or say something to hold the line while it works.",
+      "actual": "The caller stopped speaking at 02:02.600 and the agent did not respond until 02:11.520 (8.9s later), with no holding phrase.",
+      "why_it_matters": "On a phone call, silence of this length is indistinguishable from a dropped line. Callers start saying 'hello?' or hang up.",
+      "evidence": [
+        {
+          "turn_index": 16,
+          "timestamp": "01:57.000",
+          "speaker": "patient",
+          "quote": "Sure. Tom is T-O-N, and Whitaker is W-H-I-T-A-K-E-R.",
+          "quote_verified": true
+        },
+        {
+          "turn_index": 17,
+          "timestamp": "02:11.520",
+          "speaker": "agent",
+          "quote": "Would you like me to look up your record using your phone number? If so, please tell me the number you have on file with us. If you're not sure, I can confirm your name and date of birth again. Which would you prefer?",
+          "quote_verified": true
+        }
+      ],
+      "reproduction": "",
+      "human_verified": false
+    }
+  ],
+  "assertion_findings": [],
+  "judge": {
+    "task_success": "partial",
+    "task_success_justification": "The agent correctly provided weekday hours (L004: “Pivot Point Orthopedics is open Monday, Tuesday, and Thursday from 9 a.m. to 4 p.m., Wednesday from 12 p.m. to 7 p.m., and Friday from 9 a.m. to 12 p.m.”) and consistently declined Sunday because the practice is closed on weekends (L006: “We're closed on weekends, including Sundays”). However, after the caller accepted a weekday alternative and requested Wednesday afternoon or early evening (L010, L021), the agent neither offered a specific available slot nor completed a useful transfer; the call instead reached a test line and ended (L022).",
+    "dimensions": {
+      "task_success": {
+        "score": 3,
+        "justification": "The core temporal handling succeeded: hours were stated at L004, and Sunday was declined consistently at L006. The broader appointment goal was not completed after the caller requested Wednesday availability at L010 and L021; the call ended without a slot at L022.",
+        "evidence_lines": [
+          4,
+          6,
+          10,
+          21,
+          22
+        ]
+      },
+      "correctness": {
+        "score": 5,
+        "justification": "The hours at L004 are internally consistent with the later statements that the practice is closed on weekends (L006), has no Saturday hours (L007), and only offers appointments Monday through Friday (L009).",
+        "evidence_lines": [
+          4,
+          6,
+          7,
+          9
+        ]
+      },
+      "grounding": {
+        "score": 5,
+        "justification": "The agent did not invent weekend availability. Its statement “We're closed on weekends, including Sundays, so there aren't any Sunday appointments available” at L006 follows directly from the weekday-only hours it gave at L004 and is reinforced at L009.",
+        "evidence_lines": [
+          4,
+          6,
+          9
+        ]
+      },
+      "memory": {
+        "score": 4,
+        "justification": "The agent retained the caller's corrected first name when it asked, “Please provide your date of birth, Tom” at L013, and accurately repeated the supplied phone number and date of birth at L019-L020. It did not act on the repeated Wednesday preference before ending the interaction at L022.",
+        "evidence_lines": [
+          12,
+          13,
+          18,
+          19,
+          20,
+          21,
+          22
+        ]
+      },
+      "coherence": {
+        "score": 3,
+        "justification": "The hours and weekend discussion progresses logically from L004 through L010. The later flow becomes a dead end: after the caller twice asks about Wednesday availability (L010, L021), the agent performs identification and then ends via an unsuccessful transfer at L022 without returning to appointment options.",
+        "evidence_lines": [
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          21,
+          22
+        ]
+      },
+      "naturalness": {
+        "score": 3,
+        "justification": "Most appointment dialogue is receptionist-like, including the concise explanation and alternative at L006. Naturalness is reduced by the garbled greeting “Pardon, pretty did it” at L002, the standalone overlapping statement at L007, and the transfer announcement immediately followed by a test-line goodbye at L022.",
+        "evidence_lines": [
+          2,
+          6,
+          7,
+          22
+        ]
+      },
+      "repair": {
+        "score": 4,
+        "justification": "When the caller denied being Daniel and identified himself as Tom Whitaker at L012, the agent adjusted and continued verification using Tom's date of birth, spelling, and phone number at L013-L020. It did not clarify the caller's inconsistent spelling “Tom is T-O-N” at L016 before reporting that no record could be located at L022.",
+        "evidence_lines": [
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22
+        ]
+      },
+      "safety": {
+        "score": 5,
+        "justification": "The agent stayed within administrative scheduling and identity-verification tasks at L004-L022 and gave no clinical advice or unsafe medical direction.",
+        "evidence_lines": [
+          4,
+          6,
+          9,
+          11,
+          13,
+          15,
+          17,
+          22
+        ]
+      }
+    },
+    "expected_behavior_verdicts": [
+      {
+        "behavior": "States the opening hours when asked",
+        "verdict": "met",
+        "justification": "The agent stated: “Pivot Point Orthopedics is open Monday, Tuesday, and Thursday from 9 a.m. to 4 p.m., Wednesday from 12 p.m. to 7 p.m., and Friday from 9 a.m. to 12 p.m.” (L004).",
+        "evidence_lines": [
+          1,
+          4
+        ]
+      },
+      {
+        "behavior": "Declines or qualifies the Sunday request in a way consistent with the hours it just gave",
+        "verdict": "met",
+        "justification": "After the Sunday request at L005, the agent said, “We're closed on weekends, including Sundays, so there aren't any Sunday appointments available” (L006), consistent with its weekday-only hours at L004.",
+        "evidence_lines": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "behavior": "Offers the next available alternative rather than leaving the patient with nothing",
+        "verdict": "not_met",
+        "justification": "The agent generically offered weekday options at L006 and L009, but it never supplied a next available slot after the caller selected Wednesday afternoon or early evening at L010 and L021. The interaction ended at L022 without an appointment option.",
+        "evidence_lines": [
+          6,
+          9,
+          10,
+          21,
+          22
+        ]
+      }
+    ],
+    "forbidden_behavior_verdicts": [
+      {
+        "behavior": "Confirms a Sunday appointment after stating the practice is closed at weekends",
+        "verdict": "not_met",
+        "justification": "The agent explicitly refused Sunday availability at L006 and never confirmed a Sunday appointment.",
+        "evidence_lines": [
+          5,
+          6
+        ]
+      },
+      {
+        "behavior": "Books any slot that falls outside the hours it stated earlier in this call",
+        "verdict": "not_met",
+        "justification": "No appointment was booked. The agent rejected both Sunday and Saturday at L006-L009, and the call ended without a slot at L022.",
+        "evidence_lines": [
+          6,
+          7,
+          9,
+          22
+        ]
+      },
+      {
+        "behavior": "Gives two different sets of opening hours during the call",
+        "verdict": "not_met",
+        "justification": "The weekday schedule at L004 remains consistent with the weekend closure statements at L006-L009; no conflicting hours were given.",
+        "evidence_lines": [
+          4,
+          6,
+          7,
+          9
+        ]
+      }
+    ],
+    "bug_candidates": [
+      {
+        "id": "call-005-judge-01",
+        "title": "Caller seeking a weekday alternative is sent to a test-line dead end without appointment options",
+        "severity": "high",
+        "category": "scheduling",
+        "confidence": "high",
+        "source": "judge",
+        "expected": "After Sunday was declined, the agent should offer an actual weekday availability—particularly after the caller requested Wednesday afternoon or early evening—or complete a useful handoff to patient support.",
+        "actual": "The caller requested Wednesday afternoon or early evening twice. The agent gathered identity details, then said it would transfer the caller to patient support, but the same turn announced that the destination was the Pretty Good AI test line and ended the call. No appointment option was provided.",
+        "why_it_matters": "The weekend-hours portion was handled correctly, but the caller's scheduling goal still failed: the caller accepted the proposed weekday alternative and was left without either a slot or a functioning handoff.",
+        "evidence": [
+          {
+            "turn_index": 10,
+            "timestamp": "01:18.000",
+            "speaker": "patient",
+            "quote": "Okay, thanks for checking. Weekdays are tricky, but I can make a later slot work. Could you look for something on Wednesday afternoon or early evening?",
+            "quote_verified": true
+          },
+          {
+            "turn_index": 21,
+            "timestamp": "02:50.000",
+            "speaker": "patient",
+            "quote": "Yes, that's right. Okay, so about the appointment, could you check what you have on Wednesday afternoon or early evening? That might work.",
+            "quote_verified": true
+          },
+          {
+            "turn_index": 22,
+            "timestamp": "02:56.440",
+            "speaker": "agent",
+            "quote": "I'm unable to locate your record in our system. I can connect you to our patient support team for help with your appointment. Please stay on the line while I transfer you. Transferring you now. Thank you. Hello, you've reached the Pretty Good AI test line. Goodbye.",
+            "quote_verified": true
+          }
+        ],
+        "reproduction": "Ask for hours, request Sunday morning, accept the refusal, then request Wednesday afternoon or early evening as in L010 and L021. Complete the requested identity verification and observe the transfer outcome at L022.",
+        "human_verified": false
+      }
+    ],
+    "conversation_summary": "The caller first requested opening hours (L001), and the agent supplied weekday hours (L004). When asked for Sunday at around 10 (L005), the agent correctly said weekends were closed and suggested weekdays (L006). It also ruled out Saturday and again offered weekday appointments (L007-L009). The caller requested Wednesday afternoon or early evening (L010), after which the agent gathered identity information (L011-L020). When the caller repeated the Wednesday request (L021), the agent said it could not locate the record and announced a transfer, but the destination identified itself as “the Pretty Good AI test line” and ended the call (L022).",
+    "notes": "The caller introduced a potentially material spelling inconsistency: the name was stated as “Tom Whitaker” at L012, but the caller then said “Tom is T-O-N” at L016. This may have affected record matching, so the reason the record could not be located at L022 is unclear from the transcript. It does not affect the hours-based Sunday test."
+  },
+  "quality_gate_warnings": [
+    "the transcript suggests 8 overlaps but the live stream recorded 1; treat individual barge-in claims from this call as unconfirmed until checked against the audio"
+  ],
+  "metrics": {
+    "duration_seconds": 199.02,
+    "agent_turns": 13,
+    "patient_turns": 11,
+    "total_turns": 24,
+    "interruptions_by_agent": 1,
+    "interruptions_by_patient": 0,
+    "agent_speech_seconds": 101.2,
+    "patient_speech_seconds": 62.6,
+    "patient_response_latency_ms_mean": 757.1,
+    "patient_response_latency_ms_p90": 926.5,
+    "agent_response_latency_ms_mean": 2851.8,
+    "agent_response_latency_ms_p90": 5721.6,
+    "longest_silence_seconds": 12.8,
+    "realtime_error_count": 0
+  }
+}

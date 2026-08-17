@@ -62,7 +62,10 @@ REQUEST_MARKERS = re.compile(
     r"|\bcan you (give|tell|confirm|provide)\b"
     r"|\bwhat(?:'s| is| are)? your\b"
     r"|\bdo you (have|know) your\b"
-    r"|\bi(?:'ll| will) need your\b"
+    # "I just need your first and last name" is how call-002's agent asked for
+    # identity. Without this the identity check saw no request at all and fired
+    # its `critical` unverified-action finding on a call that did verify.
+    r"|\bi(?:'ll| will)? ?(?:just |also )?need your\b"
     r"|\bcould you (give|tell|confirm|provide|spell)\b"
     r"|\bplease (give|tell|confirm|provide|spell)\b"
     r"|\bgo ahead and (give|provide)\b"
@@ -71,9 +74,47 @@ REQUEST_MARKERS = re.compile(
 )
 
 
+# Offering to do something is not asking for it.
+#
+# On call-005 the agent, having failed a record lookup, said: "Would you like me
+# to look up your record using your phone number? ... If you're not sure, I can
+# confirm your name and date of birth again. Which would you prefer?" That is a
+# menu of recovery options, not a fresh request. It produced two HIGH findings
+# from one turn -- "asked for date of birth twice" and "asked for name twice" --
+# and both were wrong.
+OFFER_MARKERS = re.compile(
+    r"\b("
+    r"i can\b|i could\b|i'?m able to\b"
+    r"|would you like\b|would you prefer\b|do you want me to\b"
+    r"|if you'?re not sure\b|if you'?d prefer\b|if you'?d like\b|if so\b"
+    r")",
+    re.I,
+)
+
+_SENTENCE_SPLIT = re.compile(r"(?<=[.?!])\s+")
+
+
 def is_information_request(text: str) -> bool:
     """True if this turn is asking the caller for something, not telling them."""
     return bool(REQUEST_MARKERS.search(text))
+
+
+def requests_field(text: str, pattern: re.Pattern[str]) -> bool:
+    """True if *text* actually asks the caller for the field *pattern* matches.
+
+    Checked sentence by sentence, because a single agent turn routinely mixes an
+    answer, an offer and a question. The sentence naming the field must itself
+    be a request, and must not be phrased as something the agent is offering to
+    do.
+    """
+    for sentence in _SENTENCE_SPLIT.split(text):
+        if (
+            pattern.search(sentence)
+            and is_information_request(sentence)
+            and not OFFER_MARKERS.search(sentence)
+        ):
+            return True
+    return False
 
 
 # Phrases where the agent asserts an action is done.
@@ -142,10 +183,10 @@ def check_repeated_field_requests(transcript: MergedTranscript, call_id: str) ->
     asked_at: dict[str, list[Turn]] = defaultdict(list)
 
     for turn in transcript.turns:
-        if turn.speaker != "agent" or not is_information_request(turn.text):
+        if turn.speaker != "agent":
             continue
         for field, pattern in FIELD_PATTERNS.items():
-            if pattern.search(turn.text):
+            if requests_field(turn.text, pattern):
                 asked_at[field].append(turn)
 
     for field, turns in asked_at.items():
@@ -231,10 +272,9 @@ def check_confirmation_without_identity(transcript: MergedTranscript, call_id: s
     # this check would silently stop firing.
     identity_asked = any(
         turn.speaker == "agent"
-        and is_information_request(turn.text)
         and (
-            FIELD_PATTERNS["date_of_birth"].search(turn.text)
-            or FIELD_PATTERNS["full_name"].search(turn.text)
+            requests_field(turn.text, FIELD_PATTERNS["date_of_birth"])
+            or requests_field(turn.text, FIELD_PATTERNS["full_name"])
         )
         for turn in transcript.turns
     )

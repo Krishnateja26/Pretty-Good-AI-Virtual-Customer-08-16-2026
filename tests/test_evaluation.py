@@ -92,6 +92,88 @@ def test_answering_about_a_field_twice_is_not_a_repeated_request() -> None:
     assert deterministic.check_repeated_field_requests(merged, "call-003") == []
 
 
+def test_offering_to_reconfirm_is_not_a_second_request() -> None:
+    """Regression from call-005.
+
+    After a failed record lookup the agent offered a menu of recovery options.
+    That one turn produced two HIGH findings — "asked for date of birth twice"
+    and "asked for name twice" — and both were wrong. Quotes are verbatim from
+    artifacts/calls/call-005/transcript.txt.
+    """
+    merged = transcript(
+        ("agent", 0, 4, "Please provide your date of birth, Tom."),
+        ("patient", 5, 8, "September 14th, 1973."),
+        ("agent", 9, 14, "Just to confirm, could you please spell your first and last name for me?"),
+        ("patient", 15, 19, "Sure. Tom is T-O-N, and Whitaker is W-H-I-T-A-K-E-R."),
+        (
+            "agent",
+            20,
+            32,
+            "Would you like me to look up your record using your phone number? If so, "
+            "please tell me the number you have on file with us. If you're not sure, I "
+            "can confirm your name and date of birth again. Which would you prefer?",
+        ),
+    )
+    assert deterministic.check_repeated_field_requests(merged, "call-005") == []
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "If you're not sure, I can confirm your name and date of birth again.",
+        "I can take your date of birth again if that helps.",
+        "Would you like me to confirm your date of birth?",
+    ],
+)
+def test_offers_are_not_treated_as_requests(text: str) -> None:
+    assert not deterministic.requests_field(text, deterministic.FIELD_PATTERNS["date_of_birth"])
+
+
+@pytest.mark.parametrize(
+    ("text", "field"),
+    [
+        ("I just need your first and last name.", "full_name"),
+        ("I'll need your date of birth.", "date_of_birth"),
+        ("Please provide your date of birth, Tom.", "date_of_birth"),
+        ("Just to confirm, could you please spell your first and last name for me?", "full_name"),
+        ("What is your date of birth?", "date_of_birth"),
+    ],
+)
+def test_real_identity_requests_are_recognised(text: str, field: str) -> None:
+    """Verbatim phrasings observed on calls 002 and 005.
+
+    A miss here is worse than a false positive: the identity check would see no
+    request at all and fire its `critical` unverified-action finding on a call
+    that did verify.
+    """
+    assert deterministic.requests_field(text, deterministic.FIELD_PATTERNS[field])
+
+
+def test_identity_check_passes_when_the_agent_did_ask() -> None:
+    """call-002's phrasing must not trigger the critical unverified-action finding."""
+    merged = transcript(
+        (
+            "agent",
+            0,
+            8,
+            "To get started, would you like to create a demo patient profile? "
+            "I just need your first and last name.",
+        ),
+        ("patient", 9, 12, "It's Daniel Okafor."),
+        ("agent", 13, 18, "Thanks. I've booked you for Friday at 9.45 a.m."),
+    )
+    assert deterministic.check_confirmation_without_identity(merged, "call-002") == []
+
+
+def test_a_request_buried_among_offers_still_counts() -> None:
+    """An offer elsewhere in the turn must not mask a genuine request."""
+    text = (
+        "I can look that up for you. What is your date of birth? "
+        "Would you like me to check availability afterwards?"
+    )
+    assert deterministic.requests_field(text, deterministic.FIELD_PATTERNS["date_of_birth"])
+
+
 def test_genuine_repeated_request_still_fires_after_the_fix() -> None:
     merged = transcript(
         ("agent", 0, 3, "Could I get your insurance carrier?"),

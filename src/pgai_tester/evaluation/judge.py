@@ -204,9 +204,33 @@ def build_user_message(
         "",
         "# Transcript",
         "Speaker labels come from separate audio channels and are reliable.",
-        "",
-        render_for_judge(transcript),
     ]
+
+    # Speaker attribution is solid; the timestamps are not always. Without this
+    # the judge reasons from turn ordering that the pipeline has already
+    # established is unreliable -- on call-004 it reported the agent answering a
+    # question 0.24s before it was asked, which is an artifact, not a defect.
+    if transcript.suppressed_overlaps or transcript.clamped_segments:
+        parts += [
+            "",
+            "**Timestamps on this call are approximate.** The speech recogniser stretches "
+            "segments across silence, and "
+            f"{transcript.clamped_segments} segment end time(s) had to be trimmed"
+            + (
+                f"; {len(transcript.suppressed_overlaps)} apparent overlap(s) were discarded "
+                "after the live audio stream confirmed no interruptions occurred"
+                if transcript.suppressed_overlaps
+                else ""
+            )
+            + ".",
+            "Do NOT report a finding that depends on the fine-grained ordering of two "
+            "adjacent turns, on one turn appearing to precede another by a second or less, "
+            "or on two speakers appearing to talk at once. Those are recogniser artifacts. "
+            "Gaps of several seconds between turns are still meaningful, and so is anything "
+            "that depends on what was said rather than exactly when.",
+        ]
+
+    parts += ["", render_for_judge(transcript)]
     return "\n".join(parts)
 
 

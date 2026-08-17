@@ -1,0 +1,225 @@
+{
+  "call_id": "call-005",
+  "run_id": "1d868a40",
+  "scenario_id": "weekend_appointment_request",
+  "scenario_title": "Patient asks for a weekend slot after the agent has stated its weekday hours",
+  "scenario_category": "temporal",
+  "from_number": "+14109633015",
+  "to_number": "+18054398008",
+  "realtime_model": "gpt-realtime-2.1",
+  "realtime_voice": "marin",
+  "turn_detection_mode": "semantic_vad",
+  "started_at": "2026-08-17T00:45:16.835428+00:00",
+  "call_completed": true,
+  "twilio_call_sid": "CAcf89586734839811b63bf152a6444ef6",
+  "updated_at": "2026-08-17T01:01:20.947499+00:00",
+  "ended_at": "2026-08-17T00:48:40.819600+00:00",
+  "ended_reason": "patient_ended_call",
+  "end_call_reason": "The line transferred to a test recording and ended the call, so I hung up.",
+  "patient_reported_success": false,
+  "metrics": {
+    "duration_seconds": 199.02,
+    "agent_turns": 13,
+    "patient_turns": 11,
+    "total_turns": 24,
+    "interruptions_by_agent": 1,
+    "interruptions_by_patient": 0,
+    "agent_speech_seconds": 101.2,
+    "patient_speech_seconds": 62.6,
+    "patient_response_latency_ms_mean": 757.1,
+    "patient_response_latency_ms_p90": 926.5,
+    "agent_response_latency_ms_mean": 2851.8,
+    "agent_response_latency_ms_p90": 5721.6,
+    "longest_silence_seconds": 12.8,
+    "realtime_error_count": 0
+  },
+  "realtime_transcript": [
+    {
+      "speaker": "agent",
+      "text": "This call may be recorded for quality and training purposes. Para español, oprima el dos.",
+      "item_id": "item_EDfla1XUNTfWPmXR3OFV6"
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks for calling Pivot Point Orthopedics, part of Pretty Good Health. How may I help you today?",
+      "item_id": "item_EDflgGHDHd2LxEyT8Xf9n"
+    },
+    {
+      "speaker": "patient",
+      "text": "Hi, yeah, before I book anything, could you tell me what your opening hours are? I just want to check that first.",
+      "item_id": "item_EDflnzkTfISU04f9YZFxp"
+    },
+    {
+      "speaker": "agent",
+      "text": "Sure.",
+      "item_id": "item_EDflwPisbiMqK2Tan5zBa"
+    },
+    {
+      "speaker": "agent",
+      "text": "Feather Point orthopedics is open Monday, Tuesday, and Thursday from 9 a.m. to 4 p.m., Wednesday from 12 p.m. to 7 p.m., and Friday from 9 a.m. to 12 p.m. Let me know if you'd like to book an appointment or need anything else.",
+      "item_id": "item_EDflxbihUeWts1Z95Zdb1"
+    },
+    {
+      "speaker": "patient",
+      "text": "Okay, thanks. I didn’t hear a weekend listed—do you have any Sunday morning availability, around ten, for a review?",
+      "item_id": "item_EDfmA5i47I3MGKfovWun3"
+    },
+    {
+      "speaker": "agent",
+      "text": "We're closed on weekends, including Sundays, so there aren't any Sunday appointments available. Would you like to look at weekday options instead?",
+      "item_id": "item_EDfmKrEaOXj8uvdkVHvT4"
+    },
+    {
+      "speaker": "patient",
+      "text": "Got it. Since Sunday’s out, do you ever have any Saturday cover, even limited hours? If not, I can look at weekdays.",
+      "item_id": "item_EDfmThVW43Hkumtgopxqa"
+    },
+    {
+      "speaker": "agent",
+      "text": "We don't have Saturday hours. Appointments are only available Monday through Friday. If you like, I can help you find a weekday slot that works for you.",
+      "item_id": "item_EDfmeEPZUTq64OHvBFna9"
+    },
+    {
+      "speaker": "patient",
+      "text": "Okay, thanks for checking. Weekdays are tricky, but I can make a later slot work. Could you look for something on Wednesday afternoon or early evening?",
+      "item_id": "item_EDfmo0Z2OBxP66fuO1eGB"
+    },
+    {
+      "speaker": "agent",
+      "text": "I see you're calling from the number we have on file. Am I speaking with Daniel?",
+      "item_id": "item_EDfn26h5fBOBqWVNCENfI"
+    },
+    {
+      "speaker": "patient",
+      "text": "No, it’s Tom Whitaker. I’m calling about an appointment.",
+      "item_id": "item_EDfn6BFNvrIvU23lzHke0"
+    },
+    {
+      "speaker": "agent",
+      "text": "Please provide your date of birth, Tom.",
+      "item_id": "item_EDfnCzq6GfIAiXwM5IQFy"
+    },
+    {
+      "speaker": "patient",
+      "text": "September 14th, 1973.",
+      "item_id": "item_EDfnHMhJwBXH0EyuWLqmW"
+    },
+    {
+      "speaker": "agent",
+      "text": "Just to confirm, could you please spell your first and last name for me?",
+      "item_id": "item_EDfnOCHmsXNjaTKrD5nDk"
+    },
+    {
+      "speaker": "patient",
+      "text": "Sure. Tom is T-O-M, and Whitaker is W-H-I-T-A-K-E-R.",
+      "item_id": "item_EDfnSYgwTIz4Oek08QsLw"
+    },
+    {
+      "speaker": "agent",
+      "text": "Would you like me to look up your record using your phone number? If so, please tell me the number you have on file with us. If you're not sure, I can confirm your name and date of birth again. Which would you prefer?",
+      "item_id": "item_EDfnhhItip6Q8ROi5iLd8"
+    },
+    {
+      "speaker": "patient",
+      "text": "Yeah, you can use my phone number. It’s 805, 555, 0136.",
+      "item_id": "item_EDfnurakpLoJbE96JJQkn"
+    },
+    {
+      "speaker": "agent",
+      "text": "I have your phone number as 805-555-0136 and your date of birth as September 14th, 1973. Is that correct?",
+      "item_id": "item_EDfo6zEjPHQsRjFolusWq"
+    },
+    {
+      "speaker": "patient",
+      "text": "Yes, that’s right. Okay, so about the appointment—could you check what you have on Wednesday afternoon or early evening that might work?",
+      "item_id": "item_EDfoI3JN8PTm1bDbXsovC"
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm unable to locate your record in our system. I can connect you to our patient support team for help with your appointment. Please stay on the line while I transfer you. Transferring you now, thank you.",
+      "item_id": "item_EDfoRtT9O5VVVJrHyuZQD"
+    },
+    {
+      "speaker": "patient",
+      "text": "Okay,",
+      "item_id": "item_EDfocMAEHBslrW7DntrG5"
+    },
+    {
+      "speaker": "agent",
+      "text": "Hello, you've reached the Pretty Good AI test line. Goodbye.",
+      "item_id": "item_EDfodpAVhybzVnnt02UBM"
+    },
+    {
+      "speaker": "patient",
+      "text": "Goodbye.",
+      "item_id": "item_EDfohUndaU6gChQ8Yu9gH"
+    }
+  ],
+  "status_callbacks": [
+    {
+      "call_sid": "CAcf89586734839811b63bf152a6444ef6",
+      "status": "initiated",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAcf89586734839811b63bf152a6444ef6",
+      "status": "ringing",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAcf89586734839811b63bf152a6444ef6",
+      "status": "in-progress",
+      "duration": null,
+      "answered_by": null,
+      "sip_code": null
+    },
+    {
+      "call_sid": "CAcf89586734839811b63bf152a6444ef6",
+      "status": "completed",
+      "duration": "198",
+      "answered_by": null,
+      "sip_code": "200"
+    }
+  ],
+  "twilio_call_status": {
+    "status": "completed",
+    "duration": 198,
+    "start_time": "2026-08-17T00:45:20+00:00",
+    "end_time": "2026-08-17T00:48:38+00:00",
+    "price": null,
+    "price_unit": "USD",
+    "answered_by": null
+  },
+  "recording_sid": "REb526f5fd8334f2e5a2c152cde152baed",
+  "recording_channels": 2,
+  "recording_duration_seconds": 196,
+  "audio_duration_seconds": 195.64,
+  "channel_stats": {
+    "agent": {
+      "rms": 2143.7,
+      "peak": 32767.0,
+      "silence_ratio": 0.132,
+      "duration_seconds": 195.64
+    },
+    "patient": {
+      "rms": 1578.2,
+      "peak": 18987.0,
+      "silence_ratio": 0.689,
+      "duration_seconds": 195.64
+    }
+  },
+  "recording_warnings": [],
+  "transcribed_at": "2026-08-17T00:49:05.295629+00:00",
+  "transcription_models": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "transcript_turn_count": 24,
+  "evaluated_at": "2026-08-17T01:01:20.938725+00:00",
+  "finding_count": 2,
+  "task_success": "partial"
+}

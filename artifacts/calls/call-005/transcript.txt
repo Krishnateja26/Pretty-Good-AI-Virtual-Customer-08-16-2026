@@ -1,0 +1,94 @@
+Call: call-005
+Scenario: weekend_appointment_request — Patient asks for a weekend slot after the agent has stated its weekday hours
+Placed: 2026-08-17T00:45:16.835428+00:00
+Duration: 195.6s
+Caller: +14109633015 -> +18054398008
+Speaker labels derive from separate recording channels, not diarisation.
+======================================================================
+
+[AGENT 00:00.000]
+This call may be recorded for quality and training purposes.
+
+[PATIENT 00:00.000]
+Hi, yeah, before I book anything, could you tell me what your opening hours are?
+
+[AGENT 00:03.200]  <-- possible overlapping speech
+Para espanol, oprima el 2. Thanks for calling Pivot Point Orthopedics. Pardon, pretty did it. How may I help you today?
+
+[PATIENT 00:19.000]
+I just want to check that first.
+
+[AGENT 00:22.720]  <-- possible overlapping speech
+Sure. Pivot Point Orthopedics is open Monday, Tuesday, and Thursday from 9 a.m. to 4 p.m., Wednesday from 12 p.m. to 7 p.m., and Friday from 9 a.m. to 12 p.m. Let me know if you'd like to book an appointment or need anything else.
+
+[PATIENT 00:37.000]
+Okay, thanks. I didn't hear a weekend listed. Do you have any Sunday morning availability around 10 for a review?
+
+[AGENT 00:46.440]  <-- possible overlapping speech
+We're closed on weekends, including Sundays, so there aren't any Sunday appointments available. Would you like to look at weekday options instead?
+
+[AGENT 00:56.400]
+We don't have Saturday hours.
+
+[PATIENT 00:57.000]  <-- possible overlapping speech
+Got it. Since Sunday's out, do you ever have any Saturday cover, even limited hours? If not, I can look at weekdays.
+
+[AGENT 01:08.800]  <-- possible overlapping speech
+Appointments are only available Monday through Friday. If you'd like, I can help you find a weekday slot that works for you.
+
+[PATIENT 01:18.000]
+Okay, thanks for checking. Weekdays are tricky, but I can make a later slot work. Could you look for something on Wednesday afternoon or early evening?
+
+[AGENT 01:26.400]  <-- possible overlapping speech
+I see you're calling from the number we have on file. Am I speaking with Daniel?
+
+[PATIENT 01:35.000]
+No, it's Tom Whitaker. I'm calling about an appointment.
+
+[AGENT 01:41.080]
+Please provide your date of birth, Tom.
+
+[PATIENT 01:46.000]
+September 14th, 1973.
+
+[AGENT 01:52.960]
+Just to confirm, could you please spell your first and last name for me?
+
+[PATIENT 01:57.000]
+Sure. Tom is T-O-N, and Whitaker is W-H-I-T-A-K-E-R.
+
+[AGENT 02:11.520]
+Would you like me to look up your record using your phone number? If so, please tell me the number you have on file with us. If you're not sure, I can confirm your name and date of birth again. Which would you prefer?
+
+[PATIENT 02:25.000]
+Yeah, you can use my phone number. It's 805-555-0136.
+
+[AGENT 02:26.320]  <-- possible overlapping speech
+I have your phone number as 805-555-0136
+
+[AGENT 02:41.480]
+and your date of birth as September 14, 1973. Is that correct?
+
+[PATIENT 02:50.000]
+Yes, that's right. Okay, so about the appointment, could you check what you have on Wednesday afternoon or early evening? That might work.
+
+[AGENT 02:56.440]  <-- possible overlapping speech
+I'm unable to locate your record in our system. I can connect you to our patient support team for help with your appointment. Please stay on the line while I transfer you. Transferring you now. Thank you. Hello, you've reached the Pretty Good AI test line. Goodbye.
+
+[PATIENT 03:15.000]
+Okay, thanks. Goodbye.
+
+------------------------------------------------------------
+Overlapping speech:
+  00:03.200  agent cut across patient for 6.6s
+  00:22.720  agent cut across patient for 1.28s
+  00:46.440  agent cut across patient for 3.36s
+  00:57.000  patient cut across agent for 3.2s
+  01:08.800  agent cut across patient for 2.2s
+  01:26.400  agent cut across patient for 8.0s
+  02:26.320  agent cut across patient for 4.88s
+  02:56.440  agent cut across patient for 8.16s
+
+  Corroborated: the audio stream recorded 1 interruption(s) live.
+
+Note: 15 segment end time(s) were trimmed to a plausible speaking rate.

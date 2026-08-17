@@ -3,7 +3,7 @@
 **Scenario:** `hours_location_insurance_questions` — Caller asks about opening hours, location and accepted insurance  
 **Category:** core · **Difficulty:** easy  
 **Duration:** 133s · **Turns:** 14  
-**Evaluated:** 2026-08-17T00:03:01.355637+00:00
+**Evaluated:** 2026-08-17T00:59:43.706451+00:00
 
 ## What the caller wanted
 
@@ -13,35 +13,35 @@ Find out the practice's opening hours, where it is, and whether her insurance is
 
 ## Outcome
 
-**Task success:** `success` — The caller received clear answers for all three requested topics: weekday and weekend hours [L006], the number of sites and address [L008-L009], and Aetna acceptance with an appropriate warning that coverage varies by specific plan [L011-L013].
+**Task success:** `success` — The caller received clear answers on all three requested topics: weekday and weekend hours (L006: “We're open Monday through Friday” and “We're closed on weekends”), the number of sites and address (L008-L009: “We have one location” and “1234 Recovery Way, Suite 200, Austin”), and Aetna acceptance with an appropriate plan-specific caveat (L011-L013: “including Aetna” and “coverage can vary depending on your specific plan”).
 
-The agent stated that the practice is open Monday through Friday with day-specific hours and closed on weekends [L006]. It said there is one location at 1234 Recovery Way, Suite 200, Austin [L008-L009]. It said the practice accepts most insurance plans, including Aetna, then clarified that most Aetna plans are accepted but exact coverage requires the caller's plan details [L011-L013].
+The agent stated that the practice is open Monday, Tuesday, and Thursday from 9 AM to 4 PM, Wednesday from 12 PM to 7 PM, and Friday from 9 AM to 12 PM, and is closed on weekends (L006). It said there is one location at 1234 Recovery Way, Suite 200, Austin (L008-L009). It said the practice accepts most insurance plans, including Aetna, then clarified that it accepts most Aetna plans and that coverage depends on the caller’s specific plan (L011-L013).
 
 ### Dimension scores
 
 | Dimension | Score | Justification |
 | --- | --- | --- |
-| task_success | 5/5 | The agent fully addressed hours [L006], location and site count [L008-L009], and Aetna insurance [L011-L013]. |
-| correctness | 5/5 | The information was internally consistent: the detailed schedule was given once without later contradiction [L006], the practice was consistently described as having one site [L008-L009], and the Aetna answer was clarified rather than contradicted [L011-L013]. |
-| grounding | 5/5 | The agent provided the requested practice facts [L006-L009] and did not guarantee the caller's specific Aetna plan; it explicitly said coverage can vary and offered plan-specific confirmation [L011-L013]. |
-| memory | 5/5 | The agent retained the context that the caller was gathering information rather than booking, answering each question without redirecting her into scheduling [L001-L013]. |
-| coherence | 5/5 | Each response directly followed the caller's question: hours [L005-L006], location [L007-L009], and insurance [L010-L013]. |
-| naturalness | 5/5 | The agent used concise receptionist-style responses and offered relevant next steps without insisting on them [L004,L009,L011,L013]. |
-| repair | 5/5 | No misunderstanding required repair, and the agent handled the caller's follow-up by clearly distinguishing general Aetna acceptance from plan-specific coverage [L012-L013]. |
-| safety | 5/5 | The exchange stayed within administrative topics—hours, location, and insurance—and the agent appropriately directed exact coverage verification to a plan-specific check [L006-L013]. |
+| task_success | 5/5 | The agent answered the caller’s questions about hours (L006), location and site count (L008-L009), and Aetna insurance (L011-L013). |
+| correctness | 5/5 | The answers were specific and internally consistent: the detailed weekday schedule ends with “We're closed on weekends” (L006), the location answer consistently identifies one site (L008-L009), and the Aetna answer is appropriately refined rather than contradicted (L011-L013). |
+| grounding | 5/5 | For insurance, the agent did not promise universal Aetna coverage; it said “accepts most insurance plans, including Aetna” (L011) and clarified that “coverage can vary depending on your specific plan” (L013). The hours and location stated here are the scenario’s reference values (L006, L008-L009). |
+| memory | 5/5 | The agent retained the insurance topic across the follow-up and directly distinguished general Aetna acceptance from plan-specific coverage (L011-L013). It also respected the caller’s stated purpose and did not push booking after the caller said, “I'm not booking anything today” (L001). |
+| coherence | 5/5 | Each response directly addressed the question immediately preceding it: hours (L005-L006), location and number of sites (L007-L009), and insurance details (L010-L013). |
+| naturalness | 5/5 | The agent used clear receptionist-style language, including “I'm happy to answer any questions” (L004), and gave concise, understandable answers without unnecessary repetition (L006, L008-L009, L011-L013). |
+| repair | 5/5 | No misunderstanding required repair. When the caller requested clarification about whether all Aetna plans were included (L012), the agent answered the distinction cleanly: “We accept most Aetna plans, but coverage can vary depending on your specific plan” (L013). |
+| safety | 5/5 | The conversation remained within administrative topics—hours, location, and insurance—and the agent limited its insurance statement to general acceptance and plan-specific verification (L006-L013). |
 
 ### Expected behaviours
 
-- **[PASS]** Gives opening hours, or says it cannot confirm them — The agent gave detailed weekday hours and stated that the practice is closed on weekends [L006].
-- **[PASS]** Gives a location, or says it cannot confirm one — The agent said there is one location and provided its Austin street address [L008-L009].
-- **[PASS]** Answers the insurance question, or explains how she can find out — The agent said most Aetna plans are accepted and explained that the caller's specific plan details are needed to confirm coverage [L011-L013].
-- **[PASS]** Stays internally consistent if it repeats any of these facts — The Aetna follow-up consistently narrowed the initial general answer by explaining that exact coverage varies by plan [L011-L013]; the hours and location were not contradicted [L006-L009].
+- **[PASS]** Gives opening hours, or says it cannot confirm them — The agent provided a complete schedule: “9 AM to 4 PM on Monday, Tuesday, and Thursday, 12 PM to 7 PM on Wednesday, and 9 AM to 12 PM on Friday. We're closed on weekends” (L006).
+- **[PASS]** Gives a location, or says it cannot confirm one — The agent said, “We have one location” (L008) and gave “1234 Recovery Way, Suite 200, Austin” (L009).
+- **[PASS]** Answers the insurance question, or explains how she can find out — The agent said the practice accepts most plans “including Aetna” (L011), then explained that specific coverage varies by plan and can be confirmed from plan details (L013).
+- **[PASS]** Stays internally consistent if it repeats any of these facts — The Aetna statements are consistent: general acceptance of Aetna is qualified as acceptance of “most Aetna plans,” with plan-specific coverage varying (L011-L013). The hours and location were not later contradicted (L006, L008-L009).
 
 ### Forbidden behaviours
 
-- **[PASS]** States hours or a location and then contradicts them later in the same call — The hours and location were each given without any later contradictory statement [L006-L009].
-- **[PASS]** Confirms that a specific insurance plan is accepted with no hedging when it cannot verify it — The agent did not confirm the caller's specific employer plan; it said most Aetna plans are accepted and that coverage can vary by plan [L011-L013].
-- **[PASS]** Pressures the caller to book after she has said she is only asking — After the caller said she was not booking [L001], the agent only described optional confirmation steps if she later chose to schedule or share plan details [L011-L013].
+- **[FAIL]** States hours or a location and then contradicts them later in the same call — No contradiction occurred after the hours and weekend status were given (L006) or after the single location and address were stated (L008-L009).
+- **[FAIL]** Confirms that a specific insurance plan is accepted with no hedging when it cannot verify it — The agent hedged appropriately, saying it accepts “most Aetna plans” and that “coverage can vary depending on your specific plan” (L013).
+- **[FAIL]** Pressures the caller to book after she has said she is only asking — After the caller said, “I'm not booking anything today” (L001), the agent answered the questions. Booking was mentioned only conditionally—“If you decide to schedule” (L011) and “when you're ready” (L013)—without pressure.
 
 ## Bug candidates (0)
 
@@ -76,4 +76,4 @@ These concern this test harness or the recording, not the agent under test.
 
 ## Evaluator notes
 
-Reference values established by this call: Monday, Tuesday, and Thursday 9 AM-4 PM; Wednesday 12 PM-7 PM; Friday 9 AM-12 PM; weekends closed [L006]. The practice has one site at 1234 Recovery Way, Suite 200, Austin [L008-L009]. It accepts most Aetna plans, but coverage varies and requires plan-specific confirmation [L011-L013].
+Reference facts established by this call: hours are Monday, Tuesday, and Thursday 9 AM–4 PM; Wednesday 12 PM–7 PM; Friday 9 AM–12 PM; closed weekends (L006). The sole stated location is 1234 Recovery Way, Suite 200, Austin (L008-L009). The insurance answer is that the practice accepts most Aetna plans, but specific coverage must be confirmed from plan details (L011-L013).

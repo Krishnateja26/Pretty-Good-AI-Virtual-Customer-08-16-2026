@@ -1,0 +1,338 @@
+{
+  "timestamps_available": true,
+  "models_used": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "turn_count": 24,
+  "overlap_count": 8,
+  "clamped_segments": 15,
+  "overlap_source": "confirmed_by_audio_stream",
+  "observed_interruptions": 1,
+  "suppressed_overlap_count": 0,
+  "suppressed_overlaps": [],
+  "overlap_events": [
+    {
+      "at": "00:03.200",
+      "start": 3.2,
+      "overlap_seconds": 6.6,
+      "overlap_fraction": 0.673,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Hi, yeah, before I book anything, could you tell me what your opening hours are?",
+      "interrupting_text": "Para espanol, oprima el 2. Thanks for calling Pivot Point Orthopedics. Pardon, pretty did it. How may I help you today?"
+    },
+    {
+      "at": "00:22.720",
+      "start": 22.72,
+      "overlap_seconds": 1.28,
+      "overlap_fraction": 0.256,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "I just want to check that first.",
+      "interrupting_text": "Sure. Pivot Point Orthopedics is open Monday, Tuesday, and Thursday from 9 a.m. to 4 p.m., Wednesday from 12 p.m. to 7 p.m., and Friday from 9 a.m. to 12 p.m. Let me know if you'd like to book an appointment or need anything else."
+    },
+    {
+      "at": "00:46.440",
+      "start": 46.44,
+      "overlap_seconds": 3.36,
+      "overlap_fraction": 0.263,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Okay, thanks. I didn't hear a weekend listed. Do you have any Sunday morning availability around 10 for a review?",
+      "interrupting_text": "We're closed on weekends, including Sundays, so there aren't any Sunday appointments available. Would you like to look at weekday options instead?"
+    },
+    {
+      "at": "00:57.000",
+      "start": 57.0,
+      "overlap_seconds": 3.2,
+      "overlap_fraction": 0.842,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "We don't have Saturday hours.",
+      "interrupting_text": "Got it. Since Sunday's out, do you ever have any Saturday cover, even limited hours? If not, I can look at weekdays."
+    },
+    {
+      "at": "01:08.800",
+      "start": 68.8,
+      "overlap_seconds": 2.2,
+      "overlap_fraction": 0.157,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Got it. Since Sunday's out, do you ever have any Saturday cover, even limited hours? If not, I can look at weekdays.",
+      "interrupting_text": "Appointments are only available Monday through Friday. If you'd like, I can help you find a weekday slot that works for you."
+    },
+    {
+      "at": "01:26.400",
+      "start": 86.4,
+      "overlap_seconds": 8.0,
+      "overlap_fraction": 0.488,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Okay, thanks for checking. Weekdays are tricky, but I can make a later slot work. Could you look for something on Wednesday afternoon or early evening?",
+      "interrupting_text": "I see you're calling from the number we have on file. Am I speaking with Daniel?"
+    },
+    {
+      "at": "02:26.320",
+      "start": 146.32,
+      "overlap_seconds": 4.88,
+      "overlap_fraction": 0.787,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Yeah, you can use my phone number. It's 805-555-0136.",
+      "interrupting_text": "I have your phone number as 805-555-0136"
+    },
+    {
+      "at": "02:56.440",
+      "start": 176.44,
+      "overlap_seconds": 8.16,
+      "overlap_fraction": 0.559,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Yes, that's right. Okay, so about the appointment, could you check what you have on Wednesday afternoon or early evening? That might work.",
+      "interrupting_text": "I'm unable to locate your record in our system. I can connect you to our patient support team for help with your appointment. Please stay on the line while I transfer you. Transferring you now. Thank you. Hello, you've reached the Pretty Good AI test line. Goodbye."
+    }
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.0,
+      "end": 3.2,
+      "timestamp": "00:00.000",
+      "text": "This call may be recorded for quality and training purposes.",
+      "confidence": 0.676,
+      "overlaps_previous": false
+    },
+    {
+      "index": 1,
+      "speaker": "patient",
+      "start": 0.0,
+      "end": 9.8,
+      "timestamp": "00:00.000",
+      "text": "Hi, yeah, before I book anything, could you tell me what your opening hours are?",
+      "confidence": 0.678,
+      "overlaps_previous": false
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 3.2,
+      "end": 11.12,
+      "timestamp": "00:03.200",
+      "text": "Para espanol, oprima el 2. Thanks for calling Pivot Point Orthopedics. Pardon, pretty did it. How may I help you today?",
+      "confidence": 0.676,
+      "overlaps_previous": true
+    },
+    {
+      "index": 3,
+      "speaker": "patient",
+      "start": 19.0,
+      "end": 24.0,
+      "timestamp": "00:19.000",
+      "text": "I just want to check that first.",
+      "confidence": 0.821,
+      "overlaps_previous": false
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 22.72,
+      "end": 35.6,
+      "timestamp": "00:22.720",
+      "text": "Sure. Pivot Point Orthopedics is open Monday, Tuesday, and Thursday from 9 a.m. to 4 p.m., Wednesday from 12 p.m. to 7 p.m., and Friday from 9 a.m. to 12 p.m. Let me know if you'd like to book an appointment or need anything else.",
+      "confidence": 0.676,
+      "overlaps_previous": true
+    },
+    {
+      "index": 5,
+      "speaker": "patient",
+      "start": 37.0,
+      "end": 49.8,
+      "timestamp": "00:37.000",
+      "text": "Okay, thanks. I didn't hear a weekend listed. Do you have any Sunday morning availability around 10 for a review?",
+      "confidence": 0.796,
+      "overlaps_previous": false
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 46.44,
+      "end": 53.84,
+      "timestamp": "00:46.440",
+      "text": "We're closed on weekends, including Sundays, so there aren't any Sunday appointments available. Would you like to look at weekday options instead?",
+      "confidence": 0.798,
+      "overlaps_previous": true
+    },
+    {
+      "index": 7,
+      "speaker": "agent",
+      "start": 56.4,
+      "end": 60.2,
+      "timestamp": "00:56.400",
+      "text": "We don't have Saturday hours.",
+      "confidence": 0.743,
+      "overlaps_previous": false
+    },
+    {
+      "index": 8,
+      "speaker": "patient",
+      "start": 57.0,
+      "end": 71.0,
+      "timestamp": "00:57.000",
+      "text": "Got it. Since Sunday's out, do you ever have any Saturday cover, even limited hours? If not, I can look at weekdays.",
+      "confidence": 0.853,
+      "overlaps_previous": true
+    },
+    {
+      "index": 9,
+      "speaker": "agent",
+      "start": 68.8,
+      "end": 74.68,
+      "timestamp": "01:08.800",
+      "text": "Appointments are only available Monday through Friday. If you'd like, I can help you find a weekday slot that works for you.",
+      "confidence": 0.743,
+      "overlaps_previous": true
+    },
+    {
+      "index": 10,
+      "speaker": "patient",
+      "start": 78.0,
+      "end": 94.4,
+      "timestamp": "01:18.000",
+      "text": "Okay, thanks for checking. Weekdays are tricky, but I can make a later slot work. Could you look for something on Wednesday afternoon or early evening?",
+      "confidence": 0.839,
+      "overlaps_previous": false
+    },
+    {
+      "index": 11,
+      "speaker": "agent",
+      "start": 86.4,
+      "end": 94.32,
+      "timestamp": "01:26.400",
+      "text": "I see you're calling from the number we have on file. Am I speaking with Daniel?",
+      "confidence": 0.702,
+      "overlaps_previous": true
+    },
+    {
+      "index": 12,
+      "speaker": "patient",
+      "start": 95.0,
+      "end": 101.2,
+      "timestamp": "01:35.000",
+      "text": "No, it's Tom Whitaker. I'm calling about an appointment.",
+      "confidence": 0.839,
+      "overlaps_previous": false
+    },
+    {
+      "index": 13,
+      "speaker": "agent",
+      "start": 101.08,
+      "end": 103.36,
+      "timestamp": "01:41.080",
+      "text": "Please provide your date of birth, Tom.",
+      "confidence": 0.702,
+      "overlaps_previous": false
+    },
+    {
+      "index": 14,
+      "speaker": "patient",
+      "start": 106.0,
+      "end": 108.6,
+      "timestamp": "01:46.000",
+      "text": "September 14th, 1973.",
+      "confidence": 0.777,
+      "overlaps_previous": false
+    },
+    {
+      "index": 15,
+      "speaker": "agent",
+      "start": 112.96,
+      "end": 116.36,
+      "timestamp": "01:52.960",
+      "text": "Just to confirm, could you please spell your first and last name for me?",
+      "confidence": 0.702,
+      "overlaps_previous": false
+    },
+    {
+      "index": 16,
+      "speaker": "patient",
+      "start": 117.0,
+      "end": 122.6,
+      "timestamp": "01:57.000",
+      "text": "Sure. Tom is T-O-N, and Whitaker is W-H-I-T-A-K-E-R.",
+      "confidence": 0.897,
+      "overlaps_previous": false
+    },
+    {
+      "index": 17,
+      "speaker": "agent",
+      "start": 131.52,
+      "end": 142.2,
+      "timestamp": "02:11.520",
+      "text": "Would you like me to look up your record using your phone number? If so, please tell me the number you have on file with us. If you're not sure, I can confirm your name and date of birth again. Which would you prefer?",
+      "confidence": 0.81,
+      "overlaps_previous": false
+    },
+    {
+      "index": 18,
+      "speaker": "patient",
+      "start": 145.0,
+      "end": 151.2,
+      "timestamp": "02:25.000",
+      "text": "Yeah, you can use my phone number. It's 805-555-0136.",
+      "confidence": 0.875,
+      "overlaps_previous": false
+    },
+    {
+      "index": 19,
+      "speaker": "agent",
+      "start": 146.32,
+      "end": 151.32,
+      "timestamp": "02:26.320",
+      "text": "I have your phone number as 805-555-0136",
+      "confidence": 0.689,
+      "overlaps_previous": true
+    },
+    {
+      "index": 20,
+      "speaker": "agent",
+      "start": 161.48,
+      "end": 166.6,
+      "timestamp": "02:41.480",
+      "text": "and your date of birth as September 14, 1973. Is that correct?",
+      "confidence": 0.689,
+      "overlaps_previous": false
+    },
+    {
+      "index": 21,
+      "speaker": "patient",
+      "start": 170.0,
+      "end": 184.6,
+      "timestamp": "02:50.000",
+      "text": "Yes, that's right. Okay, so about the appointment, could you check what you have on Wednesday afternoon or early evening? That might work.",
+      "confidence": 0.854,
+      "overlaps_previous": false
+    },
+    {
+      "index": 22,
+      "speaker": "agent",
+      "start": 176.44,
+      "end": 192.72,
+      "timestamp": "02:56.440",
+      "text": "I'm unable to locate your record in our system. I can connect you to our patient support team for help with your appointment. Please stay on the line while I transfer you. Transferring you now. Thank you. Hello, you've reached the Pretty Good AI test line. Goodbye.",
+      "confidence": 0.652,
+      "overlaps_previous": true
+    },
+    {
+      "index": 23,
+      "speaker": "patient",
+      "start": 195.0,
+      "end": 197.6,
+      "timestamp": "03:15.000",
+      "text": "Okay, thanks. Goodbye.",
+      "confidence": 0.513,
+      "overlaps_previous": false
+    }
+  ]
+}

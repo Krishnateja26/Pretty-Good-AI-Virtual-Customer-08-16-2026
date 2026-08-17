@@ -12,7 +12,7 @@
   "started_at": "2026-08-17T00:18:43.708276+00:00",
   "call_completed": true,
   "twilio_call_sid": "CAa25c0deef6465f47a631b99d90fd9d8b",
-  "updated_at": "2026-08-17T00:22:02.314373+00:00",
+  "updated_at": "2026-08-17T01:03:14.151361+00:00",
   "ended_at": "2026-08-17T00:21:09.548303+00:00",
   "ended_reason": "patient_ended_call",
   "end_call_reason": "Wrapping up after gathering practice info and confirming insurance acceptance.",
@@ -174,7 +174,7 @@
     "patient": "whisper-1"
   },
   "transcript_turn_count": 13,
-  "evaluated_at": "2026-08-17T00:22:02.308483+00:00",
+  "evaluated_at": "2026-08-17T01:03:14.148686+00:00",
   "finding_count": 1,
   "task_success": "success"
 }

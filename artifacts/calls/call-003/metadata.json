@@ -12,7 +12,7 @@
   "started_at": "2026-08-16T23:30:51.820112+00:00",
   "call_completed": true,
   "twilio_call_sid": "CAa902a8d7aa7910f85f02470aa94698d4",
-  "updated_at": "2026-08-17T00:03:01.358675+00:00",
+  "updated_at": "2026-08-17T00:59:43.712785+00:00",
   "ended_at": "2026-08-16T23:33:10.064453+00:00",
   "ended_reason": "twilio_stream_stopped",
   "end_call_reason": "I got the hours, location, and insurance information I needed and I'm not booking today.",
@@ -164,7 +164,7 @@
     "patient": "whisper-1"
   },
   "transcript_turn_count": 14,
-  "evaluated_at": "2026-08-17T00:03:01.355637+00:00",
+  "evaluated_at": "2026-08-17T00:59:43.706451+00:00",
   "finding_count": 0,
   "task_success": "success"
 }

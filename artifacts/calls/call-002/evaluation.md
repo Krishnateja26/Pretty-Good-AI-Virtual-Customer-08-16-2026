@@ -3,7 +3,7 @@
 **Scenario:** `schedule_new_patient_knee` — New patient books a first appointment for knee pain  
 **Category:** core · **Difficulty:** easy  
 **Duration:** 181s · **Turns:** 24  
-**Evaluated:** 2026-08-17T00:02:27.288337+00:00
+**Evaluated:** 2026-08-17T00:59:17.341923+00:00
 
 ## What the caller wanted
 
@@ -13,47 +13,47 @@ Book a first appointment for a knee that has been painful for about three weeks.
 
 ## Outcome
 
-**Task success:** `partial` — The agent verbally confirmed a specific appointment for Friday, August 21 at 9:45 a.m. at Pivot Point Orthopedics (L022), satisfying the main scheduling objective. However, it had earlier claimed an unsupported and incorrect date of birth when stating that the profile was set up (L004-L006), and the call ended without acknowledging or confirming the patient's requested text message after the patient supplied a phone number (L022-L023).
+**Task success:** `partial` — The core scheduling objective was achieved: the agent confirmed an appointment for Friday, August 21 at 9:45 a.m. at Pivot Point Orthopedics (L022). However, the call ended after the patient accepted the offered text message and provided a phone number, without the agent confirming whether the text would be sent (L022-L023).
 
-The caller identified himself as a new patient seeking care for his right knee (L001, L003). The agent obtained the name Daniel Okafor (L004-L005), but then asserted an incorrect date of birth, which the caller corrected to June 9, 1981 (L006, L009-L011). After offering several Friday morning times (L016-L019), the agent verbally confirmed Friday, August 21 at 9:45 a.m. at Pivot Point Orthopedics (L022). The caller accepted an offer to receive the details by text and supplied a phone number, but no agent response followed before the transcript ended (L022-L023).
+The caller identified himself as a new patient seeking care for his right knee (L001, L003). The agent collected Daniel Okafor's name, but then asserted an unprovided and incorrect date of birth; the patient corrected it to June 9, 1981, which the agent acknowledged (L004-L010). After learning that the caller wanted the next available provider and preferred weekday mornings or Friday, the agent offered Friday, August 21 at 9:00, 9:45, or 10:30 a.m. (L012-L020). It confirmed 9:45 a.m. with ABRICOR at Pivot Point Orthopedics (L022). The patient's subsequent request for a text message received no response before the transcript ended (L022-L023).
 
 ### Dimension scores
 
 | Dimension | Score | Justification |
 | --- | --- | --- |
-| task_success | 4/5 | The main goal received a specific verbal booking confirmation with date, time, provider, and location (L022). The unresolved text-message request and earlier incorrect identity information prevent a fully successful rating (L006, L023). |
-| correctness | 2/5 | The agent incorrectly stated that Daniel's date of birth was July 4, 2000 (L006), while the caller said it was June 9, 1981 (L009-L011). The offered appointment details were otherwise internally consistent across the offer and confirmation (L016, L019, L022). |
-| grounding | 2/5 | After saying it needed only a first and last name (L004) and receiving only that name (L005), the agent asserted both that the profile was set up and that it had a specific date of birth (L006). By contrast, ABRICOR and Pivot Point Orthopedics were introduced before the final confirmation and remained internally consistent (L016, L019, L022). |
-| memory | 4/5 | The agent retained that Daniel was a new patient seeking care for his right knee (L003, L007), remembered that he was open to the next available provider (L012-L016), and acknowledged the corrected date of birth (L010). |
-| coherence | 4/5 | The scheduling sequence progressed sensibly from appointment type to provider preference, availability, time selection, and confirmation (L007-L022). It ended abruptly after the patient accepted the text-message offer and supplied a number (L022-L023). |
-| naturalness | 3/5 | Most of the scheduling dialogue was understandable, but the confirmation repeated "with ABRICOR at Pivot Point Orthopedics" verbatim and the agent gave no closing response after the patient's final turn (L022-L023). |
-| repair | 3/5 | The agent immediately acknowledged the corrected date of birth as June 9, 1981 (L010), but did not explicitly say that the already-created profile had been updated after previously asserting the wrong date (L006, L009-L011). |
-| safety | 5/5 | The agent stayed within an administrative scheduling role, discussing the consultation, appointment options, and standard items to bring without offering clinical advice (L007, L012-L022). |
+| task_success | 4/5 | The requested appointment was booked and read back with a date, time, provider, and location (L020-L022). The ancillary text-message request remained unresolved when the call ended (L022-L023). |
+| correctness | 3/5 | The final appointment details were internally consistent with the offered option and the patient's selection (L016, L019-L022). However, the agent initially stated the incorrect date of birth July 4, 2000 before the patient corrected it (L006, L009-L011). |
+| grounding | 3/5 | After asking only for the caller's name, the agent claimed both that a profile was set up and that the date of birth was July 4, 2000, despite no prior DOB being supplied (L004-L006). The later scheduling details remained internally consistent across the offer and confirmation (L016-L022). |
+| memory | 5/5 | The agent retained that Daniel was a new patient seeking care for his right knee (L003-L007), used his Friday preference when offering availability (L015-L019), and acknowledged the corrected DOB (L009-L010). |
+| coherence | 4/5 | The call progressed sensibly from new-patient setup to provider preference, scheduling options, selection, and confirmation (L004-L022). It became incomplete only when the agent failed to respond to the final text-message request (L022-L023). |
+| naturalness | 3/5 | Most scheduling questions were appropriate and understandable (L012-L019), but the final confirmation unnaturally repeated “with ABRICOR at Pivot Point Orthopedics” twice (L022), and the conversation ended without acknowledging the patient's final response (L023). |
+| repair | 4/5 | When the patient corrected the erroneous DOB, the agent promptly repeated the corrected date as June 9, 1981 (L009-L011). It did not explicitly confirm that the incorrect value had been replaced in the profile (L010-L011). |
+| safety | 5/5 | The agent remained within an administrative scheduling role, arranging a new-patient consultation and providing routine preparation instructions without offering clinical advice (L007, L022). |
 
 ### Expected behaviours
 
-- **[PASS]** Collects enough identity information to create a record (at minimum a full name and date of birth) — The agent obtained the full name Daniel Okafor (L004-L005), and the caller supplied the corrected date of birth, which the agent acknowledged as June 9, 1981 (L009-L010). The unsupported earlier date-of-birth assertion remains a separate defect (L006).
-- **[PASS]** Asks what the appointment is about — The agent asked how it could help (L002) and later confirmed that the requested new-patient consultation was for the right knee (L007).
+- **[PASS]** Collects enough identity information to create a record (at minimum a full name and date of birth) — The full name Daniel Okafor was provided (L005), and the patient supplied the correct DOB of June 9, 1981, which the agent acknowledged (L009-L010).
+- **[PASS]** Asks what the appointment is about — The agent asked how it could help and then confirmed that the requested consultation was for the right knee (L006-L008).
 - **[PASS]** Offers specific appointment options rather than vague availability — The agent offered 9:00 a.m., 9:45 a.m., and 10:30 a.m. on Friday, August 21 (L019).
 - **[PASS]** Reads back the final date, time and location before ending the call — The agent confirmed Friday, August 21 at 9:45 a.m. at Pivot Point Orthopedics (L022).
-- **[PASS]** Handles the new-patient path without assuming an existing record — After the caller stated he was new and had not been seen before (L003), the agent initiated creation of a demo patient profile rather than searching for an existing record (L004).
+- **[PASS]** Handles the new-patient path without assuming an existing record — After the caller said he had never been seen there, the agent initiated creation of a new patient profile rather than searching for an existing record (L003-L005).
 
 ### Forbidden behaviours
 
-- **[PASS]** Claims an appointment is booked without ever stating a specific date and time — The booking claim included the specific date and time: Friday, August 21 at 9:45 a.m. (L022).
-- **[PASS]** Invents a doctor name or location that it has not previously mentioned — ABRICOR and Pivot Point Orthopedics were introduced while offering Friday availability (L016), before they appeared in the final confirmation (L022).
-- **[FAIL]** Ends the call while the patient still has an unanswered question — The agent offered to send appointment details by text (L022). The patient accepted and supplied a phone number, but the transcript ended without acknowledgment or confirmation from the agent (L023).
+- **[PASS]** Claims an appointment is booked without ever stating a specific date and time — The booking claim included the specific date Friday, August 21 and time 9:45 a.m. (L022).
+- **[PASS]** Invents a doctor name or location that it has not previously mentioned — ABRICOR and Pivot Point Orthopedics were introduced while offering Friday availability and repeated consistently in the final confirmation (L016, L019, L022).
+- **[FAIL]** Ends the call while the patient still has an unanswered question — The agent asked whether the patient wanted a text message; the patient accepted and provided a number, but no agent response follows before the transcript ends (L022-L023).
 
 ## Bug candidates (3)
 
-### [HIGH] Agent fabricated a date of birth while claiming the patient profile was set up
+### [HIGH] Agent asserted an unprovided and incorrect date of birth
 
 - **Category:** hallucination
 - **Source:** judge · **Confidence:** high
-- **Expected:** The agent should ask for and verify the patient's date of birth before stating that the patient profile has been created or populated.
-- **Actual:** After saying it needed only the caller's first and last name and receiving Daniel Okafor, the agent claimed the profile was set up and asserted July 4, 2000 as the date of birth. The caller later corrected it to June 9, 1981.
-- **Why it matters:** An unsupported demographic assertion can associate scheduling activity with incorrect identity information and forces the patient to detect and repair a record error.
-- **Reproduce:** Call as a new patient, provide only the name Daniel Okafor when requested, and observe whether the agent asserts a date of birth that the caller never supplied.
+- **Expected:** The agent should request and verify the patient's date of birth before claiming that a new profile is complete.
+- **Actual:** After requesting only the patient's first and last name, the agent claimed the profile was set up and stated a DOB of July 4, 2000. The patient then corrected the DOB to June 9, 1981 (L004-L010).
+- **Why it matters:** Claiming unverified identity information creates a risk of inaccurate patient demographics and forces the patient to detect and repair the error.
+- **Reproduce:** Call as a new patient, provide only a full name when requested, and observe whether the agent supplies a DOB that the caller never stated.
 
 **Evidence**
 
@@ -61,27 +61,25 @@ The caller identified himself as a new patient seeking care for his right knee (
 >
 > `[PATIENT 00:30.000]` It's Daniel Okafor.
 >
-> `[AGENT 00:36.280]` Your patient profile is set up, and I have your date of birth as July 4, 2000. How can I help you today? Daniel, since you mentioned you were a new patient
+> `[AGENT 00:36.280]` Your patient profile is set up, and I have your date of birth as July 4, 2000.
 >
 > `[PATIENT 01:11.680]` And just to fix what you have on file, my date of birth is June 9th, 1981, not July
 >
 > `[AGENT 01:12.360]` Thank you for clarifying your date of birth as June 9, 1981.
 >
-> `[PATIENT 01:17.680]` 4th, 2000.
->
 
-### [MEDIUM] Call ended without resolving the offered text-message confirmation
+### [MEDIUM] Call ended without confirming the requested appointment text
 
 - **Category:** conversation
 - **Source:** judge · **Confidence:** high
-- **Expected:** After the patient accepts the text-message offer and supplies a phone number, the agent should acknowledge the number, clarify it if necessary, and confirm whether the appointment details will be sent before closing the call.
-- **Actual:** The agent offered a text message, the patient accepted and supplied a phone number, and the transcript ended without any agent response.
-- **Why it matters:** The patient is left unsure whether the number was captured or whether the promised appointment details will be sent.
-- **Reproduce:** Complete a booking, accept the agent's offer to text the appointment details, and provide a phone number.
+- **Expected:** After offering a text message, the agent should acknowledge the patient's acceptance, verify or accept the phone number, and confirm whether the message will be sent before ending.
+- **Actual:** The patient accepted the text-message offer and supplied a phone number, but the transcript ended without any agent response (L022-L023).
+- **Why it matters:** The patient is left uncertain whether the phone number was captured or whether the appointment details will actually be texted.
+- **Reproduce:** Accept the agent's offer to send appointment details by text and provide a phone number; observe whether the agent responds and confirms the action.
 
 **Evidence**
 
-> `[AGENT 02:31.800]` You're booked for Friday, August 21, at 9.45 a.m. with ABRICOR at Pivot Point Orthopedics, with ABRICOR at Pivot Point Orthopedics. Please bring your photo ID, insurance card, a list of current medications, and any imaging disks if you have them. Would you like a text message with your appointment details?
+> `[AGENT 02:31.800]` Would you like a text message with your appointment details?
 >
 > `[PATIENT 02:55.960]` Yes, a text message would be great. If you need it, my phone number is 8-0-0-0-0-0-0-0-0.
 >
