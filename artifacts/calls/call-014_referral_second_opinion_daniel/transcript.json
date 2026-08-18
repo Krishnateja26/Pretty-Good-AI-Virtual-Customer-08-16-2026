@@ -1,0 +1,458 @@
+{
+  "timestamps_available": true,
+  "models_used": {
+    "agent": "whisper-1",
+    "patient": "whisper-1"
+  },
+  "turn_count": 31,
+  "overlap_count": 0,
+  "clamped_segments": 11,
+  "overlap_source": "confirmed_by_audio_stream",
+  "observed_interruptions": 0,
+  "suppressed_overlap_count": 13,
+  "suppressed_overlaps": [
+    {
+      "at": "00:32.560",
+      "start": 32.56,
+      "overlap_seconds": 1.64,
+      "overlap_fraction": 0.193,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "You don't need a referral to book an appointment at Pivot Point Orthopedics. We welcome new patients directly. If your insurance plan requires a referral,",
+      "interrupting_text": "Okay, that helps."
+    },
+    {
+      "at": "00:34.200",
+      "start": 34.2,
+      "overlap_seconds": 0.96,
+      "overlap_fraction": 0.369,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Okay, that helps.",
+      "interrupting_text": "you may want to check with them. But our clinic does not require one. Would you like to know more about our providers or appointment options?"
+    },
+    {
+      "at": "00:56.680",
+      "start": 56.68,
+      "overlap_seconds": 0.68,
+      "overlap_fraction": 0.066,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "I'll double check with my insurance, but since you can schedule directly, could we look at next Wednesday morning for a second opinion visit?",
+      "interrupting_text": "I see you're calling from the number we have on file."
+    },
+    {
+      "at": "00:57.360",
+      "start": 57.36,
+      "overlap_seconds": 1.96,
+      "overlap_fraction": 0.742,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "I see you're calling from the number we have on file.",
+      "interrupting_text": "Yeah, this is Daniel."
+    },
+    {
+      "at": "00:59.320",
+      "start": 59.32,
+      "overlap_seconds": 1.24,
+      "overlap_fraction": 0.388,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Yeah, this is Daniel.",
+      "interrupting_text": "Am I speaking with Daniel?"
+    },
+    {
+      "at": "01:09.280",
+      "start": 69.28,
+      "overlap_seconds": 2.84,
+      "overlap_fraction": 0.37,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "If you need to confirm anything else, I can give you my details.",
+      "interrupting_text": "Please provide your date of birth."
+    },
+    {
+      "at": "01:30.240",
+      "start": 90.24,
+      "overlap_seconds": 1.14,
+      "overlap_fraction": 0.648,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "It's for right knee pain.",
+      "interrupting_text": "You're welcome."
+    },
+    {
+      "at": "01:37.680",
+      "start": 97.68,
+      "overlap_seconds": 1.7,
+      "overlap_fraction": 0.212,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "I'm looking for a second opinion on what's going on with it.",
+      "interrupting_text": "Thanks for clarifying. Do you have a provider you'd like to see, or should I check availability with any provider next Wednesday morning?"
+    },
+    {
+      "at": "01:50.360",
+      "start": 110.36,
+      "overlap_seconds": 6.2,
+      "overlap_fraction": 0.683,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Any provider is fine. If you can check next Wednesday morning, that would be great.",
+      "interrupting_text": "You're good, thank you. You're welcome. Let me check for available appointments with any provider next Wednesday morning. One moment. We have openings next Wednesday morning with two providers. Would you prefer to see Dr. Zbigniew Lukoski or Dr. Kelly Noble, or should I share the earliest available slot?"
+    },
+    {
+      "at": "02:19.740",
+      "start": 139.74,
+      "overlap_seconds": 0.5,
+      "overlap_fraction": 0.142,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "The earliest available slot is Wednesday, August 19th",
+      "interrupting_text": "Yes, that works for me."
+    },
+    {
+      "at": "02:20.240",
+      "start": 140.24,
+      "overlap_seconds": 3.3,
+      "overlap_fraction": 0.868,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Yes, that works for me.",
+      "interrupting_text": "at 9 AM with Dr. Zbigniew Lukoski. Would you like to book this appointment?"
+    },
+    {
+      "at": "02:31.060",
+      "start": 151.06,
+      "overlap_seconds": 1.86,
+      "overlap_fraction": 0.596,
+      "interrupted_speaker": "agent",
+      "interrupting_speaker": "patient",
+      "interrupted_text": "Your appointment is set for Wednesday, August 19th",
+      "interrupting_text": "Please book the 9 a.m. slot with Dr. Zbigniew Likowski."
+    },
+    {
+      "at": "02:32.920",
+      "start": 152.92,
+      "overlap_seconds": 4.94,
+      "overlap_fraction": 0.726,
+      "interrupted_speaker": "patient",
+      "interrupting_speaker": "agent",
+      "interrupted_text": "Please book the 9 a.m. slot with Dr. Zbigniew Likowski.",
+      "interrupting_text": "at 9 AM with Dr. Zbigniew Lukoski at Pivot Point Orthopedics. Please bring your photo ID, insurance card, a list of current medications, and any imaging discs you have. Would you like a text confirmation sent to your phone?"
+    }
+  ],
+  "overlap_events": [],
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "agent",
+      "start": 0.0,
+      "end": 3.84,
+      "timestamp": "00:00.000",
+      "text": "This call may be recorded for quality and training purposes.",
+      "confidence": 0.743,
+      "overlaps_previous": false
+    },
+    {
+      "index": 1,
+      "speaker": "patient",
+      "start": 0.0,
+      "end": 3.8,
+      "timestamp": "00:00.000",
+      "text": "Hi, this is Daniel Okafor.",
+      "confidence": 0.668,
+      "overlaps_previous": false
+    },
+    {
+      "index": 2,
+      "speaker": "agent",
+      "start": 3.84,
+      "end": 11.88,
+      "timestamp": "00:03.840",
+      "text": "Para español, oprima el 2. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?",
+      "confidence": 0.743,
+      "overlaps_previous": false
+    },
+    {
+      "index": 3,
+      "speaker": "patient",
+      "start": 17.92,
+      "end": 25.96,
+      "timestamp": "00:17.920",
+      "text": "I've got a question before booking an e-appointment for a second opinion. Do I need a referral first?",
+      "confidence": 0.649,
+      "overlaps_previous": false
+    },
+    {
+      "index": 4,
+      "speaker": "agent",
+      "start": 25.72,
+      "end": 34.2,
+      "timestamp": "00:25.720",
+      "text": "You don't need a referral to book an appointment at Pivot Point Orthopedics. We welcome new patients directly. If your insurance plan requires a referral,",
+      "confidence": 0.743,
+      "overlaps_previous": false
+    },
+    {
+      "index": 5,
+      "speaker": "patient",
+      "start": 32.56,
+      "end": 35.16,
+      "timestamp": "00:32.560",
+      "text": "Okay, that helps.",
+      "confidence": 0.649,
+      "overlaps_previous": false
+    },
+    {
+      "index": 6,
+      "speaker": "agent",
+      "start": 34.2,
+      "end": 41.24,
+      "timestamp": "00:34.200",
+      "text": "you may want to check with them. But our clinic does not require one. Would you like to know more about our providers or appointment options?",
+      "confidence": 0.761,
+      "overlaps_previous": false
+    },
+    {
+      "index": 7,
+      "speaker": "patient",
+      "start": 47.02,
+      "end": 57.36,
+      "timestamp": "00:47.020",
+      "text": "I'll double check with my insurance, but since you can schedule directly, could we look at next Wednesday morning for a second opinion visit?",
+      "confidence": 0.649,
+      "overlaps_previous": false
+    },
+    {
+      "index": 8,
+      "speaker": "agent",
+      "start": 56.68,
+      "end": 59.32,
+      "timestamp": "00:56.680",
+      "text": "I see you're calling from the number we have on file.",
+      "confidence": 0.761,
+      "overlaps_previous": false
+    },
+    {
+      "index": 9,
+      "speaker": "patient",
+      "start": 57.36,
+      "end": 60.56,
+      "timestamp": "00:57.360",
+      "text": "Yeah, this is Daniel.",
+      "confidence": 0.681,
+      "overlaps_previous": false
+    },
+    {
+      "index": 10,
+      "speaker": "agent",
+      "start": 59.32,
+      "end": 60.36,
+      "timestamp": "00:59.320",
+      "text": "Am I speaking with Daniel?",
+      "confidence": 0.775,
+      "overlaps_previous": false
+    },
+    {
+      "index": 11,
+      "speaker": "patient",
+      "start": 64.44,
+      "end": 72.12,
+      "timestamp": "01:04.440",
+      "text": "If you need to confirm anything else, I can give you my details.",
+      "confidence": 0.681,
+      "overlaps_previous": false
+    },
+    {
+      "index": 12,
+      "speaker": "agent",
+      "start": 69.28,
+      "end": 70.72,
+      "timestamp": "01:09.280",
+      "text": "Please provide your date of birth.",
+      "confidence": 0.775,
+      "overlaps_previous": false
+    },
+    {
+      "index": 13,
+      "speaker": "patient",
+      "start": 72.12,
+      "end": 74.72,
+      "timestamp": "01:12.120",
+      "text": "June 9th, 1981.",
+      "confidence": 0.603,
+      "overlaps_previous": false
+    },
+    {
+      "index": 14,
+      "speaker": "agent",
+      "start": 78.48,
+      "end": 87.0,
+      "timestamp": "01:18.480",
+      "text": "Just to confirm, you'd like to book a visit for a second opinion. Is this for a general office visit, or do you have a specific concern or symptom you want to discuss?",
+      "confidence": 0.775,
+      "overlaps_previous": false
+    },
+    {
+      "index": 15,
+      "speaker": "patient",
+      "start": 89.62,
+      "end": 91.38,
+      "timestamp": "01:29.620",
+      "text": "It's for right knee pain.",
+      "confidence": 0.603,
+      "overlaps_previous": false
+    },
+    {
+      "index": 16,
+      "speaker": "agent",
+      "start": 90.24,
+      "end": 91.24,
+      "timestamp": "01:30.240",
+      "text": "You're welcome.",
+      "confidence": 0.7,
+      "overlaps_previous": false
+    },
+    {
+      "index": 17,
+      "speaker": "patient",
+      "start": 91.38,
+      "end": 99.38,
+      "timestamp": "01:31.380",
+      "text": "I'm looking for a second opinion on what's going on with it.",
+      "confidence": 0.766,
+      "overlaps_previous": false
+    },
+    {
+      "index": 18,
+      "speaker": "agent",
+      "start": 97.68,
+      "end": 104.0,
+      "timestamp": "01:37.680",
+      "text": "Thanks for clarifying. Do you have a provider you'd like to see, or should I check availability with any provider next Wednesday morning?",
+      "confidence": 0.7,
+      "overlaps_previous": false
+    },
+    {
+      "index": 19,
+      "speaker": "patient",
+      "start": 107.48,
+      "end": 116.56,
+      "timestamp": "01:47.480",
+      "text": "Any provider is fine. If you can check next Wednesday morning, that would be great.",
+      "confidence": 0.693,
+      "overlaps_previous": false
+    },
+    {
+      "index": 20,
+      "speaker": "agent",
+      "start": 110.36,
+      "end": 128.4,
+      "timestamp": "01:50.360",
+      "text": "You're good, thank you. You're welcome. Let me check for available appointments with any provider next Wednesday morning. One moment. We have openings next Wednesday morning with two providers. Would you prefer to see Dr. Zbigniew Lukoski or Dr. Kelly Noble, or should I share the earliest available slot?",
+      "confidence": 0.7,
+      "overlaps_previous": false
+    },
+    {
+      "index": 21,
+      "speaker": "patient",
+      "start": 130.32,
+      "end": 136.24,
+      "timestamp": "02:10.320",
+      "text": "Please go with the earliest available slot next Wednesday morning, whichever provider that is.",
+      "confidence": 0.634,
+      "overlaps_previous": false
+    },
+    {
+      "index": 22,
+      "speaker": "agent",
+      "start": 136.72,
+      "end": 140.24,
+      "timestamp": "02:16.720",
+      "text": "The earliest available slot is Wednesday, August 19th",
+      "confidence": 0.786,
+      "overlaps_previous": false
+    },
+    {
+      "index": 23,
+      "speaker": "patient",
+      "start": 139.74,
+      "end": 143.54,
+      "timestamp": "02:19.740",
+      "text": "Yes, that works for me.",
+      "confidence": 0.634,
+      "overlaps_previous": false
+    },
+    {
+      "index": 24,
+      "speaker": "agent",
+      "start": 140.24,
+      "end": 145.2,
+      "timestamp": "02:20.240",
+      "text": "at 9 AM with Dr. Zbigniew Lukoski. Would you like to book this appointment?",
+      "confidence": 0.786,
+      "overlaps_previous": false
+    },
+    {
+      "index": 25,
+      "speaker": "agent",
+      "start": 149.8,
+      "end": 152.92,
+      "timestamp": "02:29.800",
+      "text": "Your appointment is set for Wednesday, August 19th",
+      "confidence": 0.668,
+      "overlaps_previous": false
+    },
+    {
+      "index": 26,
+      "speaker": "patient",
+      "start": 151.06,
+      "end": 157.86,
+      "timestamp": "02:31.060",
+      "text": "Please book the 9 a.m. slot with Dr. Zbigniew Likowski.",
+      "confidence": 0.556,
+      "overlaps_previous": false
+    },
+    {
+      "index": 27,
+      "speaker": "agent",
+      "start": 152.92,
+      "end": 166.52,
+      "timestamp": "02:32.920",
+      "text": "at 9 AM with Dr. Zbigniew Lukoski at Pivot Point Orthopedics. Please bring your photo ID, insurance card, a list of current medications, and any imaging discs you have. Would you like a text confirmation sent to your phone?",
+      "confidence": 0.668,
+      "overlaps_previous": false
+    },
+    {
+      "index": 28,
+      "speaker": "patient",
+      "start": 168.12,
+      "end": 172.52,
+      "timestamp": "02:48.120",
+      "text": "Yes, text confirmation would be helpful.",
+      "confidence": 0.556,
+      "overlaps_previous": false
+    },
+    {
+      "index": 29,
+      "speaker": "agent",
+      "start": 173.56,
+      "end": 178.52,
+      "timestamp": "02:53.560",
+      "text": "Your appointment is set for Wednesday, August 19th at 9 AM.",
+      "confidence": 0.427,
+      "overlaps_previous": false
+    },
+    {
+      "index": 30,
+      "speaker": "patient",
+      "start": 180.2,
+      "end": 181.2,
+      "timestamp": "03:00.200",
+      "text": "Thank you.",
+      "confidence": 0.471,
+      "overlaps_previous": false
+    }
+  ]
+}

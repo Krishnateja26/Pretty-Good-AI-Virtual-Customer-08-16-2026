@@ -142,7 +142,7 @@ async def run_call(
 
     run_id = run_id or uuid.uuid4().hex[:8]
     call_id = allocate_call_id(settings.artifacts_dir)
-    artifacts = CallArtifacts(call_id, settings.artifacts_dir)
+    artifacts = CallArtifacts(call_id, settings.artifacts_dir, scenario_id=scenario.id)
     artifacts.write_scenario(scenario)
 
     to_number = resolve_destination(settings.pgai_test_number)

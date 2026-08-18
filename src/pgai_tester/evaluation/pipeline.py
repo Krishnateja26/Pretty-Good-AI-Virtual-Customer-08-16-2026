@@ -13,7 +13,7 @@ from pathlib import Path
 
 from openai import OpenAI
 
-from pgai_tester.artifacts.store import CallArtifacts
+from pgai_tester.artifacts.store import CallArtifacts, resolve_call_dir
 from pgai_tester.config import Settings
 from pgai_tester.evaluation import assertions, deterministic
 from pgai_tester.evaluation.judge import evaluate_with_judge
@@ -361,7 +361,11 @@ def _load_scenario_for_call(
 
 
 def find_call_dir(call_id: str, artifacts_dir: Path | None = None) -> CallArtifacts:
-    artifacts = CallArtifacts(call_id, artifacts_dir)
+    existing = resolve_call_dir(call_id, artifacts_dir)
+    if existing is None:
+        artifacts = CallArtifacts(call_id, artifacts_dir)
+        raise PipelineError(f"no call artifacts found for '{call_id}' at {artifacts.dir}")
+    artifacts = CallArtifacts(call_id, artifacts_dir, existing_dir=existing)
     if not artifacts.metadata_path.exists():
         raise PipelineError(f"no call artifacts found for '{call_id}' at {artifacts.dir}")
     return artifacts

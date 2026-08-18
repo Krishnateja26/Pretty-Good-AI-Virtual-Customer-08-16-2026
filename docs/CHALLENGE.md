@@ -29,7 +29,7 @@ row names the artifact that satisfies it.
 | Working code, **written in Python** | [`src/pgai_tester/`](../src/pgai_tester) — Python 3.11+, 143 passing tests, ruff clean | DONE |
 | README with clear setup and run instructions, ideally a single command | [`README.md`](../README.md); the single command is `pgai-tester call --scenario <id>` | DONE |
 | Architecture doc, 1–2 paragraphs on how it works and why | [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) — reviewer summary at the top, detail below; [`docs/ADR/001-voice-stack.md`](ADR/001-voice-stack.md) | DONE |
-| **Minimum 10 calls**, both sides of each conversation | 12 complete evaluated calls in `artifacts/calls/call-002` through `call-013` | DONE |
+| **Minimum 10 calls**, both sides of each conversation | 12 submitted evidence calls in scenario-named folders from `artifacts/calls/call-002_schedule_new_patient_knee` through `call-013_nonexistent_doctor_request_daniel` | DONE |
 | A good call is a full conversation, typically 1–3 minutes | Scenario `max_duration_seconds` is 120–240s (enforced by test); `verify` rejects calls under 45s | DONE (mechanism) |
 | Audio recordings in **OGG or MP3** | `recording.mp3` per call, downloaded from Twilio in MP3 | DONE |
 | Transcripts | `transcript.txt` (human) and `transcript.json` (machine) per call | DONE |

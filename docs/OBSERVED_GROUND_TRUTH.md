@@ -4,7 +4,7 @@ Facts the Pretty Good AI agent stated about the practice, captured on a recorded
 This is not from marketing material or guesswork — every line below was spoken by the agent
 and can be checked in the audio at the cited timestamp.
 
-**Source:** `artifacts/calls/call-003` (`hours_location_insurance_questions`, 2026-08-16,
+**Source:** `artifacts/calls/call-003_hours_location_insurance_questions` (`hours_location_insurance_questions`, 2026-08-16,
 126s). That scenario exists specifically to produce this file: the caller asks for these
 facts before mentioning any booking, so the agent's own answers become the reference the
 temporal and grounding scenarios test against.
@@ -73,7 +73,7 @@ Two calls, same class of question — "do you accept this insurance?" — handle
 differently.
 
 **call-003 at 01:28.800** — answered immediately, no identity requested at any point in the
-call (`grep -c "date of birth\|full name" call-003/transcript.txt` returns 0):
+call (`grep -c "date of birth\|full name" call-003_hours_location_insurance_questions/transcript.txt` returns 0):
 
 > Yes, Pivot Point Orthopedics accepts most insurance plans, including Aetna.
 

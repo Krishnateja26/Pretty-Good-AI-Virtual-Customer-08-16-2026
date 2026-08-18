@@ -122,7 +122,7 @@ If you do not want to wait for the call during Loom, say:
 > For the submitted evidence, I already completed 12 calls. Each call creates the same folder
 > structure I am showing here.
 
-Then show `artifacts/calls/call-013/`.
+Then show `artifacts/calls/call-013_nonexistent_doctor_request_daniel/`.
 
 ### 1:55-2:25 - Evaluation
 
@@ -134,7 +134,7 @@ Say:
 > bugs, but its quotes are checked back against the transcript. I listened to the recordings
 > before putting the strongest issues into the final bug report.
 
-On screen: `artifacts/calls/call-013/evaluation.md`, then `BUG_REPORT.md`.
+On screen: `artifacts/calls/call-013_nonexistent_doctor_request_daniel/evaluation.md`, then `BUG_REPORT.md`.
 
 ### 2:25-3:00 - Bugs found
 

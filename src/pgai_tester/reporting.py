@@ -31,12 +31,12 @@ def render_bug_report(calls: list[CallArtifacts], *, verified_only: bool = False
         if data:
             evaluations.append((call, CallEvaluation.model_validate(data)))
 
-    findings: list[tuple[str, str, Finding]] = []
+    findings: list[tuple[CallArtifacts, str, Finding]] = []
     for call, evaluation in evaluations:
         pool = evaluation.findings_with_evidence() if verified_only else evaluation.all_findings
-        findings.extend((call.call_id, evaluation.scenario_id, f) for f in pool)
+        findings.extend((call, evaluation.scenario_id, f) for f in pool)
 
-    findings.sort(key=lambda row: (row[2].severity.rank, row[0]))
+    findings.sort(key=lambda row: (row[2].severity.rank, row[0].call_id))
 
     by_severity: dict[Severity, int] = defaultdict(int)
     by_category: dict[str, int] = defaultdict(int)
@@ -85,20 +85,21 @@ def render_bug_report(calls: list[CallArtifacts], *, verified_only: bool = False
         lines += ["No findings recorded yet. Run `pgai-tester evaluate` on captured calls.", ""]
 
     current_severity: Severity | None = None
-    for call_id, scenario_id, finding in findings:
+    for call, scenario_id, finding in findings:
         if finding.severity != current_severity:
             current_severity = finding.severity
             lines += [f"### {finding.severity.value.upper()}", ""]
-        lines += _render_finding(call_id, scenario_id, finding)
+        lines += _render_finding(call, scenario_id, finding)
 
     lines += _render_call_index(evaluations)
     return "\n".join(lines)
 
 
-def _render_finding(call_id: str, scenario_id: str, finding: Finding) -> list[str]:
+def _render_finding(call: CallArtifacts, scenario_id: str, finding: Finding) -> list[str]:
     verified = " · **verified**" if finding.human_verified else ""
     first_evidence = next((e for e in finding.evidence if e.timestamp), None)
-    where = f"{call_id} at {first_evidence.timestamp}" if first_evidence else call_id
+    where = f"{call.call_id} at {first_evidence.timestamp}" if first_evidence else call.call_id
+    artifact_dir = call.dir.name
 
     lines = [
         f"#### `{finding.id}` — {finding.title}",
@@ -108,8 +109,8 @@ def _render_finding(call_id: str, scenario_id: str, finding: Finding) -> list[st
         "",
         f"**Where:** {where}  ",
         f"**Scenario:** `{scenario_id}`  ",
-        f"**Audio:** `artifacts/calls/{call_id}/recording.mp3`  ",
-        f"**Transcript:** `artifacts/calls/{call_id}/transcript.txt`",
+        f"**Audio:** `artifacts/calls/{artifact_dir}/recording.mp3`  ",
+        f"**Transcript:** `artifacts/calls/{artifact_dir}/transcript.txt`",
         "",
         f"**Expected:** {finding.expected}",
         "",
@@ -141,7 +142,7 @@ def _render_call_index(evaluations: list[tuple[CallArtifacts, CallEvaluation]]) 
     for call, evaluation in evaluations:
         success = evaluation.judge.task_success if evaluation.judge else "-"
         lines.append(
-            f"| [{call.call_id}](artifacts/calls/{call.call_id}/) | `{evaluation.scenario_id}` | "
+            f"| [{call.call_id}](artifacts/calls/{call.dir.name}/) | `{evaluation.scenario_id}` | "
             f"{evaluation.duration_seconds:.0f}s | {evaluation.turn_count} | {success} | "
             f"{len(evaluation.all_findings)} |"
         )

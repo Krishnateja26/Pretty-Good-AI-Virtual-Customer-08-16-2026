@@ -11,8 +11,8 @@ changed prompts/scenarios/evaluation, and verified the next run.
 - `prompts/patient_system.md`
 - `scenarios/core/referral_second_opinion_daniel.yaml`
 - `BUG_REPORT.md`
-- `artifacts/calls/call-005/transcript.txt`
-- `artifacts/calls/call-013/transcript.txt`
+- `artifacts/calls/call-005_weekend_appointment_request/transcript.txt`
+- `artifacts/calls/call-013_nonexistent_doctor_request_daniel/transcript.txt`
 - `docs/ITERATION_LOG.md`
 
 ## Main story to tell
@@ -85,7 +85,7 @@ Say:
 > on the line. That is a privacy issue because families share phones. The agent should not
 > disclose a patient name before identity verification.
 
-On screen: `BUG_REPORT.md` finding 1, then `artifacts/calls/call-005/transcript.txt`.
+On screen: `BUG_REPORT.md` finding 1, then `artifacts/calls/call-005_weekend_appointment_request/transcript.txt`.
 
 ### 2:30-3:00 - What changed because of the debugging
 

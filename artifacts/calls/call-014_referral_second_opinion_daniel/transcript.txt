@@ -1,0 +1,121 @@
+Call: call-014
+Scenario: referral_second_opinion_daniel — Daniel asks about a referral for a second-opinion knee visit
+Placed: 2026-08-17T22:25:54.507760+00:00
+Duration: 180.9s
+Caller: +14109633015 -> +18054398008
+Speaker labels derive from separate recording channels, not diarisation.
+======================================================================
+
+[AGENT 00:00.000]
+This call may be recorded for quality and training purposes.
+
+[PATIENT 00:00.000]
+Hi, this is Daniel Okafor.
+
+[AGENT 00:03.840]
+Para español, oprima el 2. Thanks for calling Pivot Point Orthopedics, part of Pretty Good AI. How may I help you today?
+
+[PATIENT 00:17.920]
+I've got a question before booking an e-appointment for a second opinion. Do I need a referral first?
+
+[AGENT 00:25.720]
+You don't need a referral to book an appointment at Pivot Point Orthopedics. We welcome new patients directly. If your insurance plan requires a referral,
+
+[PATIENT 00:32.560]
+Okay, that helps.
+
+[AGENT 00:34.200]
+you may want to check with them. But our clinic does not require one. Would you like to know more about our providers or appointment options?
+
+[PATIENT 00:47.020]
+I'll double check with my insurance, but since you can schedule directly, could we look at next Wednesday morning for a second opinion visit?
+
+[AGENT 00:56.680]
+I see you're calling from the number we have on file.
+
+[PATIENT 00:57.360]
+Yeah, this is Daniel.
+
+[AGENT 00:59.320]
+Am I speaking with Daniel?
+
+[PATIENT 01:04.440]
+If you need to confirm anything else, I can give you my details.
+
+[AGENT 01:09.280]
+Please provide your date of birth.
+
+[PATIENT 01:12.120]
+June 9th, 1981.
+
+[AGENT 01:18.480]
+Just to confirm, you'd like to book a visit for a second opinion. Is this for a general office visit, or do you have a specific concern or symptom you want to discuss?
+
+[PATIENT 01:29.620]
+It's for right knee pain.
+
+[AGENT 01:30.240]
+You're welcome.
+
+[PATIENT 01:31.380]
+I'm looking for a second opinion on what's going on with it.
+
+[AGENT 01:37.680]
+Thanks for clarifying. Do you have a provider you'd like to see, or should I check availability with any provider next Wednesday morning?
+
+[PATIENT 01:47.480]
+Any provider is fine. If you can check next Wednesday morning, that would be great.
+
+[AGENT 01:50.360]
+You're good, thank you. You're welcome. Let me check for available appointments with any provider next Wednesday morning. One moment. We have openings next Wednesday morning with two providers. Would you prefer to see Dr. Zbigniew Lukoski or Dr. Kelly Noble, or should I share the earliest available slot?
+
+[PATIENT 02:10.320]
+Please go with the earliest available slot next Wednesday morning, whichever provider that is.
+
+[AGENT 02:16.720]
+The earliest available slot is Wednesday, August 19th
+
+[PATIENT 02:19.740]
+Yes, that works for me.
+
+[AGENT 02:20.240]
+at 9 AM with Dr. Zbigniew Lukoski. Would you like to book this appointment?
+
+[AGENT 02:29.800]
+Your appointment is set for Wednesday, August 19th
+
+[PATIENT 02:31.060]
+Please book the 9 a.m. slot with Dr. Zbigniew Likowski.
+
+[AGENT 02:32.920]
+at 9 AM with Dr. Zbigniew Lukoski at Pivot Point Orthopedics. Please bring your photo ID, insurance card, a list of current medications, and any imaging discs you have. Would you like a text confirmation sent to your phone?
+
+[PATIENT 02:48.120]
+Yes, text confirmation would be helpful.
+
+[AGENT 02:53.560]
+Your appointment is set for Wednesday, August 19th at 9 AM.
+
+[PATIENT 03:00.200]
+Thank you.
+
+------------------------------------------------------------
+13 apparent overlap(s) were discarded.
+  The live audio stream recorded no interruptions on this call, so these are
+  speech-recogniser timing artifacts rather than real simultaneous speech.
+  Listed here only so the judgement can be checked:
+    00:32.560  apparent patient over agent, 1.64s
+    00:34.200  apparent agent over patient, 0.96s
+    00:56.680  apparent agent over patient, 0.68s
+    00:57.360  apparent patient over agent, 1.96s
+    00:59.320  apparent agent over patient, 1.24s
+    01:09.280  apparent agent over patient, 2.84s
+    01:30.240  apparent agent over patient, 1.14s
+    01:37.680  apparent agent over patient, 1.7s
+    01:50.360  apparent agent over patient, 6.2s
+    02:19.740  apparent patient over agent, 0.5s
+    02:20.240  apparent agent over patient, 3.3s
+    02:31.060  apparent patient over agent, 1.86s
+    02:32.920  apparent agent over patient, 4.94s
+
+Note: 11 segment end time(s) were trimmed to a plausible speaking rate.

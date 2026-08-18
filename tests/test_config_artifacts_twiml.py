@@ -10,8 +10,10 @@ import pytest
 from pgai_tester.artifacts.store import (
     CallArtifacts,
     allocate_call_id,
+    call_dir_name,
     existing_call_ids,
     load_all_calls,
+    resolve_call_dir,
 )
 from pgai_tester.config import PGAI_ASSESSMENT_NUMBER, Settings
 from pgai_tester.reporting import render_bug_report
@@ -140,14 +142,27 @@ def test_call_ids_allocate_sequentially(tmp_path: Path) -> None:
     assert allocate_call_id(tmp_path) == "call-001"
     CallArtifacts("call-001", tmp_path)
     assert allocate_call_id(tmp_path) == "call-002"
-    CallArtifacts("call-007", tmp_path)
+    CallArtifacts("call-007", tmp_path, scenario_id="unsupported_insurance_probe")
     assert allocate_call_id(tmp_path) == "call-008"
+
+
+def test_call_artifact_folder_can_include_scenario_id(tmp_path: Path) -> None:
+    artifacts = CallArtifacts(
+        "call-007", tmp_path, scenario_id="unsupported_insurance_probe"
+    )
+    artifacts.write_metadata({"call_id": "call-007"})
+
+    assert artifacts.dir.name == "call-007_unsupported_insurance_probe"
+    assert call_dir_name("call-008", "Hours Location Insurance Questions") == (
+        "call-008_hours_location_insurance_questions"
+    )
+    assert resolve_call_dir("call-007", tmp_path) == artifacts.dir
 
 
 def test_unrelated_directories_are_ignored(tmp_path: Path) -> None:
     (tmp_path / "calls").mkdir(parents=True, exist_ok=True)
     (tmp_path / "calls" / "notes").mkdir()
-    CallArtifacts("call-003", tmp_path)
+    CallArtifacts("call-003", tmp_path, scenario_id="hours_location_insurance_questions")
     assert existing_call_ids(tmp_path) == ["call-003"]
     assert allocate_call_id(tmp_path) == "call-004"
 
@@ -187,8 +202,14 @@ def test_evidence_flags_start_false(tmp_path: Path) -> None:
 
 
 def test_load_all_calls_is_sorted(tmp_path: Path) -> None:
-    for call_id in ("call-003", "call-001", "call-002"):
-        CallArtifacts(call_id, tmp_path).write_metadata({"call_id": call_id})
+    for call_id, scenario_id in (
+        ("call-003", "hours_location_insurance_questions"),
+        ("call-001", "schedule_new_patient_knee"),
+        ("call-002", "weekend_appointment_request"),
+    ):
+        CallArtifacts(call_id, tmp_path, scenario_id=scenario_id).write_metadata(
+            {"call_id": call_id}
+        )
     assert [c.call_id for c in load_all_calls(tmp_path)] == ["call-001", "call-002", "call-003"]
 
 
@@ -256,7 +277,7 @@ def test_bug_report_renders_without_any_findings(tmp_path: Path) -> None:
 
 
 def test_bug_report_includes_evidence_and_paths(tmp_path: Path) -> None:
-    artifacts = CallArtifacts("call-002", tmp_path)
+    artifacts = CallArtifacts("call-002", tmp_path, scenario_id="weekend_appointment_request")
     artifacts.write_metadata({"call_id": "call-002"})
     artifacts.write_json(
         artifacts.evaluation_json,
@@ -292,7 +313,7 @@ def test_bug_report_includes_evidence_and_paths(tmp_path: Path) -> None:
     )
     report = render_bug_report([artifacts])
     assert "Booked a closed day" in report
-    assert "artifacts/calls/call-002/recording.mp3" in report
+    assert "artifacts/calls/call-002_weekend_appointment_request/recording.mp3" in report
     assert "01:23.000" in report
     assert "| high | 1 |" in report
 

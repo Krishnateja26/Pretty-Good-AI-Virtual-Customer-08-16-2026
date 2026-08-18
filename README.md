@@ -217,7 +217,7 @@ toward the answer and grade itself.
 Every call leaves one directory:
 
 ```
-artifacts/calls/call-007/
+artifacts/calls/call-007_unsupported_insurance_probe/
 ├── metadata.json      ids, numbers, timings, metrics, outcome
 ├── scenario.yaml      the exact scenario as run — calls stay reproducible
 ├── events.jsonl       structured event log from the bridge

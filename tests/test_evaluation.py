@@ -67,7 +67,7 @@ def test_answering_about_a_field_twice_is_not_a_repeated_request() -> None:
 
     The agent answered two insurance questions and the check reported it as
     having *asked* for the caller's insurance twice. Both turns are answers.
-    The quotes below are verbatim from artifacts/calls/call-003/transcript.txt.
+    The quotes below are verbatim from artifacts/calls/call-003_hours_location_insurance_questions/transcript.txt.
     """
     merged = transcript(
         ("patient", 0, 5, "Do you accept Aetna insurance? It's through my employer."),
@@ -98,7 +98,7 @@ def test_offering_to_reconfirm_is_not_a_second_request() -> None:
     After a failed record lookup the agent offered a menu of recovery options.
     That one turn produced two HIGH findings — "asked for date of birth twice"
     and "asked for name twice" — and both were wrong. Quotes are verbatim from
-    artifacts/calls/call-005/transcript.txt.
+    artifacts/calls/call-005_weekend_appointment_request/transcript.txt.
     """
     merged = transcript(
         ("agent", 0, 4, "Please provide your date of birth, Tom."),

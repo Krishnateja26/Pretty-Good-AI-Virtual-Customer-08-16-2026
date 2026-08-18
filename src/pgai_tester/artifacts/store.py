@@ -4,7 +4,7 @@ Every call gets one directory containing all of its evidence. The layout is
 fixed so that documentation, tests and the submission checklist can all refer to
 the same paths:
 
-    artifacts/calls/call-007/
+    artifacts/calls/call-007_unsupported_insurance_probe/
         metadata.json     call ids, scenario, timings, metrics, outcome
         scenario.yaml     the exact scenario as run (calls are reproducible)
         events.jsonl      structured event log from the bridge
@@ -30,7 +30,8 @@ import yaml
 from pgai_tester.config import get_settings
 from pgai_tester.scenarios.models import Scenario
 
-CALL_DIR_RE = re.compile(r"^call-(\d{3,})$")
+CALL_DIR_RE = re.compile(r"^(call-(\d{3,}))(?:_([a-z0-9][a-z0-9_-]*))?$")
+CALL_ID_RE = re.compile(r"^call-(\d{3,})$")
 
 
 def calls_root(artifacts_dir: Path | None = None) -> Path:
@@ -41,7 +42,13 @@ def calls_root(artifacts_dir: Path | None = None) -> Path:
 
 def existing_call_ids(artifacts_dir: Path | None = None) -> list[str]:
     root = calls_root(artifacts_dir)
-    ids = [p.name for p in root.iterdir() if p.is_dir() and CALL_DIR_RE.match(p.name)]
+    ids = []
+    for path in root.iterdir():
+        if not path.is_dir():
+            continue
+        match = CALL_DIR_RE.match(path.name)
+        if match:
+            ids.append(match.group(1))
     return sorted(ids)
 
 
@@ -49,18 +56,46 @@ def allocate_call_id(artifacts_dir: Path | None = None) -> str:
     """Next sequential call id, e.g. ``call-011``."""
     highest = 0
     for name in existing_call_ids(artifacts_dir):
-        match = CALL_DIR_RE.match(name)
+        match = CALL_ID_RE.match(name)
         if match:
             highest = max(highest, int(match.group(1)))
     return f"call-{highest + 1:03d}"
 
 
+def call_dir_name(call_id: str, scenario_id: str | None = None) -> str:
+    """Readable artifact folder name, preserving the stable call id prefix."""
+    if not scenario_id:
+        return call_id
+    return f"{call_id}_{_slugify(scenario_id)}"
+
+
+def resolve_call_dir(call_id: str, artifacts_dir: Path | None = None) -> Path | None:
+    """Find the artifact directory for ``call-007`` or ``call-007_<scenario>``."""
+    root = calls_root(artifacts_dir)
+    exact = root / call_id
+    if exact.is_dir():
+        return exact
+    matches = sorted(
+        path
+        for path in root.iterdir()
+        if path.is_dir() and path.name.startswith(f"{call_id}_") and CALL_DIR_RE.match(path.name)
+    )
+    return matches[0] if matches else None
+
+
 class CallArtifacts:
     """Handle to one call's directory."""
 
-    def __init__(self, call_id: str, artifacts_dir: Path | None = None) -> None:
+    def __init__(
+        self,
+        call_id: str,
+        artifacts_dir: Path | None = None,
+        *,
+        scenario_id: str | None = None,
+        existing_dir: Path | None = None,
+    ) -> None:
         self.call_id = call_id
-        self.dir = calls_root(artifacts_dir) / call_id
+        self.dir = existing_dir or calls_root(artifacts_dir) / call_dir_name(call_id, scenario_id)
         self.dir.mkdir(parents=True, exist_ok=True)
 
     # --- paths -----------------------------------------------------------
@@ -155,7 +190,15 @@ class CallArtifacts:
 
 
 def load_all_calls(artifacts_dir: Path | None = None) -> list[CallArtifacts]:
-    return [CallArtifacts(cid, artifacts_dir) for cid in existing_call_ids(artifacts_dir)]
+    root = calls_root(artifacts_dir)
+    calls = []
+    for path in sorted(root.iterdir(), key=lambda p: p.name):
+        if not path.is_dir():
+            continue
+        match = CALL_DIR_RE.match(path.name)
+        if match:
+            calls.append(CallArtifacts(match.group(1), artifacts_dir, existing_dir=path))
+    return calls
 
 
 def _jsonable(value: Any) -> Any:
@@ -173,3 +216,8 @@ def _jsonable(value: Any) -> Any:
     if isinstance(value, Path):
         return str(value)
     return value
+
+
+def _slugify(value: str) -> str:
+    slug = re.sub(r"[^a-z0-9_-]+", "_", value.lower()).strip("_")
+    return slug or "scenario"
